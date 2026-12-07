@@ -9,6 +9,7 @@ import { eventTime } from "../../lib/events";
 import { InfoPopover } from "../ui/InfoPopover";
 import { ClassificationBadge } from "../ui/Badges";
 import { SourceList } from "../references/SourceList";
+import { placeholderText } from "../ui/Placeholder";
 import { CHART_COLORS, CHART_MARGIN, PANEL_HEIGHT, PLOT_BOTTOM, PLOT_TOP, formatTime, formatValue, plotWidth, tickFormatter } from "./chartLayout";
 
 /** For "events" datasets: the rows within a few pixels of the cursor, largest first. */
@@ -78,7 +79,24 @@ const PanelBody = memo(function PanelBody({
         </g>
       ))}
       {ref !== undefined && ref >= y.domain()[0] && ref <= y.domain()[1] && (
-        <line x1={CHART_MARGIN.left} x2={right} y1={y(ref)} y2={y(ref)} stroke={CHART_COLORS.axis} strokeDasharray="3 3" />
+        <g>
+          <line x1={CHART_MARGIN.left} x2={right} y1={y(ref)} y2={y(ref)} stroke={CHART_COLORS.axis} strokeDasharray="3 3" />
+          {dataset.config.referenceLabel && (
+            <text
+              x={right - 4}
+              y={y(ref)}
+              dy="-0.4em"
+              textAnchor="end"
+              fontSize={10.5}
+              fill={CHART_COLORS.label}
+              stroke={CHART_COLORS.surface}
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              {dataset.config.referenceLabel}
+            </text>
+          )}
+        </g>
       )}
       <g clipPath={`url(#${clipId})`}>
         {win && <rect x={x(win[0])} width={Math.max(1, x(win[1]) - x(win[0]))} y={PLOT_TOP - 3} height={PLOT_BOTTOM - PLOT_TOP + 6} fill="rgba(196,103,62,0.08)" />}
@@ -152,6 +170,7 @@ export function ChartPanel({
   selected,
   hoverT,
   brush,
+  zoomed = false,
 }: {
   dataset: LoadedDataset;
   x: ScaleLinear<number, number>;
@@ -160,20 +179,26 @@ export function ChartPanel({
   selected: VolcanicEvent | null;
   hoverT: number | null;
   brush: [number, number] | null;
+  /** True when the time axis is zoomed in; panels without a fixed y range then refit their scale. */
+  zoomed?: boolean;
 }) {
   const c = dataset.config;
+  // The readout sits beside the cursor, flipping to its left on the right part of the plot.
+  const hoverX = hoverT !== null ? x(hoverT) : 0;
+  const flip = hoverX > CHART_MARGIN.left + plotWidth(width) * 0.6;
   const [d0, d1] = x.domain();
+  const showReadout = hoverT !== null && hoverT >= d0 && hoverT <= d1;
   const summary = `${c.title} (${c.units}), ${c.variable}. Showing ${Math.round(d0)} to ${Math.round(d1)}. ${
     dataset.coverage ? `Data cover ${Math.floor(dataset.coverage[0])}–${Math.floor(dataset.coverage[1])}.` : ""
   } ${selected ? `Selected event ${selected.name} ${selected.year} is marked.` : "No eruption selected; all eruptions are marked."}`;
 
   return (
-    <div className="pt-1.5">
-      <div className="flex flex-wrap items-center gap-x-1.5 pr-4 text-[12.5px]" style={{ paddingLeft: CHART_MARGIN.left }}>
+    <div className="pt-2">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-4 text-[12.5px]" style={{ paddingLeft: CHART_MARGIN.left }}>
         <span className="h-[2px] w-3 rounded-full" style={{ backgroundColor: c.color }} aria-hidden />
         <span className="font-medium text-text">{c.title}</span>
         <span className="text-text-faint">{c.units}</span>
-        <InfoPopover label={`About the ${c.title} graph`}>
+        <InfoPopover label={`About the ${c.title} graph`} text="What does this show?">
           <span className="block font-semibold">{c.variable}</span>
           <span className="mt-1 block text-text-muted">{c.description}</span>
           <span className="mt-2 block text-[11.5px] text-text-muted">
@@ -189,10 +214,18 @@ export function ChartPanel({
             <SourceList ids={c.sourceIds} emptyText="No source yet — demo data." />
           </span>
         </InfoPopover>
-        <span className="ml-auto text-[11.5px] tabular-nums">
-          <Readout dataset={dataset} x={x} hoverT={hoverT} />
-        </span>
+        {zoomed && !c.yDomain && dataset.status === "ready" && <span className="ml-auto text-[11.5px] text-text-faint">Scale fitted to the zoomed view</span>}
       </div>
+      {/* One plain-language line per graph. The wording is for the group to write; until then a marked placeholder shows. */}
+      {c.caption ? (
+        <p className="mt-0.5 pr-4 text-[12.5px] text-text-muted" style={{ paddingLeft: CHART_MARGIN.left }}>
+          {c.caption}
+        </p>
+      ) : (
+        <p className={`mt-0.5 pr-4 text-[12.5px] ${placeholderText}`} style={{ paddingLeft: CHART_MARGIN.left }}>
+          Plain-language caption for this graph, to be written by the group.
+        </p>
+      )}
 
       {dataset.status === "loading" && (
         <div className="flex items-center gap-2 text-[12px] text-text-faint" style={{ height: PANEL_HEIGHT, paddingLeft: CHART_MARGIN.left }} role="status">
@@ -206,6 +239,7 @@ export function ChartPanel({
         </div>
       )}
       {dataset.status === "ready" && (
+        <div className="relative">
         <svg width={width} height={PANEL_HEIGHT} role="img" aria-label={summary} className="block overflow-visible">
           <PanelBody dataset={dataset} x={x} width={width} events={events} selected={selected} clipId={`clip-${c.id}`} />
           {brush && (
@@ -218,8 +252,17 @@ export function ChartPanel({
               stroke="rgba(79,127,174,0.45)"
             />
           )}
-          {hoverT !== null && hoverT >= d0 && hoverT <= d1 && <HoverMarker dataset={dataset} x={x} hoverT={hoverT} />}
+          {showReadout && hoverT !== null && <HoverMarker dataset={dataset} x={x} hoverT={hoverT} />}
         </svg>
+        {showReadout && (
+          <div
+            className="pointer-events-none absolute top-1 z-10 rounded-md border border-paper-3 bg-surface/95 px-2 py-0.5 text-[11.5px] whitespace-nowrap tabular-nums shadow-sm"
+            style={flip ? { right: width - hoverX + 8 } : { left: hoverX + 8 }}
+          >
+            <Readout dataset={dataset} x={x} hoverT={hoverT} />
+          </div>
+        )}
+        </div>
       )}
     </div>
   );

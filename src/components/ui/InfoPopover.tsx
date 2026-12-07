@@ -1,8 +1,11 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Info } from "lucide-react";
 
-/** A small ⓘ button that reveals an explanation. Keyboard and screen-reader friendly. */
-export function InfoPopover({ label, children, align = "left" }: { label: string; children: ReactNode; align?: "left" | "right" }) {
+/**
+ * A small ⓘ button that reveals an explanation. Keyboard and screen-reader friendly.
+ * With `text`, the button shows that wording next to the icon instead of the icon alone.
+ */
+export function InfoPopover({ label, children, align = "left", text }: { label: string; children: ReactNode; align?: "left" | "right"; text?: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const wrapRef = useRef<HTMLSpanElement>(null);
@@ -25,13 +28,18 @@ export function InfoPopover({ label, children, align = "left" }: { label: string
     <span ref={wrapRef} className="relative inline-flex">
       <button
         type="button"
-        aria-label={label}
+        aria-label={text ? `${text} ${label}` : label}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-text-faint transition-colors hover:bg-paper-2 hover:text-text"
+        className={
+          text
+            ? "inline-flex h-6 items-center gap-1 rounded-full border border-paper-3 px-2 text-[12px] text-sky transition-colors hover:bg-paper-2 hover:text-text"
+            : "inline-flex h-5 w-5 items-center justify-center rounded-full text-text-faint transition-colors hover:bg-paper-2 hover:text-text"
+        }
       >
         <Info size={13} aria-hidden />
+        {text}
       </button>
       {open && (
         <span

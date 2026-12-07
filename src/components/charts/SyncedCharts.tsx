@@ -118,7 +118,10 @@ export function SyncedCharts({
 
   const ticks = x.ticks(Math.max(3, Math.floor(width / 90)));
   const selT = selected ? eventTime(selected) : null;
-  const selVisible = selT !== null && selT >= domain[0] && selT <= domain[1];
+  const zoomed = domain[0] > fullDomain[0] + 0.01 || domain[1] < fullDomain[1] - 0.01;
+  // Hide the selected-year pill while the hover pill would sit on top of it (the hover pill shows the year).
+  const pillsOverlap = hoverT !== null && selT !== null && Math.abs(x(hoverT) - x(selT)) < 42;
+  const selVisible = selT !== null && selT >= domain[0] && selT <= domain[1] && !pillsOverlap;
 
   return (
     <div
@@ -139,7 +142,7 @@ export function SyncedCharts({
       onBlur={() => setHoverT(null)}
     >
       {datasets.map((d) => (
-        <ChartPanel key={d.config.id} dataset={d} x={x} width={width} events={events} selected={selected} hoverT={hoverT} brush={brush} />
+        <ChartPanel key={d.config.id} dataset={d} x={x} width={width} events={events} selected={selected} hoverT={hoverT} brush={brush} zoomed={zoomed} />
       ))}
 
       {/* Shared time axis */}

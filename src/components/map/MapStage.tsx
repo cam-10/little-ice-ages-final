@@ -124,7 +124,7 @@ export function MapStage() {
 
         {/* Right-hand panel: a regional blurb if a dot is open, otherwise the volcano overview if "Read more" was clicked.
             Closing a blurb opened from the overview returns to the overview. */}
-        {state.selectedRegionId ? <RegionalImpactPanel /> : <VolcanoOverviewPanel open={overviewOpen} onClose={onCloseOverview} />}
+        {state.selectedRegionId ? <RegionalImpactPanel onBackToOverview={onReadMore} /> : <VolcanoOverviewPanel open={overviewOpen} onClose={onCloseOverview} />}
       </div>
 
       {/* On small screens the overview card and key sit below the map instead of covering it */}

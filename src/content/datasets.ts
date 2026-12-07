@@ -52,7 +52,10 @@ export default defineDatasets([
     notes:
       "Mann & Jones (2003). Decadally-resolved series given at annual steps (T-anom). The authors give a constant one-standard-error uncertainty of ±0.16 °C. A 40-year smoothed version is also in the CSV ('smooth' column).",
     color: "#4f7fae",
+    // Baseline checked against the NOAA data files (mann2003b-nh-noaa.txt and
+    // mann2003b-sh-noaa.txt): "anomalies based on 1961-1990 instrumental reference period".
     referenceValue: 0,
+    referenceLabel: "1961–1990 average",
   },
   {
     id: "sh-temperature",
@@ -72,6 +75,9 @@ export default defineDatasets([
     notes:
       "Mann & Jones (2003). Decadally-resolved series given at annual steps (T-anom). The authors give a constant one-standard-error uncertainty of ±0.19 °C. A 40-year smoothed version is also in the CSV ('smooth' column).",
     color: "#6f8f78",
+    // Baseline checked against the NOAA data files (mann2003b-nh-noaa.txt and
+    // mann2003b-sh-noaa.txt): "anomalies based on 1961-1990 instrumental reference period".
     referenceValue: 0,
+    referenceLabel: "1961–1990 average",
   },
 ]);

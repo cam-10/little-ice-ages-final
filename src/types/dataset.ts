@@ -31,7 +31,7 @@ export interface DatasetConfig {
   /** TRUE for the illustrative demo files. Shows a persistent warning. */
   isDemo: boolean;
   sourceIds: string[];
-  /** Explanation shown by the panel's ⓘ button. */
+  /** Explanation shown by the panel's "What does this show?" button. */
   description: string;
   notes?: string;
   /** Line colour (CSS). */
@@ -40,6 +40,13 @@ export interface DatasetConfig {
   yDomain?: [number, number];
   /** Draw a dashed reference line at this value (e.g. 0 for anomalies). */
   referenceValue?: number;
+  /** Short label drawn on the reference line, e.g. "1961–1990 average". */
+  referenceLabel?: string;
+  /**
+   * One plain-language line under the panel title. Wording comes from the group;
+   * until it is set, a marked placeholder is shown.
+   */
+  caption?: string;
   /**
    * "line" (default): a continuous time series.
    * "events": one row per event (e.g. eruptions), drawn as vertical bars from

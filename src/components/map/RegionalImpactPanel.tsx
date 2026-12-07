@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { MapPin, X } from "lucide-react";
+import { ArrowLeft, MapPin, X } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { assetUrl } from "../../lib/assets";
 import { StatusBadge } from "../ui/Badges";
@@ -12,7 +12,7 @@ import { sidePanelClass } from "./sidePanel";
  * map on desktop and as a bottom sheet on small screens, so the map stays
  * visible and interactive. Opens only when a dot is clicked.
  */
-export function RegionalImpactPanel() {
+export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: () => void }) {
   const { state, dispatch, selectedEvent } = useExplorer();
   const impact = selectedEvent?.regionalImpacts.find((r) => r.id === state.selectedRegionId) ?? null;
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -40,6 +40,14 @@ export function RegionalImpactPanel() {
     <aside aria-labelledby="impact-panel-title" className={sidePanelClass}>
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
+          {/* "Close" leaves the blurb; this link goes back to the eruption's full overview. */}
+          <button
+            type="button"
+            onClick={onBackToOverview}
+            className="-ml-1 mb-2 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
+          >
+            <ArrowLeft size={12} aria-hidden /> Back to overview
+          </button>
           {impact.title && (
             <div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-sky">
               <MapPin size={13} aria-hidden /> {impact.locationName}
