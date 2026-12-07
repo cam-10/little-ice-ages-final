@@ -14,6 +14,7 @@ import TextSymbol from "@arcgis/core/symbols/TextSymbol.js";
 import SimpleRenderer from "@arcgis/core/renderers/SimpleRenderer.js";
 import FeatureReductionCluster from "@arcgis/core/layers/support/FeatureReductionCluster.js";
 import LabelClass from "@arcgis/core/layers/support/LabelClass.js";
+import * as reactiveUtils from "@arcgis/core/core/reactiveUtils.js";
 import type { VolcanicEvent } from "../../types/event";
 import type { EventMapLayer, LayerCategory, LayerStatus } from "../../types/mapLayer";
 import { configureArcGIS } from "./setup";
@@ -27,6 +28,8 @@ export interface MapCallbacks {
   onSelectRegion: (regionId: string) => void;
   onLayerStatus: (layerId: string, status: LayerStatus) => void;
   onBasemapError: (message: string) => void;
+  /** The basemap (ocean, graticule and country shapes) has finished drawing for the first time. */
+  onMapReady: () => void;
 }
 
 export interface LayerDisplayState {
@@ -117,7 +120,8 @@ export class ExplorerMapController {
     this.view.when(
       () => this.checkBasemap(),
       (err: Error) => {
-        if (err?.name !== "AbortError" && !this.destroyed) callbacks.onBasemapError(`The map could not start: ${err.message}`);
+        // An abort is only expected while the map is being torn down; otherwise it is a real failure.
+        if (!this.destroyed) callbacks.onBasemapError(`The map could not start${err?.message ? `: ${err.message}` : "."}`);
       },
     );
 
@@ -144,11 +148,16 @@ export class ExplorerMapController {
     );
   }
 
+  /** Reports when the country shapes have drawn, or that they could not be loaded. */
   private async checkBasemap() {
     try {
       await this.countries.load();
-    } catch (err) {
-      if ((err as Error)?.name === "AbortError" || this.destroyed) return;
+      const layerView = await this.view.whenLayerView(this.countries);
+      await reactiveUtils.whenOnce(() => !layerView.updating);
+      if (!this.destroyed) this.callbacks.onMapReady();
+    } catch {
+      // An abort is only expected while the map is being torn down; otherwise it is a real failure.
+      if (this.destroyed) return;
       this.callbacks.onBasemapError(
         "Country outlines could not be loaded (offline, or the map service is blocked). Event layers and markers still work.",
       );

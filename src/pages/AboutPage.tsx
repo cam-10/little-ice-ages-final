@@ -62,7 +62,7 @@ export default function AboutPage() {
                 <WithPlaceholders text={site.instructor} />
               </dd>
             </dl>
-            {site.placeholder && <p className="mt-3 text-[12.5px] text-amber-ink">Placeholders — edit src/content/site.ts.</p>}
+            {import.meta.env.DEV && site.placeholder && <p className="mt-3 text-[12.5px] text-amber-ink">Placeholders — edit src/content/site.ts.</p>}
           </div>
         </aside>
       </div>
@@ -88,7 +88,8 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          {contributors.some((c) => c.placeholder) && (
+          {/* Maintainer reminders are shown only while developing, like the Content check badge. */}
+          {import.meta.env.DEV && contributors.some((c) => c.placeholder) && (
             <p className="mt-4 text-[13px] text-text-muted">Contributor entries are placeholders — edit src/content/contributors.ts.</p>
           )}
         </section>

@@ -11,10 +11,14 @@ import type { MapApi } from "./ArcGISMapCanvas";
 
 const ArcGISMapCanvas = lazy(() => import("./ArcGISMapCanvas"));
 
-function MapLoading() {
+/** If the basemap still hasn't drawn after this long, say so and offer a retry. */
+const SLOW_MAP_MS = 20_000;
+
+/** "Loading map…" status. Covers the stage while the map code downloads, then floats over it until the basemap has drawn. */
+function MapLoading({ cover }: { cover: boolean }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-paper-2" role="status">
-      <div className="flex items-center gap-2 text-[13px] text-text-muted">
+    <div className={`pointer-events-none absolute inset-0 z-[5] flex items-center justify-center ${cover ? "bg-paper-2" : ""}`} role="status">
+      <div className="flex items-center gap-2 rounded-full border border-paper-3 bg-surface px-3.5 py-1.5 text-[13px] text-text-muted shadow-sm">
         <Globe2 size={16} className="animate-pulse" aria-hidden /> Loading map…
       </div>
     </div>
@@ -41,21 +45,55 @@ export function MapStage() {
   }, [selectedEvent]);
   const [api, setApi] = useState<MapApi | null>(null);
   const [basemapError, setBasemapError] = useState<string | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  // Bumping this remounts the map from scratch ("Try again").
+  const [mapAttempt, setMapAttempt] = useState(0);
   const onApi = useCallback((a: MapApi | null) => setApi(a), []);
+  const onReady = useCallback(() => {
+    setMapReady(true);
+    setBasemapError(null);
+  }, []);
+  const retryMap = () => {
+    setBasemapError(null);
+    setMapReady(false);
+    setMapAttempt((n) => n + 1);
+  };
+  // Dismissing means "carry on with what loaded": stop waiting, so no loading status or new message comes back.
+  const dismissMapError = () => {
+    setBasemapError(null);
+    setMapReady(true);
+  };
+
+  // A map that never finishes drawing gets the same message and retry as one that fails outright.
+  useEffect(() => {
+    if (mapReady || basemapError) return;
+    const t = setTimeout(() => setBasemapError("The map is taking longer than usual to load. Check your connection, or try again."), SLOW_MAP_MS);
+    return () => clearTimeout(t);
+  }, [mapReady, basemapError, mapAttempt]);
 
   return (
     <div>
       {/* Large but not full-screen: leaves room above and below so the page can still be scrolled past the map. */}
       <div className="relative h-[82vh] min-h-[560px] w-full overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
-        <Suspense fallback={<MapLoading />}>
-          <ArcGISMapCanvas onApi={onApi} onBasemapError={setBasemapError} />
+        <Suspense fallback={<MapLoading cover />}>
+          <ArcGISMapCanvas key={mapAttempt} onApi={onApi} onBasemapError={setBasemapError} onReady={onReady} />
         </Suspense>
+        {/* Once the map code has loaded (api set), the status floats over the map until the basemap has drawn. */}
+        {api && !mapReady && !basemapError && <MapLoading cover={false} />}
 
         {basemapError && (
-          <div role="alert" className="absolute top-3 left-1/2 z-30 flex max-w-md -translate-x-1/2 items-start gap-2 rounded-lg border border-paper-3 bg-surface px-3 py-2 text-[12.5px] text-warn shadow-sm">
-            <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden />
-            <span>{basemapError}</span>
-            <button type="button" onClick={() => setBasemapError(null)} aria-label="Dismiss" className="ml-1 text-text-muted hover:text-text">
+          <div
+            role="alert"
+            className="absolute top-3 left-1/2 z-30 flex w-[min(28rem,calc(100%-1.5rem))] -translate-x-1/2 items-start gap-2 rounded-lg border border-paper-3 bg-surface px-3 py-2.5 text-[13px] text-warn shadow-sm"
+          >
+            <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
+            <div className="min-w-0 flex-1">
+              <p>{basemapError}</p>
+              <button type="button" onClick={retryMap} className="mt-2 rounded-full border border-paper-3 px-3 py-1 text-[12.5px] font-medium text-text hover:bg-paper-2">
+                Try again
+              </button>
+            </div>
+            <button type="button" onClick={dismissMapError} aria-label="Dismiss" className="mt-0.5 shrink-0 text-text-muted hover:text-text">
               <X size={14} aria-hidden />
             </button>
           </div>

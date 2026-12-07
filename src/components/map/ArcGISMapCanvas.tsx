@@ -1,7 +1,7 @@
 // The only React component that touches the ArcGIS SDK. It is lazy-loaded so
 // the large SDK only downloads when the explorer opens.
 import "@arcgis/core/assets/esri/themes/light/main.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExplorerMapController, type LayerDisplayState } from "../../lib/arcgis/ExplorerMapController";
 import { useExplorer } from "../../state/ExplorerContext";
 import { explorerSettings, globalLayers, layerCategories } from "../../content";
@@ -13,12 +13,17 @@ export interface MapApi {
   focusSelected: () => void;
 }
 
+/** Ctrl on Windows/Linux, ⌘ on Apple devices: the key that makes the wheel zoom the map. */
+const zoomKey = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
+
 export default function ArcGISMapCanvas({
   onApi,
   onBasemapError,
+  onReady,
 }: {
   onApi: (api: MapApi | null) => void;
   onBasemapError: (message: string) => void;
+  onReady: () => void;
 }) {
   const { state, dispatch, events, selectedEvent } = useExplorer();
   const [theme] = useTheme();
@@ -27,6 +32,7 @@ export default function ArcGISMapCanvas({
   const firstShow = useRef(true);
   const latest = useRef({ state, selectedEvent, events });
   latest.current = { state, selectedEvent, events };
+  const [wheelHint, setWheelHint] = useState(false);
 
   const displayState = (): LayerDisplayState => ({
     layerVisible: latest.current.state.layerVisible,
@@ -43,6 +49,7 @@ export default function ArcGISMapCanvas({
         onSelectRegion: (regionId) => dispatch({ type: "openRegion", regionId }),
         onLayerStatus: (layerId, status) => dispatch({ type: "setLayerStatus", layerId, status }),
         onBasemapError,
+        onMapReady: onReady,
       },
       { basemap: explorerSettings.basemap, categoryOrder: layerCategories.map((c) => ({ id: c.id, drawOrder: c.drawOrder })) },
     );
@@ -65,6 +72,27 @@ export default function ArcGISMapCanvas({
       controller.destroy();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // The map fills most of the screen, so a plain mouse wheel scrolls the page
+  // past it instead of zooming. Ctrl/⌘ + wheel (also a trackpad pinch, which
+  // browsers report as Ctrl + wheel) still reaches the map and zooms it.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.stopPropagation(); // keeps the event from the map; the browser scrolls the page as usual
+      setWheelHint(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setWheelHint(false), 1400);
+    };
+    el.addEventListener("wheel", onWheel, { capture: true, passive: true });
+    return () => {
+      el.removeEventListener("wheel", onWheel, { capture: true });
+      clearTimeout(timer);
+    };
   }, []);
 
   // Selected eruption changed (or cleared) → swap volcano markers, dots and event layers.
@@ -93,15 +121,23 @@ export default function ArcGISMapCanvas({
   }, [state.layerVisible, state.layerOpacity]);
 
   return (
-    <div
-      ref={containerRef}
-      className="explorer-map absolute inset-0"
-      role="application"
-      aria-label={
-        selectedEvent
-          ? `World map showing ${selectedEvent.name} and its regional-impact dots. The overview card and "Read more" list the same places for keyboard users.`
-          : "World map showing all volcanoes in the exhibit. Select one on the timeline below or click its marker."
-      }
-    />
+    <>
+      <div
+        ref={containerRef}
+        className="explorer-map absolute inset-0"
+        role="application"
+        aria-label={
+          selectedEvent
+            ? `World map showing ${selectedEvent.name} and its regional-impact dots. The overview card and "Read more" list the same places for keyboard users.`
+            : "World map showing all volcanoes in the exhibit. Select one on the timeline below or click its marker."
+        }
+      />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 bottom-12 z-20 flex justify-center transition-opacity duration-300 ${wheelHint ? "opacity-100" : "opacity-0"}`}
+      >
+        <span className="rounded-full bg-ink-900/80 px-3.5 py-1.5 text-[13px] text-paper shadow-sm">Use {zoomKey} + scroll to zoom the map</span>
+      </div>
+    </>
   );
 }
