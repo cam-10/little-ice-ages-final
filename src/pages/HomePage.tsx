@@ -1,15 +1,15 @@
 import { Link } from "react-router";
-import { ArrowRight, Globe2, LineChart, MapPin, MousePointerClick } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { events, site } from "../content";
 import { buttonClass } from "../components/ui/Button";
 import { HeroVisual } from "../components/home/HeroVisual";
 import { IntroVideoSection } from "../components/home/IntroVideoSection";
 
 const STEPS = [
-  { icon: Globe2, title: "See all the volcanoes", text: "Start from a world map of every eruption in the exhibit." },
-  { icon: MousePointerClick, title: "Select a volcano", text: "Click one on the map or timeline to see its overall story." },
-  { icon: LineChart, title: "Explore the graphs", text: "Volcanic sulfur and hemisphere temperatures on one time axis." },
-  { icon: MapPin, title: "Read regional impacts", text: "Click blue dots on the map to read about specific places." },
+  { title: "See all the volcanoes", text: "Start from a world map of every eruption in the exhibit." },
+  { title: "Select a volcano", text: "Click one on the map or timeline to see its overall story." },
+  { title: "Explore the graphs", text: "Volcanic sulfur and hemisphere temperatures on one time axis." },
+  { title: "Read regional impacts", text: "Click blue dots on the map to read about specific places." },
 ];
 
 export default function HomePage() {
@@ -40,16 +40,20 @@ export default function HomePage() {
       <section className="border-t border-paper-3">
         <div className="container-wide py-14">
           <h2 className="text-2xl">How it works</h2>
-          {/* Phones: a plain numbered list divided by hairlines. Wider screens: four cards. */}
-          <ol className="mt-4 grid divide-y divide-paper-3 sm:mt-6 sm:gap-4 sm:divide-y-0 sm:grid-cols-2 lg:grid-cols-4">
+          {/* A numbered sequence: on phones a list divided by hairlines; on wider screens the numbers sit on one shared line. */}
+          <ol className="mt-4 grid divide-y divide-paper-3 sm:mt-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:divide-y-0 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="py-3.5 sm:rounded-xl sm:border sm:border-paper-3 sm:bg-surface sm:p-5">
-                <div className="flex items-center gap-2.5">
-                  <s.icon size={18} className="text-sky" aria-hidden />
-                  <span className="text-[12px] font-semibold text-text-faint">Step {i + 1}</span>
+              <li key={s.title} className="relative flex gap-4 py-4 sm:block sm:border-t sm:border-paper-3 sm:pt-7 sm:pb-0">
+                <span
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-paper-3 bg-paper font-serif text-[16px] font-semibold text-lava-ink tabular-nums sm:absolute sm:-top-4 sm:left-0"
+                  aria-hidden
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-[18px]">{s.title}</h3>
+                  <p className="mt-1 text-[14px] leading-relaxed text-text-muted">{s.text}</p>
                 </div>
-                <h3 className="mt-1.5 text-[18px] sm:mt-3">{s.title}</h3>
-                <p className="mt-1 text-[14px] leading-relaxed text-text-muted">{s.text}</p>
               </li>
             ))}
           </ol>

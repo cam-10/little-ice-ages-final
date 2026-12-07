@@ -107,7 +107,7 @@ const SECTIONS: { id: string; title: string; points: string[] }[] = [
 export default function MethodologyPage() {
   return (
     <div className="pb-24">
-      <PageHeader eyebrow="How to use" title="Reading the exhibit">
+      <PageHeader title="Reading the exhibit">
         A short guide to the explorer's controls, maps, charts and written descriptions.
       </PageHeader>
 
