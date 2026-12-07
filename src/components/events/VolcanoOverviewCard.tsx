@@ -6,9 +6,10 @@ import { PlaceholderNote } from "../ui/Placeholder";
  * Card on the map.
  *  - No eruption selected: a short prompt and a list of the volcanoes to pick from.
  *  - Eruption selected: the "big picture" preview (name, date, location,
- *    summary), "Read more", and a way back to all volcanoes.
+ *    summary), "Read more", and a way back to all volcanoes. While the full
+ *    overview is open beside it (`collapsed`), only the heading lines stay.
  */
-export function VolcanoOverviewCard({ onReadMore }: { onReadMore: () => void }) {
+export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadMore: () => void; collapsed?: boolean }) {
   const { selectedEvent: e, events, dispatch } = useExplorer();
 
   if (!e) {
@@ -60,14 +61,16 @@ export function VolcanoOverviewCard({ onReadMore }: { onReadMore: () => void }) 
         <span className="font-semibold text-lava-ink">{e.dateLabel ?? e.year}</span>
         <span className="text-text-muted"> · {e.location.name}</span>
       </p>
-      {e.summary.trim() ? (
+      {collapsed ? null : e.summary.trim() ? (
         <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-text">{e.summary.replace(/\*/g, "")}</p>
       ) : (
         <PlaceholderNote className="mt-2.5 text-[13px]">The volcano overview will be added by students.</PlaceholderNote>
       )}
-      <button type="button" onClick={onReadMore} className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-sky hover:underline">
-        Read more <ArrowRight size={13} aria-hidden />
-      </button>
+      {!collapsed && (
+        <button type="button" onClick={onReadMore} className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-sky hover:underline">
+          Read more <ArrowRight size={13} aria-hidden />
+        </button>
+      )}
     </article>
   );
 }

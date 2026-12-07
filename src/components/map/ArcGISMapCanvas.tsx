@@ -31,6 +31,21 @@ function coveredEdges(el: HTMLElement | null) {
   return { top: 0, right: 0, bottom: Math.round(height * 0.64) + 8, left: 52 };
 }
 
+/**
+ * Pixels hidden on each edge when an eruption is first selected: on desktop the
+ * overview card sits top-left beside the zoom buttons (only when the map is wide
+ * enough to keep room beside it); on phones the card sits below the map.
+ */
+function fitInsets(el: HTMLElement | null, sidePanelOpen: boolean) {
+  const width = el?.clientWidth ?? 0;
+  if (window.matchMedia("(min-width: 768px)").matches) {
+    const withCard = 60 + 290 + 12;
+    const right = sidePanelOpen ? 380 + 12 : 16;
+    return { top: 12, right, bottom: 40, left: width - withCard - right >= 360 ? withCard : 56 };
+  }
+  return { top: 8, right: 8, bottom: 8, left: 52 };
+}
+
 /** Ctrl on Windows/Linux, ⌘ on Apple devices: the key that makes the wheel zoom the map. */
 const zoomKey = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
 
@@ -38,10 +53,13 @@ export default function ArcGISMapCanvas({
   onApi,
   onBasemapError,
   onReady,
+  sidePanelOpen,
 }: {
   onApi: (api: MapApi | null) => void;
   onBasemapError: (message: string) => void;
   onReady: () => void;
+  /** The overview or a regional blurb is open over the right edge of the map. */
+  sidePanelOpen: boolean;
 }) {
   const { state, dispatch, events, selectedEvent } = useExplorer();
   const [theme] = useTheme();
@@ -50,6 +68,8 @@ export default function ArcGISMapCanvas({
   const firstShow = useRef(true);
   const latest = useRef({ state, selectedEvent, events });
   latest.current = { state, selectedEvent, events };
+  const latestPanel = useRef(sidePanelOpen);
+  latestPanel.current = sidePanelOpen;
   const [wheelHint, setWheelHint] = useState(false);
 
   const displayState = (): LayerDisplayState => ({
@@ -80,7 +100,10 @@ export default function ArcGISMapCanvas({
       goHome: () => controller.goHome(),
       focusSelected: () => {
         const e = latest.current.selectedEvent;
-        if (e) controller.focusEvent(e);
+        if (e) {
+          controller.setFitInsets(fitInsets(containerRef.current, latestPanel.current));
+          controller.focusEvent(e);
+        }
         else controller.goHome();
       },
     });
@@ -117,10 +140,20 @@ export default function ArcGISMapCanvas({
   useEffect(() => {
     const controller = controllerRef.current;
     if (!controller) return;
+    controller.setFitInsets(fitInsets(containerRef.current, latestPanel.current));
     controller.showEvent(selectedEvent, events, globalLayers, displayState(), !firstShow.current);
     firstShow.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedEvent, events]);
+
+  // Overview opened over the right edge → if it now hides any of the eruption's dots, refit beside it.
+  useEffect(() => {
+    const controller = controllerRef.current;
+    if (!controller || !sidePanelOpen || !selectedEvent || state.selectedRegionId) return;
+    controller.setFitInsets(fitInsets(containerRef.current, true));
+    controller.fitEventIfHidden(selectedEvent);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sidePanelOpen]);
 
   // Open regional blurb → highlight its dot, and bring it into view beside the panel
   // (e.g. a place chosen from the overview's list may be off-screen).

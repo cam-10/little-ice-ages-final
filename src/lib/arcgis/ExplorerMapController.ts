@@ -366,6 +366,54 @@ export class ExplorerMapController {
     );
   }
 
+  /** Pixels on each edge of the map hidden by the overview card and other overlays; set by the canvas before showEvent. */
+  private fitInsets = { top: 24, right: 24, bottom: 32, left: 56 };
+
+  setFitInsets(insets: { top: number; right: number; bottom: number; left: number }) {
+    this.fitInsets = insets;
+  }
+
+  /**
+   * Centre and scale that fit the volcano and every one of its regional dots
+   * inside the part of the map not covered by the overview card. Never zooms
+   * in closer than the event's own mapZoom, nor out past the whole world.
+   */
+  private fitEventTarget(event: VolcanicEvent) {
+    const closest = scaleForZoom(event.mapZoom ?? 4);
+    const pts = [event.location, ...event.regionalImpacts].map((p) => toViewPoint(p.longitude, p.latitude));
+    const xs = pts.map((p) => p.x);
+    const ys = pts.map((p) => p.y);
+    const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const { width, height } = this.view;
+    const pad = 40; // keeps dots and their labels off the very edge
+    const inset = this.fitInsets;
+    const freeW = Math.max(120, width - inset.left - inset.right - 2 * pad);
+    const freeH = Math.max(120, height - inset.top - inset.bottom - 2 * pad);
+    const scalePerRes = this.view.scale / this.view.resolution;
+    const fitScale = Math.max((maxX - minX) / freeW, (maxY - minY) / freeH) * scalePerRes;
+    const scale = Math.min(MIN_SCALE, Math.max(closest, fitScale));
+    const res = scale / scalePerRes;
+    // Put the middle of the dots at the middle of the uncovered area (screen y runs down, map y runs up).
+    const offX = (inset.left - inset.right) / 2;
+    const offY = (inset.top - inset.bottom) / 2;
+    const centre = new Point({ x: (minX + maxX) / 2 - offX * res, y: (minY + maxY) / 2 + offY * res, spatialReference: VIEW_SR });
+    return { target: centre, scale };
+  }
+
+  /** Refits to the event only if the volcano or one of its dots is off-screen or under an overlay. */
+  fitEventIfHidden(event: VolcanicEvent) {
+    void this.ready.then(() => {
+      if (this.destroyed) return;
+      const { width, height } = this.view;
+      const i = this.fitInsets;
+      const hidden = [event.location, ...event.regionalImpacts].some((p) => {
+        const s = this.view.toScreen(toViewPoint(p.longitude, p.latitude));
+        return !s || s.x < i.left + 12 || s.x > width - i.right - 12 || s.y < i.top + 12 || s.y > height - i.bottom - 12;
+      });
+      if (hidden) void this.view.goTo(this.fitEventTarget(event), { animate: !prefersReducedMotion(), duration: 700, easing: "ease-in-out" }).catch(() => {});
+    });
+  }
+
   /**
    * Brings a regional-impact dot into view when its blurb opens. If the dot is
    * off-screen or would sit under the side panel (`covered` = pixels hidden on
@@ -475,12 +523,9 @@ export class ExplorerMapController {
     this.applyDisplayState(state);
 
     if (gen === this.generation) {
-      // Zoom to the selected volcano, or out to the whole globe when none is selected.
-      const target = event
-        ? { target: toViewPoint(event.location.longitude, event.location.latitude), scale: scaleForZoom(event.mapZoom ?? 4) }
-        : worldExtent().expand(1.04);
+      // Zoom to the selected volcano and all of its regional dots, or out to the whole globe when none is selected.
       this.view
-        .when(() => this.view.goTo(target, { animate: animate && !prefersReducedMotion(), duration: 900, easing: "cubic-in-out" }))
+        .when(() => this.view.goTo(event ? this.fitEventTarget(event) : worldExtent().expand(1.04), { animate: animate && !prefersReducedMotion(), duration: 900, easing: "cubic-in-out" }))
         .catch(() => {
           /* interrupted by another navigation or by unmount */
         });
@@ -534,10 +579,7 @@ export class ExplorerMapController {
   focusEvent(event: VolcanicEvent) {
     void this.ready
       .then(() =>
-        this.view.goTo(
-          { target: toViewPoint(event.location.longitude, event.location.latitude), scale: scaleForZoom(event.mapZoom ?? 4) },
-          { animate: !prefersReducedMotion(), duration: 700 },
-        ),
+        this.view.goTo(this.fitEventTarget(event), { animate: !prefersReducedMotion(), duration: 700 }),
       )
       .catch(() => {});
   }

@@ -4,9 +4,9 @@
  * axes line up exactly regardless of y-axis label length.
  */
 export const CHART_MARGIN = { left: 56, right: 16 };
-export const PANEL_HEIGHT = 100;
-export const PLOT_TOP = 6;
-export const PLOT_BOTTOM = 92;
+export const PANEL_HEIGHT = 136;
+export const PLOT_TOP = 8;
+export const PLOT_BOTTOM = 126;
 
 /** Muted chart colours and neutral greys — CSS variables, so they follow light/dark mode (src/styles/index.css). */
 export const CHART_COLORS = {

@@ -39,6 +39,8 @@ export function MapStage() {
     if (state.selectedRegionId) dispatch({ type: "closeRegion" });
     setOverviewOpen(true);
   };
+  // While the full overview is open beside it, the card shrinks to its heading so the same text isn't shown twice.
+  const cardCollapsed = overviewOpen && !state.selectedRegionId && !!selectedEvent;
   // Returning to "all volcanoes" closes the overview.
   useEffect(() => {
     if (!selectedEvent) setOverviewOpen(false);
@@ -73,10 +75,17 @@ export function MapStage() {
 
   return (
     <div>
-      {/* Large but not full-screen: leaves room above and below so the page can still be scrolled past the map. */}
-      <div className="relative h-[82vh] min-h-[560px] w-full overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
+      {/* On desktop the map takes a little over half the screen, so the timeline and the top of the graphs show
+          without scrolling. Phones keep a tall map (step 7 revisits phones). */}
+      <div className="relative h-[82vh] min-h-[560px] w-full md:h-[56vh] md:min-h-[440px] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
         <Suspense fallback={<MapLoading cover />}>
-          <ArcGISMapCanvas key={mapAttempt} onApi={onApi} onBasemapError={setBasemapError} onReady={onReady} />
+          <ArcGISMapCanvas
+            key={mapAttempt}
+            onApi={onApi}
+            onBasemapError={setBasemapError}
+            onReady={onReady}
+            sidePanelOpen={(overviewOpen && !!selectedEvent) || !!state.selectedRegionId}
+          />
         </Suspense>
         {/* Once the map code has loaded (api set), the status floats over the map until the basemap has drawn. */}
         {api && !mapReady && !basemapError && <MapLoading cover={false} />}
@@ -114,7 +123,7 @@ export function MapStage() {
 
         {/* Volcano overview, top-left beside the zoom controls (desktop) */}
         <div className="pointer-events-none absolute top-3 left-[60px] z-10 hidden md:block">
-          <VolcanoOverviewCard onReadMore={onReadMore} />
+          <VolcanoOverviewCard onReadMore={onReadMore} collapsed={cardCollapsed} />
         </div>
 
         {/* Map key, bottom-left above the attribution */}
@@ -129,7 +138,7 @@ export function MapStage() {
 
       {/* On small screens the overview card and key sit below the map instead of covering it */}
       <div className="mt-3 md:hidden">
-        <VolcanoOverviewCard onReadMore={onReadMore} />
+        <VolcanoOverviewCard onReadMore={onReadMore} collapsed={cardCollapsed} />
       </div>
       <div className="mt-3 sm:hidden">
         <MapLegend />
