@@ -1,0 +1,15 @@
+// Shared text for Komagatake (1640) and Mount Parker (1641).
+// Their effects cannot be told apart because the eruptions were so close in
+// time, so the group writes ONE volcano overview and shares the Ming China and
+// Europe blurbs between both volcanoes. Edit the text here once and both
+// volcanoes update. (Files starting with "_" are not events themselves.)
+
+/** The joint volcano overview — not written yet. Leave "" until it is. */
+export const JOINT_OVERVIEW = "";
+export const JOINT_OVERVIEW_SOURCES: string[] = [];
+
+export const MING_CHINA_SOURCES = ["shen-2007", "stoffel-2022", "parker-2008", "brook-2023", "zheng-2014", "gao-2021"];
+export const EUROPE_SOURCES = ["stoffel-2022", "brazdil-2023", "parker-2008", "degroot-2018"];
+
+export const MING_CHINA ="Volcanic cooling from the Parker and Komagatake eruptions, as well as the weakened summer monsoon it produced, may have intensified the Chongzhen Great Drought of 1638, which spread from 91 to 303 counties by 1640 (Shen et al., 2007; Stoffel et al., 2022). Varying extreme conditions were also observed throughout China: 1640 was the driest recorded year for North China in five centuries, the Grand Canal in Shandong dried up, and a chronicler from Shanghai wrote in 1641 that it had been cold and rainy since New Year (Parker, 2008). During what Brook calls the Chongzhen Slough (1638-1644), grain prices soared as per capita production decreased, peasant uprisings became more frequent, and a Neiqiu county chronicle details people eating weeds and selling their children to purchase grain (Brook, 2023; Zheng et al., 2014). While the fall of the Ming Dynasty in 1644 cannot be solely attributed to Parker and Komagatake, there is an association between dynastic collapse and volcanic eruptions in Chinese history, and Gao et al. argue that eruptions can be the deciding factor when a state is already under stress (e.g., due to warfare) (Gao et al., 2021).";
+export const EUROPE = "Following the Parker and Komagatake eruptions, which likely disrupted the North Atlantic Oscillation, more erratic weather was observed throughout western Europe. Persistent dry, hazy fog was recorded in Germany (1641-1642), the Seine froze six times from 1635 to 1646, and the summer of 1641 saw temperatures 1.19 ℃ below average across Europe (Stoffel et al., 2022). Central Europe also experienced extreme climate effects, with late spring and early autumn frosts, floods, and droughts, all of which hindered grain and grape harvests (Brázdil et al., 2023). Following the eruptions, rebellion began in Ireland in October 1641, with an estimated 15-20% country-wide mortality, while wheat prices rose in France in 1641-1642 (Stoffel et al., 2022). However, some crises in Europe were already under way before the eruptions: Parker ties both the Catalan revolt (1640) and Scotland's Covenanting revolt (1637) to harvest failures driven by earlier drought (Parker, 2008). But not every society suffered. With their diverse, maritime commercial economy and a period of favorable weather, the Dutch thrived while many neighboring countries endured economic and social hardship (Degroot, 2018).";

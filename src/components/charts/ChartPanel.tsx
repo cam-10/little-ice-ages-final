@@ -1,0 +1,240 @@
+import { memo, useMemo } from "react";
+import { scaleLinear, type ScaleLinear } from "d3-scale";
+import { area, line } from "d3-shape";
+import { AlertTriangle, Loader2 } from "lucide-react";
+import type { DataPoint, LoadedDataset } from "../../types/dataset";
+import type { VolcanicEvent } from "../../types/event";
+import { continuousRuns, sampleAt, valueExtent, visibleSlice } from "../../lib/data/timeSeries";
+import { eventTime } from "../../lib/events";
+import { InfoPopover } from "../ui/InfoPopover";
+import { ClassificationBadge } from "../ui/Badges";
+import { SourceList } from "../references/SourceList";
+import { CHART_COLORS, CHART_MARGIN, PANEL_HEIGHT, PLOT_BOTTOM, PLOT_TOP, formatTime, formatValue, plotWidth, tickFormatter } from "./chartLayout";
+
+/** For "events" datasets: the rows within a few pixels of the cursor, largest first. */
+function eventsNear(dataset: LoadedDataset, x: ScaleLinear<number, number>, t: number): DataPoint[] {
+  const pxPerYear = Math.abs(x(1) - x(0)) || 1;
+  const tol = Math.max(0.5, 4 / pxPerYear);
+  return dataset.points.filter((p) => p.value !== null && Math.abs(p.t - t) <= tol).sort((a, b) => (b.value as number) - (a.value as number));
+}
+
+function yScaleFor(dataset: LoadedDataset, x: ScaleLinear<number, number>) {
+  const [d0, d1] = x.domain() as [number, number];
+  const visible = visibleSlice(dataset.points, d0, d1);
+  const fitted = valueExtent(visible, dataset.config.referenceValue);
+  const yDomain: [number, number] =
+    dataset.config.yDomain ??
+    (dataset.config.chartType === "events" ? [0, Math.max(1, ...visible.filter((p) => p.t >= d0 && p.t <= d1).map((p) => p.value ?? 0)) * 1.05] : fitted ?? [0, 1]);
+  return { visible, y: scaleLinear().domain(yDomain).range([PLOT_BOTTOM, PLOT_TOP]).nice(3) };
+}
+
+/** The static part of a panel (line, band, gridlines, event lines). Memoised so hovering does not redraw it. */
+const PanelBody = memo(function PanelBody({
+  dataset,
+  x,
+  width,
+  events,
+  selected,
+  clipId,
+}: {
+  dataset: LoadedDataset;
+  x: ScaleLinear<number, number>;
+  width: number;
+  events: VolcanicEvent[];
+  selected: VolcanicEvent | null;
+  clipId: string;
+}) {
+  const { visible, y } = useMemo(() => yScaleFor(dataset, x), [dataset, x]);
+  const yTicks = y.ticks(2);
+  const fmt = tickFormatter(yTicks);
+  const runs = continuousRuns(visible);
+  const lineGen = line<DataPoint>()
+    .x((p) => x(p.t))
+    .y((p) => y(p.value as number));
+  const bandGen = area<DataPoint>()
+    .defined((p) => p.lower != null && p.upper != null)
+    .x((p) => x(p.t))
+    .y0((p) => y(p.lower as number))
+    .y1((p) => y(p.upper as number));
+  const right = width - CHART_MARGIN.right;
+  const selT = selected ? eventTime(selected) : null;
+  const win = selected?.chartWindow;
+  const ref = dataset.config.referenceValue;
+  const isEvents = dataset.config.chartType === "events";
+
+  return (
+    <g>
+      <defs>
+        <clipPath id={clipId}>
+          <rect x={CHART_MARGIN.left} y={0} width={plotWidth(width)} height={PANEL_HEIGHT} />
+        </clipPath>
+      </defs>
+      {yTicks.map((t) => (
+        <g key={t}>
+          <line x1={CHART_MARGIN.left} x2={right} y1={y(t)} y2={y(t)} stroke={CHART_COLORS.grid} />
+          <text x={CHART_MARGIN.left - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={10} fill={CHART_COLORS.label} className="tabular-nums">
+            {fmt(t)}
+          </text>
+        </g>
+      ))}
+      {ref !== undefined && ref >= y.domain()[0] && ref <= y.domain()[1] && (
+        <line x1={CHART_MARGIN.left} x2={right} y1={y(ref)} y2={y(ref)} stroke={CHART_COLORS.axis} strokeDasharray="3 3" />
+      )}
+      <g clipPath={`url(#${clipId})`}>
+        {win && <rect x={x(win[0])} width={Math.max(1, x(win[1]) - x(win[0]))} y={PLOT_TOP - 3} height={PLOT_BOTTOM - PLOT_TOP + 6} fill="rgba(196,103,62,0.08)" />}
+        {events
+          .filter((e) => e.id !== selected?.id)
+          .map((e) => (
+            <line key={e.id} x1={x(eventTime(e))} x2={x(eventTime(e))} y1={PLOT_TOP - 3} y2={PLOT_BOTTOM + 3} stroke={CHART_COLORS.event} strokeDasharray="2 3" />
+          ))}
+        {isEvents &&
+          visible.map((p, i) =>
+            p.value === null ? null : (
+              <line key={`e${i}`} x1={x(p.t)} x2={x(p.t)} y1={y(0)} y2={y(p.value)} stroke={dataset.config.color} strokeWidth={2} strokeLinecap="butt" />
+            ),
+          )}
+        {!isEvents && runs.map((run, i) => (
+          <path key={`b${i}`} d={bandGen(run) ?? undefined} fill={dataset.config.color} opacity={0.12} />
+        ))}
+        {!isEvents && runs.map((run, i) =>
+          run.length === 1 ? (
+            <circle key={`l${i}`} cx={x(run[0].t)} cy={y(run[0].value as number)} r={1.75} fill={dataset.config.color} />
+          ) : (
+            <path key={`l${i}`} d={lineGen(run) ?? undefined} fill="none" stroke={dataset.config.color} strokeWidth={1.25} strokeLinejoin="round" />
+          ),
+        )}
+        {selT !== null && <line x1={x(selT)} x2={x(selT)} y1={PLOT_TOP - 4} y2={PLOT_BOTTOM + 4} stroke={CHART_COLORS.selected} strokeWidth={1.5} />}
+      </g>
+    </g>
+  );
+});
+
+function EventReadout({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleLinear<number, number>; hoverT: number }) {
+  const near = eventsNear(dataset, x, hoverT);
+  if (!near.length) return <span className="text-text-faint">no eruption listed near {Math.floor(hoverT)}</span>;
+  const p = near[0];
+  const label = p.label && p.label !== "N/A" ? p.label : "unidentified eruption";
+  return (
+    <span>
+      <span className="text-text-faint">{Math.floor(p.t)}:</span> <strong className="font-semibold">{formatValue(p.value as number)}</strong>
+      {p.uncertainty != null && <span className="text-text-faint"> ± {formatValue(p.uncertainty)}</span>}{" "}
+      <span className="text-text-faint">{dataset.config.units}</span> · {label}
+      {near.length > 1 && <span className="text-text-faint"> (+{near.length - 1} more nearby)</span>}
+    </span>
+  );
+}
+
+function Readout({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleLinear<number, number>; hoverT: number | null }) {
+  if (hoverT === null || dataset.status !== "ready") return null;
+  if (dataset.config.chartType === "events") return <EventReadout dataset={dataset} x={x} hoverT={hoverT} />;
+  const s = sampleAt(dataset.points, hoverT);
+  const res = dataset.config.temporalResolution;
+  if (s.kind === "none") return <span className="text-text-faint">no sample at {formatTime(hoverT, "annual")}</span>;
+  if (s.kind === "missing") return <span className="text-warn">{formatTime(s.point.t, res)}: missing value</span>;
+  const p = s.point;
+  const range = p.lower != null && p.upper != null ? ` (${formatValue(p.lower)} to ${formatValue(p.upper)})` : "";
+  return (
+    <span>
+      <span className="text-text-faint">{formatTime(p.t, res)}:</span> <strong className="font-semibold">{formatValue(p.value as number)}</strong>{" "}
+      <span className="text-text-faint">
+        {dataset.config.units}
+        {range}
+      </span>
+    </span>
+  );
+}
+
+export function ChartPanel({
+  dataset,
+  x,
+  width,
+  events,
+  selected,
+  hoverT,
+  brush,
+}: {
+  dataset: LoadedDataset;
+  x: ScaleLinear<number, number>;
+  width: number;
+  events: VolcanicEvent[];
+  selected: VolcanicEvent | null;
+  hoverT: number | null;
+  brush: [number, number] | null;
+}) {
+  const c = dataset.config;
+  const [d0, d1] = x.domain();
+  const summary = `${c.title} (${c.units}), ${c.variable}. Showing ${Math.round(d0)} to ${Math.round(d1)}. ${
+    dataset.coverage ? `Data cover ${Math.floor(dataset.coverage[0])}–${Math.floor(dataset.coverage[1])}.` : ""
+  } ${selected ? `Selected event ${selected.name} ${selected.year} is marked.` : "No eruption selected; all eruptions are marked."}`;
+
+  return (
+    <div className="pt-1.5">
+      <div className="flex flex-wrap items-center gap-x-1.5 pr-4 text-[12.5px]" style={{ paddingLeft: CHART_MARGIN.left }}>
+        <span className="h-[2px] w-3 rounded-full" style={{ backgroundColor: c.color }} aria-hidden />
+        <span className="font-medium text-text">{c.title}</span>
+        <span className="text-text-faint">{c.units}</span>
+        <InfoPopover label={`About the ${c.title} graph`}>
+          <span className="block font-semibold">{c.variable}</span>
+          <span className="mt-1 block text-text-muted">{c.description}</span>
+          <span className="mt-2 block text-[11.5px] text-text-muted">
+            Units: {c.units} · Resolution: {c.temporalResolution} · Scope: {c.geographicScope}
+            {dataset.coverage && ` · Coverage: ${Math.floor(dataset.coverage[0])}–${Math.floor(dataset.coverage[1])}`}
+          </span>
+          <span className="mt-1.5 block">
+            <ClassificationBadge value={c.classification} />
+          </span>
+          {c.notes && <span className="mt-1 block text-[11.5px] text-text-muted">{c.notes}</span>}
+          {dataset.issues.length > 0 && <span className="mt-1 block text-[11.5px] text-warn">Data notes: {dataset.issues.join(" ")}</span>}
+          <span className="mt-2 block">
+            <SourceList ids={c.sourceIds} emptyText="No source yet — demo data." />
+          </span>
+        </InfoPopover>
+        <span className="ml-auto text-[11.5px] tabular-nums">
+          <Readout dataset={dataset} x={x} hoverT={hoverT} />
+        </span>
+      </div>
+
+      {dataset.status === "loading" && (
+        <div className="flex items-center gap-2 text-[12px] text-text-faint" style={{ height: PANEL_HEIGHT, paddingLeft: CHART_MARGIN.left }} role="status">
+          <Loader2 size={13} className="animate-spin" aria-hidden /> Loading…
+        </div>
+      )}
+      {dataset.status === "error" && (
+        <div role="alert" className="flex items-center text-[12px] text-warn" style={{ height: PANEL_HEIGHT, paddingLeft: CHART_MARGIN.left }}>
+          <AlertTriangle size={13} className="mr-1.5 shrink-0" aria-hidden />
+          {dataset.issues[0] ?? "This dataset could not be loaded."}
+        </div>
+      )}
+      {dataset.status === "ready" && (
+        <svg width={width} height={PANEL_HEIGHT} role="img" aria-label={summary} className="block overflow-visible">
+          <PanelBody dataset={dataset} x={x} width={width} events={events} selected={selected} clipId={`clip-${c.id}`} />
+          {brush && (
+            <rect
+              x={x(Math.min(...brush))}
+              width={Math.abs(x(brush[1]) - x(brush[0]))}
+              y={PLOT_TOP - 3}
+              height={PLOT_BOTTOM - PLOT_TOP + 6}
+              fill="rgba(79,127,174,0.10)"
+              stroke="rgba(79,127,174,0.45)"
+            />
+          )}
+          {hoverT !== null && hoverT >= d0 && hoverT <= d1 && <HoverMarker dataset={dataset} x={x} hoverT={hoverT} />}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+function HoverMarker({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleLinear<number, number>; hoverT: number }) {
+  const { y } = yScaleFor(dataset, x);
+  const isEvents = dataset.config.chartType === "events";
+  const s = isEvents ? null : sampleAt(dataset.points, hoverT);
+  const ev = isEvents ? eventsNear(dataset, x, hoverT)[0] : undefined;
+  return (
+    <g pointerEvents="none">
+      <line x1={x(hoverT)} x2={x(hoverT)} y1={PLOT_TOP - 4} y2={PLOT_BOTTOM + 4} stroke={CHART_COLORS.cursor} strokeWidth={0.75} opacity={0.6} />
+      {ev && <circle cx={x(ev.t)} cy={y(ev.value as number)} r={3} fill={dataset.config.color} stroke={CHART_COLORS.surface} strokeWidth={1.5} />}
+      {s?.kind === "value" && <circle cx={x(s.point.t)} cy={y(s.point.value as number)} r={3} fill={dataset.config.color} stroke={CHART_COLORS.surface} strokeWidth={1.5} />}
+    </g>
+  );
+}

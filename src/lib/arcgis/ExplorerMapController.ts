@@ -1,0 +1,532 @@
+// Owns the ArcGIS MapView for the Climate Explorer: basemap, category groups,
+// volcano markers, regional-impact dots and event-specific layers. React talks to it
+// through a handful of methods; it reports back through callbacks.
+import ArcGISMap from "@arcgis/core/Map.js";
+import MapView from "@arcgis/core/views/MapView.js";
+import GroupLayer from "@arcgis/core/layers/GroupLayer.js";
+import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer.js";
+import FeatureLayer from "@arcgis/core/layers/FeatureLayer.js";
+import type Layer from "@arcgis/core/layers/Layer.js";
+import Graphic from "@arcgis/core/Graphic.js";
+import Point from "@arcgis/core/geometry/Point.js";
+import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol.js";
+import TextSymbol from "@arcgis/core/symbols/TextSymbol.js";
+import SimpleRenderer from "@arcgis/core/renderers/SimpleRenderer.js";
+import FeatureReductionCluster from "@arcgis/core/layers/support/FeatureReductionCluster.js";
+import LabelClass from "@arcgis/core/layers/support/LabelClass.js";
+import type { VolcanicEvent } from "../../types/event";
+import type { EventMapLayer, LayerCategory, LayerStatus } from "../../types/mapLayer";
+import { configureArcGIS } from "./setup";
+import { createLayer, LayerConfigError } from "./layerFactory";
+import { layerPresentation } from "./layerConfig";
+import { createEqualEarthBasemap, type BasemapSettings } from "./basemap";
+import { ensureProjection, MAP_FONT, scaleForZoom, toViewPoint, VIEW_SR, worldExtent } from "./projection";
+
+export interface MapCallbacks {
+  onSelectEvent: (eventId: string) => void;
+  onSelectRegion: (regionId: string) => void;
+  onLayerStatus: (layerId: string, status: LayerStatus) => void;
+  onBasemapError: (message: string) => void;
+}
+
+export interface LayerDisplayState {
+  layerVisible: Record<string, boolean>;
+  layerOpacity: Record<string, number>;
+}
+
+export interface MapSettings {
+  basemap: BasemapSettings;
+  categoryOrder: { id: LayerCategory; drawOrder: number }[];
+}
+
+const COLORS = {
+  lava: "#c4673e",
+  volcanoMuted: "#a39a91",
+  impact: "#3e6f9e",
+  text: "#2b2f36",
+  textMuted: "#6b7079",
+  white: "#ffffff",
+  background: "#fafaf7", // page colour around the Equal Earth globe
+  backgroundDark: "#161b22", // the same in dark mode
+};
+
+/** Most-zoomed-out and most-zoomed-in map scales. */
+const MIN_SCALE = scaleForZoom(0.6);
+const MAX_SCALE = scaleForZoom(12);
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+export class ExplorerMapController {
+  readonly view: MapView;
+  private map: ArcGISMap;
+  private groups = new Map<LayerCategory, GroupLayer>();
+  private volcanoLayer = new GraphicsLayer({ id: "volcano-markers", title: "Volcanoes" });
+  private impactLayer: FeatureLayer | null = null;
+  /** Highlight ring around the selected regional-impact dot. */
+  private selectionLayer = new GraphicsLayer({ id: "impact-selection", title: "Selected regional impact" });
+  private impactIdsByOid = new Map<number, string>();
+  private currentImpacts: VolcanicEvent["regionalImpacts"] = [];
+  private volcanoPositions: { eventId: string; longitude: number; latitude: number }[] = [];
+  /** Created layers by config id. Kept while the controller lives so revisiting an event is instant. */
+  private cache = new Map<string, Layer>();
+  private inFlight = new Map<string, AbortController>();
+  private configs = new Map<string, EventMapLayer>();
+  private activeIds: string[] = [];
+  private generation = 0;
+  private displayState: LayerDisplayState | null = null;
+  private handles: { remove(): void }[] = [];
+  private destroyed = false;
+  /** Resolves once the projection engine is loaded (needed to place lon/lat points). */
+  private ready: Promise<void>;
+  private projectionReady = false;
+  private countries: Layer;
+
+  constructor(container: HTMLDivElement, private callbacks: MapCallbacks, settings: MapSettings) {
+    configureArcGIS();
+    this.ready = ensureProjection().then(() => {
+      this.projectionReady = true;
+    });
+
+    const { basemap, countries } = createEqualEarthBasemap(settings.basemap);
+    this.countries = countries;
+
+    // Category groups, drawn in drawOrder (lowest first = underneath).
+    const ordered = [...settings.categoryOrder].sort((a, b) => a.drawOrder - b.drawOrder);
+    for (const c of ordered) this.groups.set(c.id, new GroupLayer({ id: `group-${c.id}`, title: c.id, visibilityMode: "independent" }));
+    this.groups.get("volcanic")!.add(this.volcanoLayer);
+
+    this.map = new ArcGISMap({ basemap, layers: ordered.map((c) => this.groups.get(c.id)!) });
+
+    this.view = new MapView({
+      container,
+      map: this.map,
+      // Equal Earth (EPSG:8857): an equal-area world projection.
+      spatialReference: VIEW_SR,
+      center: { x: 0, y: 1_500_000, spatialReference: VIEW_SR },
+      scale: scaleForZoom(1.6),
+      background: { color: COLORS.background },
+      constraints: { minScale: MIN_SCALE, maxScale: MAX_SCALE, rotationEnabled: false, snapToZoom: false },
+      popupEnabled: false,
+      // Our own zoom/home buttons replace the default widgets. Attribution is part of the view in SDK 5.x.
+      ui: { components: [] },
+      attributionVisible: true,
+      highlights: [{ name: "default", color: COLORS.lava, haloOpacity: 0.9, fillOpacity: 0.15 }],
+    });
+
+    this.view.when(
+      () => this.checkBasemap(),
+      (err: Error) => {
+        if (err?.name !== "AbortError" && !this.destroyed) callbacks.onBasemapError(`The map could not start: ${err.message}`);
+      },
+    );
+
+    this.handles.push(this.view.on("click", (e) => void this.handleClick(e)));
+    let pending = false;
+    this.handles.push(
+      this.view.on("pointer-move", (e) => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(async () => {
+          pending = false;
+          if (this.destroyed) return;
+          try {
+            const hit = await this.view.hitTest(e, { include: this.markerLayers() });
+            const near = this.markersNear(e.x, e.y);
+            const over = hit.results.length > 0 || near.impacts.length > 0 || near.volcanoes.length > 0;
+            const container = this.view.container as HTMLElement | null;
+            if (container) container.style.cursor = over ? "pointer" : "";
+          } catch {
+            /* ignore */
+          }
+        });
+      }),
+    );
+  }
+
+  private async checkBasemap() {
+    try {
+      await this.countries.load();
+    } catch (err) {
+      if ((err as Error)?.name === "AbortError" || this.destroyed) return;
+      this.callbacks.onBasemapError(
+        "Country outlines could not be loaded (offline, or the map service is blocked). Event layers and markers still work.",
+      );
+    }
+  }
+
+  private markerLayers(): Layer[] {
+    return [this.volcanoLayer, ...(this.impactLayer ? [this.impactLayer] : [])];
+  }
+
+  /**
+   * Fallback hit-testing by screen distance. The SDK's hitTest can briefly
+   * return nothing while clusters are being recomputed, so clicks near a
+   * marker are resolved here instead.
+   */
+  private markersNear(x: number, y: number, radius = 16) {
+    if (!this.projectionReady) return { impacts: [], volcanoes: [] };
+    const near = (lon: number, lat: number) => {
+      const p = this.view.toScreen(toViewPoint(lon, lat));
+      return !!p && Math.hypot(p.x - x, p.y - y) <= radius;
+    };
+    const social = this.groups.get("social")!.visible;
+    const volcanic = this.groups.get("volcanic")!.visible;
+    return {
+      impacts: social ? [...this.currentImpacts].filter((h) => near(h.longitude, h.latitude)) : [],
+      volcanoes: volcanic ? this.volcanoPositions.filter((v) => near(v.longitude, v.latitude)) : [],
+    };
+  }
+
+  private async handleClick(e: Parameters<MapView["hitTest"]>[0]) {
+    // Fast path: resolve clicks near a marker by screen distance (no waiting on the renderer).
+    if ("x" in e) {
+      const { impacts, volcanoes } = this.markersNear(e.x, e.y);
+      if (volcanoes.length) return this.callbacks.onSelectEvent(volcanoes[0].eventId);
+      if (impacts.length === 1) return this.callbacks.onSelectRegion(impacts[0].id);
+      if (impacts.length > 1) {
+        // Several dots under the pointer (a cluster): zoom in to separate them.
+        void this.view.goTo({ target: this.view.toMap({ x: e.x, y: e.y }), scale: this.zoomedInScale(4) }).catch(() => {});
+        return;
+      }
+    }
+    const hit = await this.view.hitTest(e, { include: this.markerLayers() });
+    for (const r of hit.results) {
+      if (r.type !== "graphic") continue;
+      const g = r.graphic;
+      if (g.layer === this.volcanoLayer && g.attributes?.eventId) {
+        this.callbacks.onSelectEvent(g.attributes.eventId);
+        return;
+      }
+      if (this.impactLayer && g.layer === this.impactLayer) {
+        if ((g as Graphic & { isAggregate?: boolean }).isAggregate) {
+          // A cluster of nearby dots: zoom in to separate them.
+          if (g.geometry) void this.view.goTo({ target: g.geometry, scale: this.zoomedInScale(4) }).catch(() => {});
+          return;
+        }
+        const oid = g.getObjectId?.() ?? g.attributes?.ObjectID;
+        const id = g.attributes?.impactId ?? (typeof oid === "number" ? this.impactIdsByOid.get(oid) : undefined);
+        if (id) this.callbacks.onSelectRegion(id);
+        return;
+      }
+    }
+  }
+
+  /** Scale after zooming in by `factor` (e.g. 4 = two zoom levels), within limits. */
+  private zoomedInScale(factor: number) {
+    return Math.max(this.view.scale / factor, MAX_SCALE);
+  }
+
+  /**
+   * Volcano markers: with an eruption selected, only that volcano is shown
+   * (highlighted); with none selected, every volcano is shown so visitors can
+   * see where they all are and click one.
+   */
+  setVolcanoes(events: VolcanicEvent[], selectedId: string | null) {
+    this.volcanoLayer.removeAll();
+    const shown = selectedId ? events.filter((e) => e.id === selectedId) : events;
+    this.volcanoPositions = shown.map((e) => ({ eventId: e.id, longitude: e.location.longitude, latitude: e.location.latitude }));
+    const graphics: Graphic[] = [];
+    // Volcanoes close together (e.g. Samalas and Tambora) get labels on opposite sides so they don't overlap.
+    const labelSide = (e: VolcanicEvent): "above" | "left" | "right" => {
+      const neighbour = shown.find(
+        (o) => o.id !== e.id && Math.abs(o.location.longitude - e.location.longitude) < 8 && Math.abs(o.location.latitude - e.location.latitude) < 6,
+      );
+      if (!neighbour) return "above";
+      return e.location.longitude < neighbour.location.longitude ? "left" : "right";
+    };
+    for (const e of shown) {
+      const selected = e.id === selectedId;
+      const side = labelSide(e);
+      const geometry = toViewPoint(e.location.longitude, e.location.latitude);
+      const attributes = { eventId: e.id, name: e.name };
+      if (selected) {
+        graphics.push(
+          new Graphic({
+            geometry,
+            attributes,
+            symbol: new SimpleMarkerSymbol({ style: "circle", size: 34, color: [196, 103, 62, 0.16], outline: { color: [196, 103, 62, 0.55], width: 1 } }),
+          }),
+        );
+      }
+      graphics.push(
+        new Graphic({
+          geometry,
+          attributes,
+          symbol: new SimpleMarkerSymbol({
+            style: "triangle",
+            size: selected ? 18 : 15,
+            color: COLORS.lava,
+            outline: { color: COLORS.white, width: 1.5 },
+          }),
+        }),
+        new Graphic({
+          geometry,
+          attributes,
+          symbol: new TextSymbol({
+            text: `${e.shortName ?? e.name} ${e.year}`,
+            color: COLORS.text,
+            haloColor: COLORS.white,
+            haloSize: 1.5,
+            ...(side === "above"
+              ? { yoffset: selected ? -22 : -19 }
+              : { xoffset: side === "left" ? -11 : 11, yoffset: -3, horizontalAlignment: side === "left" ? ("right" as const) : ("left" as const) }),
+            font: { size: selected ? 11 : 10, weight: "bold", family: MAP_FONT },
+          }),
+        }),
+      );
+    }
+    this.volcanoLayer.addMany(graphics);
+  }
+
+  /** Replaces the regional-impact dots with the selected event's dots (none when nothing is selected). */
+  private setImpacts(event: VolcanicEvent | null) {
+    if (this.impactLayer) {
+      this.groups.get("social")!.remove(this.impactLayer);
+      this.impactLayer.destroy();
+      this.impactLayer = null;
+    }
+    this.impactIdsByOid.clear();
+    this.currentImpacts = event?.regionalImpacts ?? [];
+    if (!event || !event.regionalImpacts.length) {
+      this.setSelectedImpact(null);
+      return;
+    }
+    const source = event.regionalImpacts.map((h, i) => {
+      this.impactIdsByOid.set(i + 1, h.id);
+      return new Graphic({
+        geometry: new Point({ longitude: h.longitude, latitude: h.latitude }),
+        attributes: { ObjectID: i + 1, impactId: h.id, title: h.title ?? "", locationName: h.locationName },
+      });
+    });
+    this.impactLayer = new FeatureLayer({
+      id: `impacts-${event.id}`,
+      title: "Regional impacts",
+      source,
+      objectIdField: "ObjectID",
+      geometryType: "point",
+      spatialReference: { wkid: 4326 },
+      fields: [
+        { name: "ObjectID", type: "oid" },
+        { name: "impactId", type: "string" },
+        { name: "title", type: "string" },
+        { name: "locationName", type: "string" },
+      ],
+      outFields: ["*"],
+      popupEnabled: false,
+      renderer: new SimpleRenderer({
+        symbol: new SimpleMarkerSymbol({ style: "circle", size: 13, color: COLORS.impact, outline: { color: COLORS.white, width: 2 } }),
+      }),
+      featureReduction: new FeatureReductionCluster({
+        clusterRadius: "36px",
+        clusterMinSize: "20px",
+        clusterMaxSize: "28px",
+        symbol: new SimpleMarkerSymbol({ style: "circle", color: COLORS.impact, outline: { color: COLORS.white, width: 2 } }),
+        labelingInfo: [
+          new LabelClass({
+            deconflictionStrategy: "none",
+            labelPlacement: "center-center",
+            labelExpressionInfo: { expression: "Text($feature.cluster_count, '#,###')" },
+            symbol: new TextSymbol({ color: COLORS.white, font: { size: 10, weight: "bold", family: MAP_FONT } }),
+          }),
+        ],
+      }),
+    });
+    this.groups.get("social")!.add(this.impactLayer);
+    this.setSelectedImpact(null);
+  }
+
+  /** Draws a ring around the regional-impact dot whose blurb is open (or clears it). */
+  setSelectedImpact(impactId: string | null) {
+    if (!this.projectionReady) {
+      void this.ready.then(() => !this.destroyed && this.setSelectedImpact(impactId));
+      return;
+    }
+    const group = this.groups.get("social")!;
+    if (!group.layers.includes(this.selectionLayer)) group.add(this.selectionLayer);
+    group.reorder(this.selectionLayer, group.layers.length - 1);
+    this.selectionLayer.removeAll();
+    const impact = impactId ? this.currentImpacts.find((r) => r.id === impactId) : undefined;
+    if (!impact) return;
+    this.selectionLayer.add(
+      new Graphic({
+        geometry: toViewPoint(impact.longitude, impact.latitude),
+        symbol: new SimpleMarkerSymbol({ style: "circle", size: 24, color: [62, 111, 158, 0.12], outline: { color: COLORS.impact, width: 2 } }),
+      }),
+    );
+  }
+
+  /**
+   * Shows an event: markers, regional-impact dots and its map layers. Layers from a
+   * previous event are removed from the map (kept in the cache). Results of
+   * loads that finish after the visitor has moved on are discarded.
+   */
+  showEvent(event: VolcanicEvent | null, allEvents: VolcanicEvent[], extraLayers: EventMapLayer[], state: LayerDisplayState, animate = true) {
+    const gen = ++this.generation;
+    this.displayState = state;
+    // Markers are placed with the projection engine, so wait until it is loaded.
+    void this.ready.then(() => {
+      if (gen === this.generation && !this.destroyed) this.showEventNow(event, allEvents, extraLayers, state, animate);
+    });
+  }
+
+  private showEventNow(event: VolcanicEvent | null, allEvents: VolcanicEvent[], extraLayers: EventMapLayer[], state: LayerDisplayState, animate: boolean) {
+    const gen = this.generation;
+    this.setVolcanoes(allEvents, event?.id ?? null);
+    this.setImpacts(event);
+
+    // Event maps only appear for a selected eruption.
+    const wanted = event ? [...event.mapLayers, ...extraLayers] : [];
+    const wantedIds = new Set(wanted.map((l) => l.id));
+    for (const c of wanted) this.configs.set(c.id, c);
+
+    // Cancel loads for layers no longer wanted; detach their layers.
+    for (const [id, ctrl] of this.inFlight) {
+      if (!wantedIds.has(id)) {
+        ctrl.abort();
+        this.inFlight.delete(id);
+      }
+    }
+    for (const id of this.activeIds) {
+      if (wantedIds.has(id)) continue;
+      const layer = this.cache.get(id);
+      const cfg = this.configs.get(id);
+      if (layer && cfg) this.groups.get(cfg.category)?.remove(layer);
+    }
+    this.activeIds = wanted.map((l) => l.id);
+
+    for (const cfg of wanted) {
+      if (layerPresentation(cfg.source) === "viewer") {
+        this.callbacks.onLayerStatus(cfg.id, { state: "viewer" });
+        continue;
+      }
+      const cached = this.cache.get(cfg.id);
+      if (cached) {
+        this.attach(cfg, cached);
+        this.callbacks.onLayerStatus(cfg.id, { state: "ready" });
+        continue;
+      }
+      if (this.inFlight.has(cfg.id)) continue;
+      const ctrl = new AbortController();
+      this.inFlight.set(cfg.id, ctrl);
+      this.callbacks.onLayerStatus(cfg.id, { state: "loading" });
+      createLayer(cfg, ctrl.signal)
+        .then((layer) => {
+          this.inFlight.delete(cfg.id);
+          if (this.destroyed) {
+            layer.destroy();
+            return;
+          }
+          this.cache.set(cfg.id, layer);
+          // Only attach if the layer still belongs to the current selection.
+          if (this.activeIds.includes(cfg.id)) {
+            this.attach(cfg, layer);
+            this.view
+              .whenLayerView(layer)
+              .then(() => this.callbacks.onLayerStatus(cfg.id, { state: "ready" }))
+              .catch((err: Error) => this.callbacks.onLayerStatus(cfg.id, { state: "error", message: `Layer could not be drawn: ${err.message}` }));
+          }
+        })
+        .catch((err: Error) => {
+          this.inFlight.delete(cfg.id);
+          if (err.name === "AbortError" || this.destroyed) return;
+          this.callbacks.onLayerStatus(cfg.id, {
+            state: err instanceof LayerConfigError ? "config-error" : "error",
+            message: err.message,
+          });
+        });
+    }
+
+    this.applyDisplayState(state);
+
+    if (gen === this.generation) {
+      // Zoom to the selected volcano, or out to the whole globe when none is selected.
+      const target = event
+        ? { target: toViewPoint(event.location.longitude, event.location.latitude), scale: scaleForZoom(event.mapZoom ?? 4) }
+        : worldExtent().expand(1.04);
+      this.view
+        .when(() => this.view.goTo(target, { animate: animate && !prefersReducedMotion(), duration: 900, easing: "cubic-in-out" }))
+        .catch(() => {
+          /* interrupted by another navigation or by unmount */
+        });
+    }
+  }
+
+  /** Adds a layer to its category group in configuration order. */
+  private attach(cfg: EventMapLayer, layer: Layer) {
+    const group = this.groups.get(cfg.category);
+    if (!group) return;
+    const order = this.activeIds.filter((id) => this.configs.get(id)?.category === cfg.category);
+    if (!group.layers.includes(layer)) group.add(layer);
+    // Config order bottom→top; marker layers always stay on top.
+    order.forEach((id, i) => {
+      const l = this.cache.get(id);
+      if (l && group.layers.includes(l)) group.reorder(l, i);
+    });
+    const markers = this.markerLayers().filter((m) => group.layers.includes(m));
+    for (const m of markers) group.reorder(m, group.layers.length - 1);
+    if (this.displayState) this.applyLayerState(cfg, layer, this.displayState);
+  }
+
+  private applyLayerState(cfg: EventMapLayer, layer: Layer, state: LayerDisplayState) {
+    layer.visible = state.layerVisible[cfg.id] ?? cfg.visibleByDefault ?? true;
+    layer.opacity = state.layerOpacity[cfg.id] ?? cfg.opacity ?? 0.8;
+  }
+
+  /** Applies per-layer visibility and opacity without reloading anything. Both categories are always shown. */
+  applyDisplayState(state: LayerDisplayState) {
+    this.displayState = state;
+    for (const group of this.groups.values()) group.visible = true;
+    for (const id of this.activeIds) {
+      const layer = this.cache.get(id);
+      const cfg = this.configs.get(id);
+      if (layer && cfg) this.applyLayerState(cfg, layer, state);
+    }
+  }
+
+  /** Fits the whole Equal Earth globe on screen. */
+  goHome() {
+    void this.ready
+      .then(() => this.view.goTo(worldExtent().expand(1.04), { animate: !prefersReducedMotion(), duration: 700 }))
+      .catch(() => {});
+  }
+
+  zoomBy(delta: number) {
+    const scale = Math.min(MIN_SCALE, Math.max(MAX_SCALE, this.view.scale / 2 ** delta));
+    void this.view.goTo({ scale }, { animate: !prefersReducedMotion(), duration: 300 }).catch(() => {});
+  }
+
+  focusEvent(event: VolcanicEvent) {
+    void this.ready
+      .then(() =>
+        this.view.goTo(
+          { target: toViewPoint(event.location.longitude, event.location.latitude), scale: scaleForZoom(event.mapZoom ?? 4) },
+          { animate: !prefersReducedMotion(), duration: 700 },
+        ),
+      )
+      .catch(() => {});
+  }
+
+  /** Colour around the globe: matches the page in light or dark mode. */
+  setBackground(dark: boolean) {
+    if (this.destroyed) return;
+    this.view.background = { color: dark ? COLORS.backgroundDark : COLORS.background } as unknown as MapView["background"]; // autocast, as in the constructor
+  }
+
+  destroy() {
+    this.destroyed = true;
+    for (const ctrl of this.inFlight.values()) ctrl.abort();
+    this.inFlight.clear();
+    for (const h of this.handles) h.remove();
+    this.handles = [];
+    // Destroying the view also destroys the map and every layer in it.
+    for (const layer of this.cache.values()) if (!layer.destroyed && !this.isOnMap(layer)) layer.destroy();
+    this.cache.clear();
+    this.view.destroy();
+  }
+
+  private isOnMap(layer: Layer) {
+    for (const g of this.groups.values()) if (g.layers.includes(layer)) return true;
+    return false;
+  }
+}

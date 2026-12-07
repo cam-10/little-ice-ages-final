@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ design tokens */
+@theme {
+  /* One typeface everywhere: Cambria Math (installed with Windows and Microsoft Office).
+     Devices without it fall back to Cambria, then Georgia. */
+  --font-sans: "Cambria Math", Cambria, Georgia, "Times New Roman", serif;
+  --font-serif: "Cambria Math", Cambria, Georgia, "Times New Roman", serif;
+
+  /* Surfaces */
+  --color-paper: #ffffff; /* page background */
+  --color-surface: #ffffff; /* cards, panels, dialogs */
+  --color-header: #1c4587; /* top banner */
+  --color-paper-2: #f3f2ee; /* very light gray panels */
+  --color-paper-3: #e6e4de; /* thin borders */
+  --color-line: #eceae5; /* gridlines, dividers */
+  --color-chart-axis: #d6d3cc;
+  --color-chart-event: #cfcac1;
+
+  /* Text */
+  --color-text: #2b2f36;
+  --color-text-muted: #6b7079;
+  --color-text-faint: #9a9ea6;
+
+  /* Accents */
+  --color-lava: #c4673e; /* muted terracotta — selected eruption */
+  --color-lava-soft: #e9b9a1;
+  --color-lava-tint: #f8ece5;
+  --color-sky: #4f7fae; /* soft blue */
+  --color-sky-tint: #e8f0f7;
+  --color-sage: #6f8f78; /* sage green */
+  --color-sage-tint: #ebf1ec;
+  --color-amber: #c9962f;
+  --color-amber-ink: #8a5a0b; /* amber-coloured text */
+  --color-warn: #9a4f2d; /* warning / error text */
+
+  /* Dark ink, used sparingly (e.g. footer text, emphasis) */
+  --color-ink-900: #1f242b;
+  --color-ink-700: #3b414b;
+}
+
+/* ------------------------------------------------------------------ dark mode
+   Toggled by the moon/sun button in the header (src/lib/theme.ts), which adds
+   the "dark" class to <html>. Only the colour tokens change. */
+html.dark {
+  --color-paper: #12161c;
+  --color-paper-2: #1a1f26;
+  --color-paper-3: #414b58; /* box outlines and section dividers */
+  --color-line: #313945; /* gridlines */
+  --color-chart-axis: #4a5462;
+  --color-chart-event: #525d6b;
+  --color-surface: #1a1f26;
+  --color-header: #122d58;
+
+  --color-text: #e4e7eb;
+  --color-text-muted: #a8afb9;
+  --color-text-faint: #7b838e;
+
+  --color-lava: #e08a62;
+  --color-lava-soft: #8f5439;
+  --color-lava-tint: #3a2a22;
+  --color-sky: #82addb;
+  --color-sky-tint: #1d2b3a;
+  --color-sage: #8fb59a;
+  --color-sage-tint: #1e2a22;
+  --color-amber: #d6aa52;
+  --color-amber-ink: #e0bd73;
+  --color-warn: #e59b78;
+
+  --color-ink-900: #eef0f3;
+  --color-ink-700: #c9ced6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply bg-paper font-sans text-text antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-sky) 22%, transparent);
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
+  }
+  .container-prose {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.14em] uppercase;
+  }
+  .prose-museum p {
+    @apply mb-4 text-[16.5px] leading-relaxed text-text;
+  }
+  .prose-museum ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5 text-[16.5px] leading-relaxed;
+  }
+  .link {
+    @apply text-sky underline decoration-sky/30 underline-offset-2 transition-colors hover:decoration-sky;
+  }
+  .card {
+    @apply rounded-xl border border-paper-3 bg-surface;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-paper-3) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ ArcGIS tweaks */
+.explorer-map .esri-view {
+  --esri-view-outline-color: transparent;
+}
+.explorer-map .esri-view-surface--inset-outline:focus::after {
+  outline: 2px solid var(--color-sky) !important;
+  outline-offset: -2px;
+}
+.explorer-map .esri-attribution {
+  background: color-mix(in srgb, var(--color-surface) 75%, transparent) !important;
+  color: var(--color-text-muted) !important;
+  font-size: 10px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 220ms ease-out both;
+}
