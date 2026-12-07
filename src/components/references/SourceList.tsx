@@ -18,7 +18,7 @@ export function CitationLink({ ids }: { ids: string[] }) {
                 {shortCitation(r)}
               </Link>
             ) : (
-              <span className="text-lava" title="This reference ID is not in src/content/references.ts">
+              <span className="text-lava-ink" title="This reference ID is not in src/content/references.ts">
                 missing source: {id}
               </span>
             )}
@@ -49,7 +49,7 @@ export function SourceList({ ids, emptyText = "No sources attached yet." }: { id
                 <ReferenceStatusTag status={r.status} />
               </span>
             ) : (
-              <span className="text-lava">Unknown reference “{id}”</span>
+              <span className="text-lava-ink">Unknown reference “{id}”</span>
             )}
           </li>
         );

@@ -27,7 +27,7 @@ export function ContentCheckPanel() {
             </button>
           </div>
           <div className="scrollbar-thin max-h-[50vh] overflow-y-auto px-4 py-3 text-[12.5px]">
-            {contentIssues.length === 0 && <p className="text-sage">No problems found. ✓</p>}
+            {contentIssues.length === 0 && <p className="text-sage-ink">No problems found. ✓</p>}
             <ul className="space-y-2">
               {contentIssues.map((i, n) => (
                 <li key={n} className="leading-snug">
@@ -49,7 +49,7 @@ export function ContentCheckPanel() {
           type="button"
           onClick={() => setOpen(true)}
           className={`inline-flex items-center gap-1.5 rounded-full border bg-surface px-3 py-1.5 text-[12px] font-medium shadow-sm ${
-            errors ? "border-lava text-lava" : warnings ? "border-amber/50 text-amber-ink" : "border-sage/50 text-sage"
+            errors ? "border-lava text-lava-ink" : warnings ? "border-amber/50 text-amber-ink" : "border-sage/50 text-sage-ink"
           }`}
         >
           <ClipboardCheck size={14} aria-hidden /> Content check: {errors ? `${errors} errors` : warnings ? `${warnings} warnings` : "OK"}

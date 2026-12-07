@@ -55,7 +55,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
             {e.name}
           </h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px]">
-            <span className="font-medium text-lava">{e.dateLabel ?? e.year}</span>
+            <span className="font-medium text-lava-ink">{e.dateLabel ?? e.year}</span>
             <span className="inline-flex items-center gap-1 text-text-muted">
               <MapPin size={12} aria-hidden /> {e.location.name}
             </span>

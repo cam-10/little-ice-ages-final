@@ -43,7 +43,7 @@ export default function AboutPage() {
 
         <aside className="space-y-4">
           <div className="rounded-xl border border-paper-3 bg-surface/70 p-5">
-            <div className="eyebrow text-sage">Course</div>
+            <div className="eyebrow text-sage-ink">Course</div>
             <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-[14.5px]">
               <dt className="text-text-muted">Course</dt>
               <dd>

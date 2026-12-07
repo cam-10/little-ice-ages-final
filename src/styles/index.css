@@ -19,20 +19,27 @@
 
   /* Text */
   --color-text: #2b2f36;
-  --color-text-muted: #6b7079;
-  --color-text-faint: #9a9ea6;
+  /* Muted and faint text both meet 4.5:1 on white and on the light grey panels. */
+  --color-text-muted: #636871;
+  --color-text-faint: #6f747c;
 
   /* Accents */
   --color-lava: #c4673e; /* muted terracotta — selected eruption */
   --color-lava-soft: #e9b9a1;
   --color-lava-tint: #f8ece5;
+  --color-lava-ink: #a8522c; /* terracotta for text: same hue, dark enough to read (5.4:1 on white) */
   --color-sky: #4f7fae; /* soft blue */
   --color-sky-tint: #e8f0f7;
   --color-sage: #6f8f78; /* sage green */
   --color-sage-tint: #ebf1ec;
+  --color-sage-ink: #4f6f58; /* sage for text, e.g. the small labels above page titles (5.6:1 on white) */
   --color-amber: #c9962f;
   --color-amber-ink: #8a5a0b; /* amber-coloured text */
   --color-warn: #9a4f2d; /* warning / error text */
+
+  /* Main call-to-action button ("Explore climate history") */
+  --color-action: #1d3a6b;
+  --color-action-hover: #152c53;
 
   /* Dark ink, used sparingly (e.g. footer text, emphasis) */
   --color-ink-900: #1f242b;
@@ -54,18 +61,24 @@ html.dark {
 
   --color-text: #e4e7eb;
   --color-text-muted: #a8afb9;
-  --color-text-faint: #7b838e;
+  --color-text-faint: #8c949e;
 
   --color-lava: #e08a62;
   --color-lava-soft: #8f5439;
   --color-lava-tint: #3a2a22;
+  --color-lava-ink: #e08a62;
   --color-sky: #82addb;
   --color-sky-tint: #1d2b3a;
   --color-sage: #8fb59a;
   --color-sage-tint: #1e2a22;
+  --color-sage-ink: #8fb59a;
   --color-amber: #d6aa52;
   --color-amber-ink: #e0bd73;
   --color-warn: #e59b78;
+
+  /* Lighter in dark mode so the main button still stands out from the dark page (white text 5.7:1). */
+  --color-action: #3566b4;
+  --color-action-hover: #2f5ea8;
 
   --color-ink-900: #eef0f3;
   --color-ink-700: #c9ced6;

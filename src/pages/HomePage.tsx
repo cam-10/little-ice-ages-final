@@ -17,7 +17,7 @@ export default function HomePage() {
     <>
       <section className="container-wide grid items-center gap-10 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
         <div>
-          <div className="eyebrow text-sage">Little Ice Ages: Climate Crises and Human History – Final Project</div>
+          <div className="eyebrow text-sage-ink">Little Ice Ages: Climate Crises and Human History – Final Project</div>
           <h1 className="mt-3 text-5xl leading-[1.05] font-semibold sm:text-6xl">{site.title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">
             Large volcanic eruptions can change the atmosphere far from where they happen. Explore historical eruptions alongside climate records,
@@ -62,7 +62,7 @@ export default function HomePage() {
             {events.map((e) => (
               <li key={e.id}>
                 <Link to={`/explorer?event=${e.id}`} className="card group block h-full p-4 transition-colors hover:border-lava-soft">
-                  <div className="font-serif text-2xl font-semibold text-lava tabular-nums">{e.year}</div>
+                  <div className="font-serif text-2xl font-semibold text-lava-ink tabular-nums">{e.year}</div>
                   <div className="mt-1 text-[16px] font-semibold">{e.shortName ?? e.name}</div>
                   <div className="text-[13px] text-text-muted">{e.location.country ?? e.location.name}</div>
                   <div className="mt-3 inline-flex items-center gap-1 text-[13px] text-sky group-hover:gap-2">

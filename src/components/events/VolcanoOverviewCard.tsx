@@ -30,7 +30,7 @@ export function VolcanoOverviewCard({ onReadMore }: { onReadMore: () => void }) 
                 onClick={() => dispatch({ type: "selectEvent", eventId: ev.id })}
                 className="flex w-full items-baseline gap-2 rounded-md px-2 py-1 text-left text-[13.5px] hover:bg-paper-2"
               >
-                <span className="w-10 font-semibold text-lava tabular-nums">{ev.year}</span>
+                <span className="w-10 font-semibold text-lava-ink tabular-nums">{ev.year}</span>
                 <span>{ev.shortName ?? ev.name}</span>
                 <span className="ml-auto truncate text-[11.5px] text-text-faint">{ev.location.country}</span>
               </button>
@@ -57,7 +57,7 @@ export function VolcanoOverviewCard({ onReadMore }: { onReadMore: () => void }) 
       <div className="eyebrow mt-2 text-text-faint">Volcano overview</div>
       <h2 className="mt-1 text-[21px] leading-tight">{e.name}</h2>
       <p className="mt-0.5 text-[12.5px]">
-        <span className="font-semibold text-lava">{e.dateLabel ?? e.year}</span>
+        <span className="font-semibold text-lava-ink">{e.dateLabel ?? e.year}</span>
         <span className="text-text-muted"> · {e.location.name}</span>
       </p>
       {e.summary.trim() ? (

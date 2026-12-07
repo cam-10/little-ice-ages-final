@@ -175,7 +175,7 @@ export function EventTimeline({
               <span
                 className={`absolute left-1/2 -translate-x-1/2 text-center leading-tight whitespace-nowrap transition-colors ${
                   row === 0 ? "top-[2px]" : "top-[52px]"
-                } ${selected ? "text-lava" : "text-text-muted group-hover:text-text"}`}
+                } ${selected ? "text-lava-ink" : "text-text-muted group-hover:text-text"}`}
                 style={shift ? { left: `calc(50% + ${shift}px)` } : undefined}
               >
                 <span className="text-[13.5px] font-semibold tabular-nums">{e.year}</span>{" "}

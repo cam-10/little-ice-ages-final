@@ -7,7 +7,7 @@ export function ReferenceStatusTag({ status }: { status: Reference["status"] }) 
   return (
     <span
       className={`ml-2 inline-flex rounded border px-1.5 py-px align-middle text-[10px] font-semibold tracking-wide uppercase ${
-        status === "example" ? "border-lava/40 bg-lava/8 text-lava" : "border-amber/50 bg-amber/8 text-amber-ink"
+        status === "example" ? "border-lava/40 bg-lava/8 text-lava-ink" : "border-amber/50 bg-amber/8 text-amber-ink"
       }`}
     >
       {status === "example" ? "Format example" : "Needs verification"}
