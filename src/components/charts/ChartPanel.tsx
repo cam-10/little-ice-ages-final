@@ -45,7 +45,7 @@ const PanelBody = memo(function PanelBody({
   clipId: string;
 }) {
   const { visible, y } = useMemo(() => yScaleFor(dataset, x), [dataset, x]);
-  const yTicks = y.ticks(3);
+  const yTicks = y.ticks(2);
   const fmt = tickFormatter(yTicks);
   const runs = continuousRuns(visible);
   const lineGen = line<DataPoint>()
@@ -72,7 +72,7 @@ const PanelBody = memo(function PanelBody({
       {yTicks.map((t) => (
         <g key={t}>
           <line x1={CHART_MARGIN.left} x2={right} y1={y(t)} y2={y(t)} stroke={CHART_COLORS.grid} />
-          <text x={CHART_MARGIN.left - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill={CHART_COLORS.label} className="tabular-nums">
+          <text x={CHART_MARGIN.left - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={10.5} fill={CHART_COLORS.label} className="tabular-nums">
             {fmt(t)}
           </text>
         </g>

@@ -4,9 +4,10 @@
  * axes line up exactly regardless of y-axis label length.
  */
 export const CHART_MARGIN = { left: 56, right: 16 };
-export const PANEL_HEIGHT = 136;
-export const PLOT_TOP = 8;
-export const PLOT_BOTTOM = 126;
+/** Short panels: the graphs are for seeing trends line up with eruptions, not for reading exact values. */
+export const PANEL_HEIGHT = 84;
+export const PLOT_TOP = 6;
+export const PLOT_BOTTOM = 76;
 
 /** Muted chart colours and neutral greys — CSS variables, so they follow light/dark mode (src/styles/index.css). */
 export const CHART_COLORS = {

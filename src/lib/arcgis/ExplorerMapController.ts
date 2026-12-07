@@ -11,9 +11,7 @@ import Graphic from "@arcgis/core/Graphic.js";
 import Point from "@arcgis/core/geometry/Point.js";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol.js";
 import TextSymbol from "@arcgis/core/symbols/TextSymbol.js";
-import SimpleRenderer from "@arcgis/core/renderers/SimpleRenderer.js";
-import FeatureReductionCluster from "@arcgis/core/layers/support/FeatureReductionCluster.js";
-import LabelClass from "@arcgis/core/layers/support/LabelClass.js";
+import UniqueValueRenderer from "@arcgis/core/renderers/UniqueValueRenderer.js";
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils.js";
 import type { VolcanicEvent } from "../../types/event";
 import type { EventMapLayer, LayerCategory, LayerStatus } from "../../types/mapLayer";
@@ -54,6 +52,14 @@ const COLORS = {
 };
 
 /** Most-zoomed-out and most-zoomed-in map scales. */
+/**
+ * A regional dot at (or right beside) the eruption site would hide under the volcano's
+ * triangle, so it is drawn this many pixels to the left of it instead. Only the drawing
+ * moves; the dot's coordinates are unchanged.
+ */
+const AT_VOLCANO_OFFSET_PX = -18;
+/** Dots closer than this (in degrees) to the selected volcano count as "at the volcano". */
+const AT_VOLCANO_DEGREES = 1.5;
 const MIN_SCALE = scaleForZoom(0.6);
 const MAX_SCALE = scaleForZoom(12);
 
@@ -70,6 +76,7 @@ export class ExplorerMapController {
   private selectionLayer = new GraphicsLayer({ id: "impact-selection", title: "Selected regional impact" });
   private impactIdsByOid = new Map<number, string>();
   private currentImpacts: VolcanicEvent["regionalImpacts"] = [];
+  private currentVolcano: { longitude: number; latitude: number } | null = null;
   private volcanoPositions: { eventId: string; longitude: number; latitude: number }[] = [];
   /** Created layers by config id. Kept while the controller lives so revisiting an event is instant. */
   private cache = new Map<string, Layer>();
@@ -165,25 +172,32 @@ export class ExplorerMapController {
     }
   }
 
+  /** Screen x-offset for a regional dot: non-zero only for a dot sitting on the selected volcano. */
+  private dotOffset(h: { longitude: number; latitude: number }) {
+    const v = this.currentVolcano;
+    if (!v) return 0;
+    return Math.abs(h.longitude - v.longitude) < AT_VOLCANO_DEGREES && Math.abs(h.latitude - v.latitude) < AT_VOLCANO_DEGREES ? AT_VOLCANO_OFFSET_PX : 0;
+  }
+
   private markerLayers(): Layer[] {
     return [this.volcanoLayer, ...(this.impactLayer ? [this.impactLayer] : [])];
   }
 
   /**
    * Fallback hit-testing by screen distance. The SDK's hitTest can briefly
-   * return nothing while clusters are being recomputed, so clicks near a
+   * return nothing while a layer is redrawing, so clicks near a
    * marker are resolved here instead.
    */
   private markersNear(x: number, y: number, radius = 16) {
     if (!this.projectionReady) return { impacts: [], volcanoes: [] };
-    const near = (lon: number, lat: number) => {
+    const near = (lon: number, lat: number, dx = 0) => {
       const p = this.view.toScreen(toViewPoint(lon, lat));
-      return !!p && Math.hypot(p.x - x, p.y - y) <= radius;
+      return !!p && Math.hypot(p.x + dx - x, p.y - y) <= radius;
     };
     const social = this.groups.get("social")!.visible;
     const volcanic = this.groups.get("volcanic")!.visible;
     return {
-      impacts: social ? [...this.currentImpacts].filter((h) => near(h.longitude, h.latitude)) : [],
+      impacts: social ? [...this.currentImpacts].filter((h) => near(h.longitude, h.latitude, this.dotOffset(h))) : [],
       volcanoes: volcanic ? this.volcanoPositions.filter((v) => near(v.longitude, v.latitude)) : [],
     };
   }
@@ -192,10 +206,13 @@ export class ExplorerMapController {
     // Fast path: resolve clicks near a marker by screen distance (no waiting on the renderer).
     if ("x" in e) {
       const { impacts, volcanoes } = this.markersNear(e.x, e.y);
-      if (volcanoes.length) return this.callbacks.onSelectEvent(volcanoes[0].eventId);
+      // A dot drawn beside the selected volcano wins over that volcano (re-selecting it would do nothing).
+      const onlySelectedVolcano =
+        volcanoes.length > 0 && volcanoes.every((v) => v.longitude === this.currentVolcano?.longitude && v.latitude === this.currentVolcano?.latitude);
+      if (volcanoes.length && !(impacts.length && onlySelectedVolcano)) return this.callbacks.onSelectEvent(volcanoes[0].eventId);
       if (impacts.length === 1) return this.callbacks.onSelectRegion(impacts[0].id);
       if (impacts.length > 1) {
-        // Several dots under the pointer (a cluster): zoom in to separate them.
+        // Several dots under the pointer: zoom in to separate them.
         void this.view.goTo({ target: this.view.toMap({ x: e.x, y: e.y }), scale: this.zoomedInScale(4) }).catch(() => {});
         return;
       }
@@ -209,11 +226,6 @@ export class ExplorerMapController {
         return;
       }
       if (this.impactLayer && g.layer === this.impactLayer) {
-        if ((g as Graphic & { isAggregate?: boolean }).isAggregate) {
-          // A cluster of nearby dots: zoom in to separate them.
-          if (g.geometry) void this.view.goTo({ target: g.geometry, scale: this.zoomedInScale(4) }).catch(() => {});
-          return;
-        }
         const oid = g.getObjectId?.() ?? g.attributes?.ObjectID;
         const id = g.attributes?.impactId ?? (typeof oid === "number" ? this.impactIdsByOid.get(oid) : undefined);
         if (id) this.callbacks.onSelectRegion(id);
@@ -298,6 +310,7 @@ export class ExplorerMapController {
     }
     this.impactIdsByOid.clear();
     this.currentImpacts = event?.regionalImpacts ?? [];
+    this.currentVolcano = event?.location ?? null;
     if (!event || !event.regionalImpacts.length) {
       this.setSelectedImpact(null);
       return;
@@ -306,7 +319,7 @@ export class ExplorerMapController {
       this.impactIdsByOid.set(i + 1, h.id);
       return new Graphic({
         geometry: new Point({ longitude: h.longitude, latitude: h.latitude }),
-        attributes: { ObjectID: i + 1, impactId: h.id, title: h.title ?? "", locationName: h.locationName },
+        attributes: { ObjectID: i + 1, impactId: h.id, title: h.title ?? "", locationName: h.locationName, atVolcano: this.dotOffset(h) ? 1 : 0 },
       });
     });
     this.impactLayer = new FeatureLayer({
@@ -321,24 +334,25 @@ export class ExplorerMapController {
         { name: "impactId", type: "string" },
         { name: "title", type: "string" },
         { name: "locationName", type: "string" },
+        { name: "atVolcano", type: "integer" },
       ],
       outFields: ["*"],
       popupEnabled: false,
-      renderer: new SimpleRenderer({
-        symbol: new SimpleMarkerSymbol({ style: "circle", size: 13, color: COLORS.impact, outline: { color: COLORS.white, width: 2 } }),
-      }),
-      featureReduction: new FeatureReductionCluster({
-        clusterRadius: "36px",
-        clusterMinSize: "20px",
-        clusterMaxSize: "28px",
-        symbol: new SimpleMarkerSymbol({ style: "circle", color: COLORS.impact, outline: { color: COLORS.white, width: 2 } }),
-        labelingInfo: [
-          new LabelClass({
-            deconflictionStrategy: "none",
-            labelPlacement: "center-center",
-            labelExpressionInfo: { expression: "Text($feature.cluster_count, '#,###')" },
-            symbol: new TextSymbol({ color: COLORS.white, font: { size: 10, weight: "bold", family: MAP_FONT } }),
-          }),
+      // Every dot is drawn on its own (no clustering), so all of an eruption's places are visible at once.
+      renderer: new UniqueValueRenderer({
+        field: "atVolcano",
+        defaultSymbol: new SimpleMarkerSymbol({ style: "circle", size: 13, color: COLORS.impact, outline: { color: COLORS.white, width: 2 } }),
+        uniqueValueInfos: [
+          {
+            value: 1,
+            symbol: new SimpleMarkerSymbol({
+              style: "circle",
+              size: 13,
+              color: COLORS.impact,
+              outline: { color: COLORS.white, width: 2 },
+              xoffset: AT_VOLCANO_OFFSET_PX * 0.75, // symbol offsets are in points (1px = 0.75pt)
+            }),
+          },
         ],
       }),
     });
@@ -361,7 +375,13 @@ export class ExplorerMapController {
     this.selectionLayer.add(
       new Graphic({
         geometry: toViewPoint(impact.longitude, impact.latitude),
-        symbol: new SimpleMarkerSymbol({ style: "circle", size: 24, color: [62, 111, 158, 0.12], outline: { color: COLORS.impact, width: 2 } }),
+        symbol: new SimpleMarkerSymbol({
+          style: "circle",
+          size: 24,
+          color: [62, 111, 158, 0.12],
+          outline: { color: COLORS.impact, width: 2 },
+          xoffset: this.dotOffset(impact) * 0.75,
+        }),
       }),
     );
   }
