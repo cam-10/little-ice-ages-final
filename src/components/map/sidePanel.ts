@@ -1,7 +1,8 @@
 /**
  * Shared frame for the panels that open over the right edge of the map (the
  * volcano overview and the regional-impact blurbs), so switching from one to
- * the other doesn't make the panel jump in size. A bottom sheet on small screens.
+ * the other doesn't make the panel jump in size. On phones it is a sheet fixed to the
+ * bottom of the screen (over the page, not squeezed inside the map).
  */
 export const sidePanelClass =
-  "animate-fade-in pointer-events-auto absolute inset-x-2 bottom-2 z-20 flex max-h-[64%] flex-col rounded-2xl border border-paper-3 bg-surface shadow-lg md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[380px]";
+  "animate-fade-in pointer-events-auto fixed inset-x-0 bottom-0 z-[80] flex max-h-[72vh] flex-col rounded-t-2xl border border-paper-3 bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.12)] md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:z-20 md:max-h-none md:w-[380px] md:rounded-2xl md:pb-0 md:shadow-lg";

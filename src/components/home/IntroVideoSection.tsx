@@ -8,7 +8,7 @@ export function IntroVideoSection() {
   const v = introVideo;
   return (
     <section aria-labelledby="intro-video-title" className="border-t border-paper-3">
-      <div className="container-wide grid gap-8 py-14 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+      <div className="container-wide grid grid-cols-[minmax(0,1fr)] gap-8 py-14 lg:grid-cols-[1.6fr_1fr] lg:items-center">
         <VideoPlayer
           video={v.video}
           title={v.title}

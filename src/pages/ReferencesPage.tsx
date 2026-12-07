@@ -60,9 +60,14 @@ export default function ReferencesPage() {
               ))}
             </div>
           </div>
-          <label className="block">
+          {/* On narrow phones the dropdown takes the full width, so its long event names don't push the page sideways. */}
+          <label className="block w-full min-w-0 sm:w-auto">
             <span className="mb-1.5 block text-[12px] font-semibold text-text-muted">Event</span>
-            <select value={eventId} onChange={(e) => setEventId(e.target.value)} className="h-9 rounded-md border border-paper-3 bg-surface px-2 text-[14px]">
+            <select
+              value={eventId}
+              onChange={(e) => setEventId(e.target.value)}
+              className="h-9 w-full max-w-full rounded-md border border-paper-3 bg-surface px-2 text-[14px] sm:w-auto"
+            >
               <option value="all">All events</option>
               {events.map((e) => (
                 <option key={e.id} value={e.id}>

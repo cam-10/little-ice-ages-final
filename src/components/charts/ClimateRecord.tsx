@@ -21,9 +21,9 @@ export function ClimateRecord() {
 
   return (
     <section aria-label="Eruption timeline and climate records" className="card px-2 pt-3 pb-2 sm:px-4">
-      {/* Timeline and charts share one scroll container so they stay aligned on narrow screens. */}
-      <div className="scrollbar-thin overflow-x-auto">
-        <div className="min-w-[620px]">
+      {/* Timeline and charts fit the screen width at every size (no sideways scrolling), sharing one year scale. */}
+      <div>
+        <div>
           <EventTimeline events={events} selectedId={selectedEvent?.id ?? null} onSelect={select} fullDomain={fullDomain} chartDomain={domain} />
 
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 pr-1 pl-14">

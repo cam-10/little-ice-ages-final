@@ -245,7 +245,7 @@ export function ChartPanel({
         </svg>
         {showReadout && (
           <div
-            className="pointer-events-none absolute top-1 z-10 rounded-md border border-paper-3 bg-surface/95 px-2 py-0.5 text-[11.5px] whitespace-nowrap tabular-nums shadow-sm"
+            className="pointer-events-none absolute top-1 z-10 max-w-[min(15rem,60vw)] rounded-md border border-paper-3 bg-surface/95 px-2 py-0.5 text-[11.5px] tabular-nums shadow-sm sm:max-w-none sm:whitespace-nowrap"
             style={flip ? { right: width - hoverX + 8 } : { left: hoverX + 8 }}
           >
             <Readout dataset={dataset} x={x} hoverT={hoverT} />

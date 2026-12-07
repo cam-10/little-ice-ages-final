@@ -76,8 +76,8 @@ export function MapStage() {
   return (
     <div>
       {/* On desktop the map takes about three-quarters of the screen; the timeline and graphs follow just below.
-          Phones keep a tall map (step 7 revisits phones). */}
-      <div className="relative h-[82vh] min-h-[560px] w-full md:h-[74vh] md:min-h-[520px] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
+          On phones the box is shorter, since the whole world is only about half as tall as it is wide. */}
+      <div className="relative h-[clamp(300px,82vw,520px)] w-full md:h-[74vh] md:min-h-[520px] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
         <Suspense fallback={<MapLoading cover />}>
           <ArcGISMapCanvas
             key={mapAttempt}

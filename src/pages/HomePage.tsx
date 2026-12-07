@@ -40,14 +40,15 @@ export default function HomePage() {
       <section className="border-t border-paper-3">
         <div className="container-wide py-14">
           <h2 className="text-2xl">How it works</h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Phones: a plain numbered list divided by hairlines. Wider screens: four cards. */}
+          <ol className="mt-4 grid divide-y divide-paper-3 sm:mt-6 sm:gap-4 sm:divide-y-0 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="card p-5">
+              <li key={s.title} className="py-3.5 sm:rounded-xl sm:border sm:border-paper-3 sm:bg-surface sm:p-5">
                 <div className="flex items-center gap-2.5">
                   <s.icon size={18} className="text-sky" aria-hidden />
                   <span className="text-[12px] font-semibold text-text-faint">Step {i + 1}</span>
                 </div>
-                <h3 className="mt-3 text-[18px]">{s.title}</h3>
+                <h3 className="mt-1.5 text-[18px] sm:mt-3">{s.title}</h3>
                 <p className="mt-1 text-[14px] leading-relaxed text-text-muted">{s.text}</p>
               </li>
             ))}

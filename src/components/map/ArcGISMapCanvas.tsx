@@ -28,7 +28,12 @@ function coveredEdges(el: HTMLElement | null) {
     const left = width - right - withCard >= 260 ? withCard : 56;
     return { top: 0, right, bottom: 24, left };
   }
-  return { top: 0, right: 0, bottom: Math.round(height * 0.64) + 8, left: 52 };
+  // Phones: the blurb is a sheet fixed to the bottom of the screen, up to 72% of its height.
+  const rect = el?.getBoundingClientRect();
+  const sheetTop = window.innerHeight * 0.28;
+  // Capped so a dot still lands in the strip of map left above the sheet.
+  const hidden = rect ? Math.min(height * 0.6, Math.max(0, rect.bottom - sheetTop)) : Math.round(height * 0.6);
+  return { top: 0, right: 0, bottom: hidden + 8, left: 52 };
 }
 
 /**

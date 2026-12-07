@@ -8,8 +8,10 @@ import { CHART_MARGIN } from "../charts/chartLayout";
 
 /** Minimum pixel gap between two labels on the same row. */
 const LABEL_GAP = 10;
-/** Approximate label width in pixels: the year plus the short name. */
-const labelWidth = (e: VolcanicEvent) => 34 + (e.shortName ?? e.name).length * 6.6;
+/** Approximate label width in pixels: the year plus the short name (the year alone on narrow screens). */
+const labelWidth = (e: VolcanicEvent, compact: boolean) => (compact ? 34 : 34 + (e.shortName ?? e.name).length * 6.6);
+/** Below this width (phones) the labels show the year only, so all six fit; the name stays in the button's label and tooltip. */
+const COMPACT_WIDTH = 560;
 /** Minimum distance between two markers, and the width of each marker's click target. */
 const DOT_GAP = 26;
 
@@ -63,6 +65,7 @@ export function EventTimeline({
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
   const x = useMemo(() => scaleLinear().domain(fullDomain).range([CHART_MARGIN.left, width - CHART_MARGIN.right]), [fullDomain, width]);
+  const compact = width > 0 && width < COMPACT_WIDTH;
 
   // Labels sit above the line when there is room, otherwise below. When both
   // rows are taken (e.g. 1600, 1640 and 1641), the label is nudged sideways
@@ -73,7 +76,7 @@ export function EventTimeline({
     const rowEnd = [-Infinity, -Infinity];
     return events.map((e, i) => {
       const px = dotX[i];
-      const w = labelWidth(e);
+      const w = labelWidth(e, compact);
       let row = [0, 1].find((r) => px - w / 2 >= rowEnd[r] + LABEL_GAP);
       let center = px;
       if (row === undefined) {
@@ -83,7 +86,7 @@ export function EventTimeline({
       rowEnd[row] = center + w / 2;
       return { e, px, trueX: trueX[i], row, shift: center - px };
     });
-  }, [events, x]);
+  }, [events, x, compact]);
 
   // With nothing selected, "next" starts at the earliest eruption and "previous" at the latest.
   const prev = selectedId ? adjacentEvent(selectedId, events, -1) : events[events.length - 1] ?? null;
@@ -179,7 +182,7 @@ export function EventTimeline({
                 style={shift ? { left: `calc(50% + ${shift}px)` } : undefined}
               >
                 <span className="text-[13.5px] font-semibold tabular-nums">{e.year}</span>{" "}
-                <span className={`text-[12.5px] ${selected ? "font-medium" : ""}`}>{e.shortName ?? e.name}</span>
+                {!compact && <span className={`text-[12.5px] ${selected ? "font-medium" : ""}`}>{e.shortName ?? e.name}</span>}
               </span>
               <span
                 className={`absolute top-[43.5px] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-all ${
