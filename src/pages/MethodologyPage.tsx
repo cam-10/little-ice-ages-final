@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { PageHeader } from "../components/layout/PageHeader";
 import { placeholderBox, placeholderText } from "../components/ui/Placeholder";
 
@@ -104,7 +104,34 @@ const SECTIONS: { id: string; title: string; points: string[] }[] = [
   },
 ];
 
+/** The id of the section nearest the top of the screen, for highlighting it in the contents list. */
+function useCurrentSection(ids: string[]) {
+  const [current, setCurrent] = useState(ids[0]);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id));
+        const first = ids.find((id) => visible.has(id));
+        if (first) setCurrent(first);
+      },
+      // A band across the upper part of the screen, below the sticky header.
+      { rootMargin: "-90px 0px -55% 0px" },
+    );
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [ids]);
+  return current;
+}
+
+const SECTION_IDS = SECTIONS.map((s) => s.id);
+
 export default function MethodologyPage() {
+  const current = useCurrentSection(SECTION_IDS);
   return (
     <div className="pb-24">
       <PageHeader title="Reading the exhibit">
@@ -112,16 +139,28 @@ export default function MethodologyPage() {
       </PageHeader>
 
       <div className="container-wide grid gap-12 pt-12 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <nav aria-label="On this page" className="hidden lg:block">
-          <ul className="sticky top-24 space-y-1.5 text-[14px]">
-            {SECTIONS.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="text-text-muted hover:text-text">
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-labelledby="on-this-page" className="hidden lg:block">
+          <div className="sticky top-24">
+            <div id="on-this-page" className="eyebrow mb-3 text-sage-ink">
+              On this page
+            </div>
+            {/* The section being read is marked with a terracotta rule and darker text. */}
+            <ul className="space-y-0.5 border-l border-paper-3 text-[14px]">
+              {SECTIONS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    aria-current={current === s.id ? "location" : undefined}
+                    className={`-ml-px block border-l-2 py-1 pl-3 transition-colors ${
+                      current === s.id ? "border-lava font-medium text-text" : "border-transparent text-text-muted hover:text-text"
+                    }`}
+                  >
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
 
         <div className="max-w-3xl space-y-14">

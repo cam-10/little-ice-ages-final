@@ -16,9 +16,9 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
     return (
       <article
         aria-label="Volcano overview: all volcanoes"
-        className="animate-fade-in pointer-events-auto w-full rounded-xl border border-paper-3 bg-surface/95 p-4 shadow-sm backdrop-blur md:w-[290px]"
+        className="animate-fade-in pointer-events-auto w-full rounded-xl border border-paper-3 bg-surface p-4 shadow-sm md:w-[290px]"
       >
-        <div className="eyebrow text-text-faint">Explore</div>
+        <div className="eyebrow text-sage-ink">Explore</div>
         <h2 className="mt-1 text-[20px] leading-tight">{events.length} major eruptions</h2>
         <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">
           Click a volcano on the map or the timeline to see its story and the places it affected.
@@ -50,7 +50,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
     <article
       key={e.id}
       aria-label={`Volcano overview: ${e.name}`}
-      className="animate-fade-in pointer-events-auto w-full rounded-xl border border-paper-3 bg-surface/95 p-4 shadow-sm backdrop-blur md:w-[290px]"
+      className="animate-fade-in pointer-events-auto w-full rounded-xl border border-paper-3 bg-surface p-4 shadow-sm md:w-[290px]"
     >
       <button
         type="button"
@@ -59,7 +59,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       >
         <ArrowLeft size={12} aria-hidden /> All volcanoes
       </button>
-      <div className="eyebrow mt-2 text-text-faint">Volcano overview</div>
+      <div className="eyebrow mt-2 text-sage-ink">Volcano overview</div>
       <h2 className="mt-1 text-[21px] leading-tight">{e.name}</h2>
       <p className="mt-0.5 text-[12.5px]">
         <span className="font-semibold text-lava-ink">{e.dateLabel ?? e.year}</span>

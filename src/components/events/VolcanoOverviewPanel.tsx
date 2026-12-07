@@ -50,7 +50,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
     <aside aria-labelledby="overview-panel-title" className={sidePanelClass}>
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
-          <div className="eyebrow text-text-faint">Volcano overview — the big picture</div>
+          <div className="eyebrow text-sage-ink">Volcano overview — the big picture</div>
           <h2 id="overview-panel-title" ref={headingRef} tabIndex={-1} className="mt-1 text-[21px] leading-snug outline-none">
             {e.name}
           </h2>

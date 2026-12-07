@@ -52,7 +52,7 @@ export default function ReferencesPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Author, title, year…"
-                className="h-9 w-full rounded-md border border-paper-3 bg-surface text-[14px] pr-2 pl-8"
+                className="h-9 w-full rounded-md border border-paper-3 bg-surface text-[14px] pr-2 pl-8 placeholder:text-text-faint"
               />
             </span>
           </label>

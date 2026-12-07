@@ -9,7 +9,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
   return (
     <div className="border-b border-paper-3">
       <div className="container-wide py-12">
-        <h1 className="max-w-3xl text-4xl font-semibold">{title}</h1>
+        <h1 className="max-w-3xl text-4xl font-semibold text-balance">{title}</h1>
         {children && <div className="mt-3 max-w-3xl text-[16px] leading-relaxed text-text-muted">{children}</div>}
       </div>
     </div>

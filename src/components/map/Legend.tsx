@@ -23,7 +23,7 @@ export function Legend({ legend }: { legend?: LegendSpec }) {
   return (
     <div className="space-y-1">
       {legend.items?.map((item) => (
-        <div key={item.label} className="flex items-center gap-2 text-[11.5px] text-text-muted">
+        <div key={item.label} className="flex items-center gap-2 text-[12px] text-text-muted">
           <span className="flex w-4 justify-center">
             <Swatch symbol={item.symbol} color={item.color} />
           </span>
@@ -31,13 +31,13 @@ export function Legend({ legend }: { legend?: LegendSpec }) {
         </div>
       ))}
       {legend.gradient && (
-        <div className="flex items-center gap-1.5 text-[10.5px] text-text-faint">
+        <div className="flex items-center gap-1.5 text-[11px] text-text-faint">
           <span>{legend.gradient.minLabel}</span>
           <span className="h-1.5 w-16 rounded-full border border-paper-3" style={{ background: `linear-gradient(90deg, ${legend.gradient.colors.join(", ")})` }} aria-hidden />
           <span>{legend.gradient.maxLabel}</span>
         </div>
       )}
-      {legend.note && <p className="text-[10.5px] leading-snug text-text-faint italic">{legend.note}</p>}
+      {legend.note && <p className="text-[11px] leading-snug text-text-faint italic">{legend.note}</p>}
     </div>
   );
 }

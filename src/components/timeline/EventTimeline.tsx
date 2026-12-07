@@ -119,7 +119,9 @@ export function EventTimeline({
         type="button"
         onClick={() => prev && select(prev.id)}
         disabled={!prev}
-        aria-label={prev ? `Previous: ${prev.shortName ?? prev.name} ${prev.year}` : "Previous: none"}
+        aria-label={
+          prev ? `${selectedId ? "Previous" : "Latest eruption"}: ${prev.shortName ?? prev.name} ${prev.year}` : "Previous: none"
+        }
         className={`${stepButton} left-2`}
       >
         <ChevronLeft size={16} aria-hidden />
@@ -128,7 +130,7 @@ export function EventTimeline({
         type="button"
         onClick={() => next && select(next.id)}
         disabled={!next}
-        aria-label={next ? `Next: ${next.shortName ?? next.name} ${next.year}` : "Next: none"}
+        aria-label={next ? `${selectedId ? "Next" : "Earliest eruption"}: ${next.shortName ?? next.name} ${next.year}` : "Next: none"}
         className={`${stepButton} right-0`}
       >
         <ChevronRight size={16} aria-hidden />

@@ -35,10 +35,11 @@ export function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-text">
         Skip to content
       </a>
-      <div className="container-wide flex h-15 items-center gap-4 py-3">
+      <div className="container-wide flex h-15 items-center gap-2 py-3 sm:gap-4">
         <Link to="/" className="flex items-center gap-2.5">
           <Logo className="h-8 w-8" />
-          <span className="font-serif text-[18px] font-semibold tracking-tight">{site.title}</span>
+          {/* Slightly smaller on phones so the title stays on one line beside the buttons. */}
+          <span className="font-serif text-[15.5px] leading-tight font-semibold tracking-tight sm:text-[18px]">{site.title}</span>
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((n) => (

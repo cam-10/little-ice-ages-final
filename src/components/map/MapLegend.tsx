@@ -45,7 +45,7 @@ function LegendEntry({ layer }: { layer: EventMapLayer }) {
         </p>
       )}
       {viewer ? (
-        <button type="button" onClick={() => dispatch({ type: "openViewer", layerId: layer.id })} className="inline-flex items-center gap-1 text-[11.5px] text-sky hover:underline">
+        <button type="button" onClick={() => dispatch({ type: "openViewer", layerId: layer.id })} className="inline-flex items-center gap-1 text-[12px] text-sky hover:underline">
           View this map <ExternalLink size={11} aria-hidden />
         </button>
       ) : (
@@ -64,7 +64,7 @@ export function MapLegend() {
   const layers = activeLayers.filter((l) => l.visibleByDefault !== false);
 
   return (
-    <div className="pointer-events-auto w-[210px] rounded-xl border border-paper-3 bg-surface/95 shadow-sm backdrop-blur">
+    <div className="pointer-events-auto w-[222px] rounded-xl border border-paper-3 bg-surface shadow-sm">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -79,7 +79,7 @@ export function MapLegend() {
           {(showVolcano || showImpacts) && (
             <div className="space-y-1">
               {showVolcano && (
-                <div className="flex items-center gap-2 text-[11.5px] text-text-muted">
+                <div className="flex items-center gap-2 text-[12px] text-text-muted">
                   <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden>
                     <path d="M8 1 L15 11 L1 11 Z" fill="#c4673e" stroke="#fff" />
                   </svg>
@@ -87,7 +87,7 @@ export function MapLegend() {
                 </div>
               )}
               {showImpacts && (
-                <div className="flex items-center gap-2 text-[11.5px] text-text-muted">
+                <div className="flex items-center gap-2 text-[12px] text-text-muted">
                   <span className="flex w-4 justify-center">
                     <Swatch symbol="point" color="#3e6f9e" />
                   </span>

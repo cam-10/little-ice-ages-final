@@ -18,7 +18,7 @@ export default function HomePage() {
       <section className="container-wide grid items-center gap-10 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
         <div>
           <div className="eyebrow text-sage-ink">Little Ice Ages: Climate Crises and Human History – Final Project</div>
-          <h1 className="mt-3 text-5xl leading-[1.05] font-semibold sm:text-6xl">{site.title}</h1>
+          <h1 className="mt-3 text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl">{site.title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">
             Large volcanic eruptions can change the atmosphere far from where they happen. Explore historical eruptions alongside climate records,
             maps and the stories of people who lived through them.

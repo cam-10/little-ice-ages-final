@@ -132,6 +132,7 @@ html.dark {
   .prose-museum p {
     @apply mb-4 text-[16.5px] leading-relaxed text-text;
     max-width: 62ch; /* about 75 characters a line in this serif */
+    text-wrap: pretty; /* avoids a single word alone on the last line; the words themselves are unchanged */
   }
   .prose-museum ul {
     @apply mb-4 list-disc space-y-1.5 pl-5 text-[16.5px] leading-relaxed;
@@ -175,4 +176,12 @@ html.dark {
 }
 .animate-fade-in {
   animation: fade-in 220ms ease-out both;
+}
+
+/* Graph series: the dataset colour, lightened in dark mode so lines and bars stay legible on the dark page. */
+.chart-series {
+  --series: var(--ink);
+}
+html.dark .chart-series {
+  --series: color-mix(in srgb, var(--ink) 82%, white);
 }

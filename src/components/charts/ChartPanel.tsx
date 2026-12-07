@@ -107,17 +107,17 @@ const PanelBody = memo(function PanelBody({
         {isEvents &&
           visible.map((p, i) =>
             p.value === null ? null : (
-              <line key={`e${i}`} x1={x(p.t)} x2={x(p.t)} y1={y(0)} y2={y(p.value)} stroke={dataset.config.color} strokeWidth={2} strokeLinecap="butt" />
+              <line key={`e${i}`} x1={x(p.t)} x2={x(p.t)} y1={y(0)} y2={y(p.value)} style={{ stroke: "var(--series)" }} strokeWidth={2} strokeLinecap="butt" />
             ),
           )}
         {!isEvents && runs.map((run, i) => (
-          <path key={`b${i}`} d={bandGen(run) ?? undefined} fill={dataset.config.color} opacity={0.12} />
+          <path key={`b${i}`} d={bandGen(run) ?? undefined} style={{ fill: "var(--series)" }} opacity={0.12} />
         ))}
         {!isEvents && runs.map((run, i) =>
           run.length === 1 ? (
-            <circle key={`l${i}`} cx={x(run[0].t)} cy={y(run[0].value as number)} r={1.75} fill={dataset.config.color} />
+            <circle key={`l${i}`} cx={x(run[0].t)} cy={y(run[0].value as number)} r={1.75} style={{ fill: "var(--series)" }} />
           ) : (
-            <path key={`l${i}`} d={lineGen(run) ?? undefined} fill="none" stroke={dataset.config.color} strokeWidth={1.25} strokeLinejoin="round" />
+            <path key={`l${i}`} d={lineGen(run) ?? undefined} fill="none" style={{ stroke: "var(--series)" }} strokeWidth={1.25} strokeLinejoin="round" />
           ),
         )}
         {selT !== null && <line x1={x(selT)} x2={x(selT)} y1={PLOT_TOP - 4} y2={PLOT_BOTTOM + 4} stroke={CHART_COLORS.selected} strokeWidth={1.5} />}
@@ -194,7 +194,7 @@ export function ChartPanel({
   return (
     <div className="pt-2">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-4 text-[12.5px]" style={{ paddingLeft: CHART_MARGIN.left }}>
-        <span className="h-[2px] w-3 rounded-full" style={{ backgroundColor: c.color }} aria-hidden />
+        <span className="chart-series h-[2px] w-3 rounded-full" style={{ ["--ink" as string]: c.color, backgroundColor: "var(--series)" }} aria-hidden />
         <span className="font-medium text-text">{c.title}</span>
         <span className="text-text-faint">{c.units}</span>
         <InfoPopover label={`About the ${c.title} graph`} text="What does this show?">
@@ -229,7 +229,15 @@ export function ChartPanel({
       )}
       {dataset.status === "ready" && (
         <div className="relative">
-        <svg width={width} height={PANEL_HEIGHT} role="img" aria-label={summary} className="block overflow-visible">
+        {/* --ink is the dataset's colour; .chart-series lightens it in dark mode (src/styles/index.css) so the lines stay clear. */}
+        <svg
+          width={width}
+          height={PANEL_HEIGHT}
+          role="img"
+          aria-label={summary}
+          className="chart-series block overflow-visible"
+          style={{ ["--ink" as string]: c.color }}
+        >
           <PanelBody dataset={dataset} x={x} width={width} events={events} selected={selected} clipId={`clip-${c.id}`} />
           {brush && (
             <rect
@@ -265,8 +273,8 @@ function HoverMarker({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleL
   return (
     <g pointerEvents="none">
       <line x1={x(hoverT)} x2={x(hoverT)} y1={PLOT_TOP - 4} y2={PLOT_BOTTOM + 4} stroke={CHART_COLORS.cursor} strokeWidth={0.75} opacity={0.6} />
-      {ev && <circle cx={x(ev.t)} cy={y(ev.value as number)} r={3} fill={dataset.config.color} stroke={CHART_COLORS.surface} strokeWidth={1.5} />}
-      {s?.kind === "value" && <circle cx={x(s.point.t)} cy={y(s.point.value as number)} r={3} fill={dataset.config.color} stroke={CHART_COLORS.surface} strokeWidth={1.5} />}
+      {ev && <circle cx={x(ev.t)} cy={y(ev.value as number)} r={3} style={{ fill: "var(--series)" }} stroke={CHART_COLORS.surface} strokeWidth={1.5} />}
+      {s?.kind === "value" && <circle cx={x(s.point.t)} cy={y(s.point.value as number)} r={3} style={{ fill: "var(--series)" }} stroke={CHART_COLORS.surface} strokeWidth={1.5} />}
     </g>
   );
 }
