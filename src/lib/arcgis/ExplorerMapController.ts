@@ -83,7 +83,7 @@ export class ExplorerMapController {
   /** Resolves once the projection engine is loaded (needed to place lon/lat points). */
   private ready: Promise<void>;
   private projectionReady = false;
-  private countries: Layer;
+  private loadCountries: () => Promise<Layer>;
 
   constructor(container: HTMLDivElement, private callbacks: MapCallbacks, settings: MapSettings) {
     configureArcGIS();
@@ -91,8 +91,8 @@ export class ExplorerMapController {
       this.projectionReady = true;
     });
 
-    const { basemap, countries } = createEqualEarthBasemap(settings.basemap);
-    this.countries = countries;
+    const { basemap, loadCountries } = createEqualEarthBasemap(settings.basemap);
+    this.loadCountries = loadCountries;
 
     // Category groups, drawn in drawOrder (lowest first = underneath).
     const ordered = [...settings.categoryOrder].sort((a, b) => a.drawOrder - b.drawOrder);
@@ -151,8 +151,9 @@ export class ExplorerMapController {
   /** Reports when the country shapes have drawn, or that they could not be loaded. */
   private async checkBasemap() {
     try {
-      await this.countries.load();
-      const layerView = await this.view.whenLayerView(this.countries);
+      const countries = await this.loadCountries();
+      if (this.destroyed) return;
+      const layerView = await this.view.whenLayerView(countries);
       await reactiveUtils.whenOnce(() => !layerView.updating);
       if (!this.destroyed) this.callbacks.onMapReady();
     } catch {
@@ -363,6 +364,31 @@ export class ExplorerMapController {
         symbol: new SimpleMarkerSymbol({ style: "circle", size: 24, color: [62, 111, 158, 0.12], outline: { color: COLORS.impact, width: 2 } }),
       }),
     );
+  }
+
+  /**
+   * Brings a regional-impact dot into view when its blurb opens. If the dot is
+   * off-screen or would sit under the side panel (`covered` = pixels hidden on
+   * each edge of the map), the map pans, keeping its zoom, so the dot sits in
+   * the middle of the part of the map that is still visible. A dot that is
+   * already clearly visible is left where it is.
+   */
+  revealImpact(impactId: string, covered: { top: number; right: number; bottom: number; left: number }) {
+    void this.ready.then(() => {
+      if (this.destroyed) return;
+      const impact = this.currentImpacts.find((r) => r.id === impactId);
+      const dot = impact && this.view.toScreen(toViewPoint(impact.longitude, impact.latitude));
+      if (!dot) return;
+      const { width, height } = this.view;
+      const margin = 36;
+      const free = { left: covered.left + margin, right: width - covered.right - margin, top: covered.top + margin, bottom: height - covered.bottom - margin };
+      if (dot.x >= free.left && dot.x <= free.right && dot.y >= free.top && dot.y <= free.bottom) return;
+      // Move the map so the dot lands at the centre of the visible area.
+      const visibleCentre = { x: (covered.left + width - covered.right) / 2, y: (covered.top + height - covered.bottom) / 2 };
+      const newCentre = this.view.toMap({ x: dot.x - (visibleCentre.x - width / 2), y: dot.y - (visibleCentre.y - height / 2) });
+      if (!newCentre) return;
+      void this.view.goTo({ target: newCentre }, { animate: !prefersReducedMotion(), duration: 600, easing: "ease-in-out" }).catch(() => {});
+    });
   }
 
   /**

@@ -13,6 +13,24 @@ export interface MapApi {
   focusSelected: () => void;
 }
 
+/**
+ * How much of each edge of the map is hidden while a regional blurb is open
+ * (sizes from MapStage and sidePanel.ts). Desktop: the 380px side panel on the
+ * right, the zoom buttons on the left and, when there is room, the 290px
+ * overview card beside them. Small screens: the bottom sheet (up to 64% high).
+ */
+function coveredEdges(el: HTMLElement | null) {
+  const width = el?.clientWidth ?? 0;
+  const height = el?.clientHeight ?? 0;
+  if (window.matchMedia("(min-width: 768px)").matches) {
+    const right = 380 + 12;
+    const withCard = 60 + 290 + 12;
+    const left = width - right - withCard >= 260 ? withCard : 56;
+    return { top: 0, right, bottom: 24, left };
+  }
+  return { top: 0, right: 0, bottom: Math.round(height * 0.64) + 8, left: 52 };
+}
+
 /** Ctrl on Windows/Linux, ⌘ on Apple devices: the key that makes the wheel zoom the map. */
 const zoomKey = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
 
@@ -104,9 +122,12 @@ export default function ArcGISMapCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedEvent, events]);
 
-  // Open regional blurb → highlight its dot.
+  // Open regional blurb → highlight its dot, and bring it into view beside the panel
+  // (e.g. a place chosen from the overview's list may be off-screen).
   useEffect(() => {
-    controllerRef.current?.setSelectedImpact(state.selectedRegionId);
+    const controller = controllerRef.current;
+    controller?.setSelectedImpact(state.selectedRegionId);
+    if (controller && state.selectedRegionId) controller.revealImpact(state.selectedRegionId, coveredEdges(containerRef.current));
   }, [state.selectedRegionId, selectedEvent]);
 
   // Light/dark mode → colour around the globe follows the page background.
