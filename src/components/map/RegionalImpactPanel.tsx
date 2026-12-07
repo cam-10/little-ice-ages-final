@@ -3,7 +3,9 @@ import { MapPin, X } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { assetUrl } from "../../lib/assets";
 import { StatusBadge } from "../ui/Badges";
+import { PlaceholderNote } from "../ui/Placeholder";
 import { RichText } from "../events/RichText";
+import { sidePanelClass } from "./sidePanel";
 
 /**
  * Written blurb for one regional-impact dot. Sits along the right edge of the
@@ -35,10 +37,7 @@ export function RegionalImpactPanel() {
   const heading = impact.title || impact.locationName;
 
   return (
-    <aside
-      aria-labelledby="impact-panel-title"
-      className="animate-fade-in pointer-events-auto absolute inset-x-2 bottom-2 z-20 flex max-h-[58%] flex-col rounded-2xl border border-paper-3 bg-surface shadow-lg md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[340px]"
-    >
+    <aside aria-labelledby="impact-panel-title" className={sidePanelClass}>
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
           {impact.title && (
@@ -76,7 +75,7 @@ export function RegionalImpactPanel() {
           </figure>
         )}
         {isEmpty ? (
-          <p className="text-[14px] text-text-muted italic">Regional impact information will be added by students.</p>
+          <PlaceholderNote className="text-[14px]">Regional impact information will be added by students.</PlaceholderNote>
         ) : (
           <>
             <div className="[&_p]:text-[14.5px] [&_ul]:text-[14.5px]">

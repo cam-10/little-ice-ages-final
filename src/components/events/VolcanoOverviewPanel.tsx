@@ -3,6 +3,8 @@ import { MapPin, X } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { assetUrl } from "../../lib/assets";
 import { StatusBadge } from "../ui/Badges";
+import { PlaceholderNote } from "../ui/Placeholder";
+import { sidePanelClass } from "../map/sidePanel";
 import { RichText } from "./RichText";
 
 function OverviewBlock({ title, body }: { title: string; body?: string }) {
@@ -45,10 +47,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
   const o = e.overview;
 
   return (
-    <aside
-      aria-labelledby="overview-panel-title"
-      className="animate-fade-in pointer-events-auto absolute inset-x-2 bottom-2 z-20 flex max-h-[70%] flex-col rounded-2xl border border-paper-3 bg-surface shadow-lg md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[420px]"
-    >
+    <aside aria-labelledby="overview-panel-title" className={sidePanelClass}>
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
           <div className="eyebrow text-text-faint">Volcano overview — the big picture</div>
@@ -94,7 +93,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
             {o.authors?.length ? <p className="text-[12px] text-text-muted">Written by {o.authors.join(", ")}</p> : null}
           </div>
         ) : (
-          <p className="text-[14px] text-text-muted italic">The volcano overview will be added by students.</p>
+          <PlaceholderNote className="text-[14px]">The volcano overview will be added by students.</PlaceholderNote>
         )}
 
         {e.regionalImpacts.length > 0 && (

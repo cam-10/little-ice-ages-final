@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
+import { PlaceholderNote } from "../ui/Placeholder";
 
 /**
  * Card on the map.
@@ -62,7 +63,7 @@ export function VolcanoOverviewCard({ onReadMore }: { onReadMore: () => void }) 
       {e.summary.trim() ? (
         <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-text">{e.summary.replace(/\*/g, "")}</p>
       ) : (
-        <p className="mt-2.5 text-[13px] text-text-muted italic">The volcano overview will be added by students.</p>
+        <PlaceholderNote className="mt-2.5 text-[13px]">The volcano overview will be added by students.</PlaceholderNote>
       )}
       <button type="button" onClick={onReadMore} className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-sky hover:underline">
         Read more <ArrowRight size={13} aria-hidden />

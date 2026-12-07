@@ -1,5 +1,6 @@
 import { introVideo } from "../../content";
 import { StatusBadge } from "../ui/Badges";
+import { WithPlaceholders } from "../ui/Placeholder";
 import { TranscriptToggle, VideoPlayer } from "../videos/VideoPlayer";
 
 /** The full-class introduction video on the homepage. Configured in src/content/introVideo.ts. */
@@ -23,7 +24,11 @@ export function IntroVideoSection() {
           <p className="mt-3 text-[15.5px] leading-relaxed text-text-muted">{v.intro}</p>
           <div className="mt-3 space-y-1.5 text-[13px] text-text-muted">
             {v.durationLabel && <p>Length: {v.durationLabel}</p>}
-            {v.credit && <p>{v.credit}</p>}
+            {v.credit && (
+              <p>
+                <WithPlaceholders text={v.credit} />
+              </p>
+            )}
             {v.video.type !== "placeholder" && <StatusBadge value={v.status} />}
           </div>
           {v.transcriptUrl && (

@@ -1,5 +1,7 @@
 import { contributors, site } from "../content";
 import { PageHeader } from "../components/layout/PageHeader";
+import { placeholderBox, WithPlaceholders } from "../components/ui/Placeholder";
+import { initials } from "../lib/initials";
 
 export default function AboutPage() {
   return (
@@ -44,13 +46,21 @@ export default function AboutPage() {
             <div className="eyebrow text-sage">Course</div>
             <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-[14.5px]">
               <dt className="text-text-muted">Course</dt>
-              <dd>{site.course}</dd>
+              <dd>
+                <WithPlaceholders text={site.course} />
+              </dd>
               <dt className="text-text-muted">Institution</dt>
-              <dd>{site.institution}</dd>
+              <dd>
+                <WithPlaceholders text={site.institution} />
+              </dd>
               <dt className="text-text-muted">Semester</dt>
-              <dd>{site.semester}</dd>
+              <dd>
+                <WithPlaceholders text={site.semester} />
+              </dd>
               <dt className="text-text-muted">Instructor</dt>
-              <dd>{site.instructor}</dd>
+              <dd>
+                <WithPlaceholders text={site.instructor} />
+              </dd>
             </dl>
             {site.placeholder && <p className="mt-3 text-[12.5px] text-amber-ink">Placeholders — edit src/content/site.ts.</p>}
           </div>
@@ -64,16 +74,12 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {contributors.map((c) => (
-              <li key={c.id} className={`rounded-xl border bg-surface/70 p-5 ${c.placeholder ? "border-dashed border-paper-3" : "border-paper-3"}`}>
+              <li key={c.id} className={`p-5 ${c.placeholder ? placeholderBox : "rounded-xl border border-paper-3 bg-surface/70"}`}>
                 {c.photo ? (
                   <img src={c.photo} alt="" className="mb-3 h-14 w-14 rounded-full object-cover" />
                 ) : (
                   <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-paper-2 font-serif text-lg text-text-muted" aria-hidden>
-                    {c.name
-                      .split(" ")
-                      .map((p) => p[0])
-                      .join("")
-                      .slice(0, 2)}
+                    {initials(c.name)}
                   </div>
                 )}
                 <div className="font-semibold">{c.name}</div>

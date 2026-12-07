@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { ExternalLink, FileText, PlayCircle } from "lucide-react";
 import type { CaptionTrack, VideoSource } from "../../types/video";
 import { assetUrl } from "../../lib/assets";
+import { placeholderBox, placeholderText } from "../ui/Placeholder";
 
 /** Calm stand-in shown until the real video is attached. */
 export function VideoPlaceholder({ heading, text }: { heading: string; text?: string }) {
   return (
-    <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-dashed border-paper-3 bg-paper-2 px-6 text-center">
-      <PlayCircle size={40} strokeWidth={1.3} className="mb-3 text-text-faint" aria-hidden />
-      <p className="font-serif text-xl">{heading}</p>
-      {text && <p className="mt-1.5 max-w-md text-[13.5px] text-text-muted">{text}</p>}
+    <div className={`${placeholderBox} flex aspect-video w-full flex-col items-center justify-center px-6 text-center`}>
+      <PlayCircle size={40} strokeWidth={1.3} className="mb-3 text-amber" aria-hidden />
+      <p className="font-serif text-xl text-text-muted">{heading}</p>
+      {text && <p className={`mt-1.5 max-w-md text-[13.5px] ${placeholderText}`}>{text}</p>}
     </div>
   );
 }

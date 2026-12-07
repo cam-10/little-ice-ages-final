@@ -20,7 +20,7 @@ export function ClassificationBadge({ value }: { value: DataClassification }) {
 export function StatusBadge({ value }: { value: ContentStatus }) {
   if (value === "reviewed") return null;
   const label = value === "demo-placeholder" ? "Demo text — awaiting student review" : "Draft — awaiting review";
-  return <span className="inline-flex items-center text-[11.5px] text-amber italic">{label}</span>;
+  return <span className="inline-flex items-center text-[11.5px] text-amber-ink italic">{label}</span>;
 }
 
 export const classificationInfo = classificationStyle;

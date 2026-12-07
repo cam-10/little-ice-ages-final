@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PageHeader } from "../components/layout/PageHeader";
+import { placeholderBox, placeholderText } from "../components/ui/Placeholder";
 
 /**
  * HOW TO USE page.
@@ -20,8 +21,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 /** Outline of what a section should say, until the group writes it. */
 function Outline({ points }: { points: string[] }) {
   return (
-    <div className="rounded-xl border border-dashed border-paper-3 bg-paper-2/60 p-5">
-      <div className="mb-2 text-[12px] font-semibold text-text-faint">Outline — to be written by the group</div>
+    <div className={`${placeholderBox} p-5`}>
+      <div className={`mb-2 text-[13px] ${placeholderText}`}>Outline — to be written by the group</div>
       <ul className="!mb-0">
         {points.map((p) => (
           <li key={p}>{p}</li>
