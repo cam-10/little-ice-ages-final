@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { events, eventsById, references } from "../content";
+import { events, references } from "../content";
 import type { SourceType } from "../types/reference";
 import { PageHeader } from "../components/layout/PageHeader";
 import { ReferenceEntry } from "../components/references/ReferenceEntry";
@@ -93,7 +93,7 @@ export default function ReferencesPage() {
               </h2>
               <div className="grid gap-3">
                 {g.items.map((r) => (
-                  <ReferenceEntry key={r.id} reference={r} eventNames={r.eventIds?.map((id) => eventsById.get(id)?.name ?? id)} />
+                  <ReferenceEntry key={r.id} reference={r} />
                 ))}
               </div>
             </section>

@@ -16,7 +16,7 @@ export function ReferenceStatusTag({ status }: { status: Reference["status"] }) 
 }
 
 /** One fully formatted bibliography entry. */
-export function ReferenceEntry({ reference: r, eventNames }: { reference: Reference; eventNames?: string[] }) {
+export function ReferenceEntry({ reference: r }: { reference: Reference }) {
   const link = referenceLink(r);
   return (
     <article id={`ref-${r.id}`} className="scroll-mt-28 rounded-lg border border-paper-3 bg-surface/60 p-4 target:ring-2 target:ring-amber">
@@ -48,10 +48,7 @@ export function ReferenceEntry({ reference: r, eventNames }: { reference: Refere
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       )}
-      {/* Source notes (r.notes) are background for the group and stay in the content file; they are not shown here. */}
-      {eventNames && eventNames.length > 0 && (
-        <p className="mt-2 text-[12px] text-text-muted">Related events: {eventNames.join(", ")}</p>
-      )}
+      {/* Just the source: notes and related events stay in the content file (the Event filter still uses them) but are not shown. */}
     </article>
   );
 }
