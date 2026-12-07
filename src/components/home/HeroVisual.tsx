@@ -59,11 +59,15 @@ function useTurningLongitude(ref: React.RefObject<SVGSVGElement | null>) {
     let raf = 0;
     let last = 0;
     let current = START[0];
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      last = 0;
-    });
-    if (ref.current) io.observe(ref.current);
+    // Pause while scrolled out of view (where the browser can tell; otherwise keep turning).
+    const io =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            last = 0;
+          });
+    if (io && ref.current) io.observe(ref.current);
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick);
       if (!visible || document.hidden) {
@@ -80,7 +84,7 @@ function useTurningLongitude(ref: React.RefObject<SVGSVGElement | null>) {
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
+      io?.disconnect();
     };
   }, [ref]);
   return lon;
