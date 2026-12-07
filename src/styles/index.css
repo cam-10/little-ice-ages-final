@@ -131,9 +131,11 @@ html.dark {
   }
   .prose-museum p {
     @apply mb-4 text-[16.5px] leading-relaxed text-text;
+    max-width: 62ch; /* about 75 characters a line in this serif */
   }
   .prose-museum ul {
     @apply mb-4 list-disc space-y-1.5 pl-5 text-[16.5px] leading-relaxed;
+    max-width: 62ch;
   }
   .link {
     @apply text-sky underline decoration-sky/30 underline-offset-2 transition-colors hover:decoration-sky;

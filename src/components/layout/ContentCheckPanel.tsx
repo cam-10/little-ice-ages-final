@@ -14,8 +14,9 @@ export function ContentCheckPanel() {
   const errors = contentIssues.filter((i) => i.level === "error").length;
   const warnings = contentIssues.length - errors;
 
+  // Bottom-right, clear of the map key and the map attribution in the bottom-left.
   return (
-    <div className="fixed bottom-3 left-3 z-[90] font-sans">
+    <div className="fixed right-3 bottom-3 z-[90] flex flex-col items-end font-sans">
       {open ? (
         <div className="w-[min(560px,calc(100vw-24px))] overflow-hidden rounded-xl border border-paper-3 bg-surface shadow-xl">
           <div className="flex items-center justify-between border-b border-paper-3 px-4 py-2.5">

@@ -22,11 +22,12 @@ export function ReferenceEntry({ reference: r, eventNames }: { reference: Refere
     <article id={`ref-${r.id}`} className="scroll-mt-28 rounded-lg border border-paper-3 bg-surface/60 p-4 target:ring-2 target:ring-amber">
       <div className="mb-1 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold tracking-wide text-text-muted uppercase">
         <span>{SOURCE_TYPE_LABELS[r.type]}</span>
-        <span aria-hidden>·</span>
-        <code className="font-mono text-[11px] font-normal normal-case">{r.id}</code>
+        {import.meta.env.DEV && <span aria-hidden>·</span>}
+        {/* The citation key (used in [@id] citations) is a maintainer aid, shown only while developing. */}
+        {import.meta.env.DEV && <span className="font-normal tracking-normal normal-case">{r.id}</span>}
         <ReferenceStatusTag status={r.status} />
       </div>
-      <p className="text-[15px] leading-relaxed">
+      <p className="max-w-[62ch] text-[15px] leading-relaxed">
         <span>{formatAuthors(r.authors)}</span>
         {r.year !== undefined && <span> ({r.year}).</span>} <cite className="font-serif text-[16px] not-italic font-semibold">{r.title}</cite>.
         {r.journal && (

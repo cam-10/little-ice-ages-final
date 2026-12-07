@@ -41,7 +41,7 @@ export default function ReferencesPage() {
       </PageHeader>
 
       <div className="container-wide pt-10">
-        <div className="flex flex-wrap items-end gap-4 rounded-xl border border-paper-3 bg-surface/70 p-4">
+        <div className="flex max-w-4xl flex-wrap items-end gap-4 rounded-xl border border-paper-3 bg-surface/70 p-4">
           <div>
             <div className="mb-1.5 text-[12px] font-semibold text-text-muted">Source type</div>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by source type">
@@ -91,7 +91,8 @@ export default function ReferencesPage() {
           Showing {filtered.length} of {references.length} sources.
         </p>
 
-        <div className="mt-4 space-y-10">
+        {/* One reading column (about 75 characters per line in the citations) rather than the full page width. */}
+        <div className="mt-4 max-w-4xl space-y-10">
           {grouped.map((g) => (
             <section key={g.type} aria-labelledby={`type-${g.type}`}>
               <h2 id={`type-${g.type}`} className="mb-3 text-2xl">
