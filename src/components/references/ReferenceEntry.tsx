@@ -48,9 +48,7 @@ export function ReferenceEntry({ reference: r, eventNames }: { reference: Refere
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       )}
-      {/* Notes recording which glossary term a source supports ("Glossary: …") are kept in the content file
-          for the group but not shown on the Sources page. */}
-      {r.notes && !r.notes.startsWith("Glossary:") && <p className="mt-2 text-[13px] text-text-muted">{r.notes}</p>}
+      {/* Source notes (r.notes) are background for the group and stay in the content file; they are not shown here. */}
       {eventNames && eventNames.length > 0 && (
         <p className="mt-2 text-[12px] text-text-muted">Related events: {eventNames.join(", ")}</p>
       )}
