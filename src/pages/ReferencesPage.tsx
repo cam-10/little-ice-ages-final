@@ -41,43 +41,9 @@ export default function ReferencesPage() {
       </PageHeader>
 
       <div className="container-wide pt-10">
-        <div className="flex max-w-4xl flex-wrap items-end gap-4 rounded-xl border border-paper-3 bg-surface/70 p-4">
-          <div>
-            <div className="mb-1.5 text-[12px] font-semibold text-text-muted">Source type</div>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by source type">
-              {(["all", ...typesPresent] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  aria-pressed={type === t}
-                  onClick={() => setType(t)}
-                  className={`rounded-full border px-3 py-1 text-[13px] transition-colors ${
-                    type === t ? "border-sky/40 bg-sky-tint text-text" : "border-paper-3 bg-surface hover:bg-paper-2"
-                  }`}
-                >
-                  {t === "all" ? "All" : SOURCE_TYPE_LABELS[t]} <span className="opacity-60">({t === "all" ? references.length : references.filter((r) => r.type === t).length})</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          {/* On narrow phones the dropdown takes the full width, so its long event names don't push the page sideways. */}
-          <label className="block w-full min-w-0 sm:w-auto">
-            <span className="mb-1.5 block text-[12px] font-semibold text-text-muted">Event</span>
-            <select
-              value={eventId}
-              onChange={(e) => setEventId(e.target.value)}
-              className="h-9 w-full max-w-full rounded-md border border-paper-3 bg-surface px-2 text-[14px] sm:w-auto"
-            >
-              <option value="all">All events</option>
-              {events.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.name} ({e.year})
-                </option>
-              ))}
-              <option value="general">General / not event-specific</option>
-            </select>
-          </label>
-          <label className="block flex-1 min-w-[200px]">
+        {/* Three plain controls in one row (search first); they stack on phones. Counts sit inside the type options. */}
+        <div className="grid max-w-4xl gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
+          <label className="block min-w-0">
             <span className="mb-1.5 block text-[12px] font-semibold text-text-muted">Search</span>
             <span className="relative block">
               <Search size={15} className="absolute top-1/2 left-2.5 -translate-y-1/2 text-text-muted" aria-hidden />
@@ -86,9 +52,31 @@ export default function ReferencesPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Author, title, year…"
-                className="h-9 w-full rounded-md border border-paper-3 bg-surface pr-2 pl-8 text-[14px]"
+                className="h-9 w-full rounded-md border border-paper-3 bg-surface text-[14px] pr-2 pl-8"
               />
             </span>
+          </label>
+          <label className="block min-w-0">
+            <span className="mb-1.5 block text-[12px] font-semibold text-text-muted">Source type</span>
+            <select value={type} onChange={(e) => setType(e.target.value as SourceType | "all")} className="h-9 w-full rounded-md border border-paper-3 bg-surface text-[14px] px-2 sm:w-auto">
+              {(["all", ...typesPresent] as const).map((t) => (
+                <option key={t} value={t}>
+                  {t === "all" ? "All" : SOURCE_TYPE_LABELS[t]} ({t === "all" ? references.length : references.filter((r) => r.type === t).length})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block min-w-0">
+            <span className="mb-1.5 block text-[12px] font-semibold text-text-muted">Event</span>
+            <select value={eventId} onChange={(e) => setEventId(e.target.value)} className="h-9 w-full rounded-md border border-paper-3 bg-surface text-[14px] max-w-full px-2 sm:w-auto sm:max-w-[16rem]">
+              <option value="all">All events</option>
+              {events.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.name} ({e.year})
+                </option>
+              ))}
+              <option value="general">General / not event-specific</option>
+            </select>
           </label>
         </div>
 

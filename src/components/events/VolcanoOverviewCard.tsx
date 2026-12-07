@@ -29,8 +29,12 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
               <button
                 type="button"
                 onClick={() => dispatch({ type: "selectEvent", eventId: ev.id })}
-                className="flex w-full items-baseline gap-2 rounded-md px-2 py-1 text-left text-[13.5px] hover:bg-paper-2"
+                className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-paper-2"
               >
+                {/* The same terracotta triangle as the volcano's marker on the map, so the list and the map read as one. */}
+                <svg width="12" height="11" viewBox="0 0 12 11" className="shrink-0" aria-hidden>
+                  <path d="M1 10 L6 1 L11 10 Z" fill="#c4673e" stroke="#fff" strokeWidth="1" strokeLinejoin="round" />
+                </svg>
                 <span className="w-10 font-semibold text-lava-ink tabular-nums">{ev.year}</span>
                 <span>{ev.shortName ?? ev.name}</span>
                 <span className="ml-auto truncate text-[11.5px] text-text-faint">{ev.location.country}</span>
