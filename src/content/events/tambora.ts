@@ -3,7 +3,6 @@ import { defineEvent, writtenImpact } from "../define";
 /**
  * EVENT — Mount Tambora, 1815.
  * Overview and regional blurbs written by the group (LIA Final Project Planning Doc).
- * The ash-fall shape is an illustrative example of an event-specific map layer.
  */
 const OVERVIEW = "Occurring between April 10th to the 11th of 1815 on the Subawa Island of Indonesia, the eruption of Mount Tambora serves as the largest documented explosive volcanic eruption in recorded history, with a Volcanic Explositivity Index of 7 (Global Volcanism Program, 2026) and Volcanic Stratospheric Sulfur Injection of approximately 28.1 Tg of sulfur (Toohey & Sigl, 2017). Through the release of approximately 53-58 Tg of sulfur dioxide, Tambora contributed to the large scale formation of stratospheric sulfate aerosols that scatter incoming solar radiation (Self et al., 2004), and as a result, annual surface temperatures decreased by approximately 0.4–0.8°C, across the Northern Hemisphere contributing to the cultural phenomenon known as the 1816 “Year Without a Summer” (Raible et al., 2016). Due to the widespread, uneven cooling of land and ocean surfaces, the eruption of Tambora, in tandem with reduced solar activity due to the Dalton Minimum,  disrupted atmospheric circulation and monsoon systems (Raible et al., 2016). As a result, settlements in Indonesia and parts of Asia faced severe destruction of agricultural lands and volcanic-activity driven spread of famine and disease due to food shortages (Raible et al., 2016). Concurrently, Europe and North America experienced excessive rainfall and summer frosts in the time following Tambora’s eruption, leading to rising food prices, social unrest, migration, and famine; a reality that then inspired Mary Shelley’s writing of Frankenstein (Raible et al., 2016).";
 
@@ -30,27 +29,7 @@ export default defineEvent({
     sourceIds: ["gvp-tambora", "toohey-sigl-2017", "self-2004", "raible-2016"],
     status: "draft",
   },
-  mapLayers: [
-    {
-      id: "tambora-ashfall-demo",
-      category: "volcanic",
-      title: "Ash-fall zone (illustrative shape)",
-      description: "Demonstration polygon used to test event-specific volcanic layers. Not derived from data.",
-      source: {
-        type: "geojson",
-        url: "content/events/tambora/maps/ashfall-zone-demo.geojson",
-        style: { kind: "fill", color: "#d1572b", fillOpacity: 0.25, outlineColor: "#e8845e", width: 1, dashed: true },
-      },
-      opacity: 0.9,
-      variable: { kind: "ash-fall", label: "Ash fall (placeholder)" },
-      classification: "illustrative",
-      legend: {
-        items: [{ label: "Illustrative zone", color: "#d1572b", symbol: "fill" }],
-        note: "Demonstration graphic only.",
-      },
-      sourceIds: [],
-    },
-  ],
+  mapLayers: [],
   regionalImpacts: [
     writtenImpact("tambora-indonesia", "Indonesia", -8.46, 118.73, "As the home country of Tambora, Indonesia faced the most immediate and devastating effects from the eruption. The island of  Sumbawa and the greater Sanggar peninsula experienced pyroclastic flows, ashfall, and tsunamis which devastated human settlements and agricultural land. Entire villages were buried beneath the pumice and ash expelled from Tambora’s core. Months after the initial eruption, dust hung in the atmosphere, blocking the sun, and fluorine rich-ash contaminated the drinking water. An estimated 10,000 people were killed directly from the volcanic eruption, with the majority of the estimated 71,000 total deaths stemming from subsequent famine and disease. The kingdoms of Tambora and Pekat were destroyed, and the local languages and cultural traditions were lost, both from the direct human life loss and cultural assimilation from survivors who fled to other islands. A once vibrant cultural and industrial hub where sandalwood was harvested to shipbuilders traversing the Dutch East Indies’ seas was destroyed in a matter of days (Wood, 2015).", ["wood-2015"]),
     writtenImpact("tambora-europe", "Europe", 48.0, 8.5, "For western and central Europe, 1816 was characterized by abnormally cold and wet weather. The Icelandic low, a low pressure zone in the atmosphere, had shifted several degrees south, bringing storms that normally wouldn’t fall over central Europe onto main areas of settlement. The persistent rainfall and low temperatures damaged grain and subsistence crop harvests, particularly rye, wheat, oats, and potatoes. These impaired harvests and food shortages contributed to rising prices, famine, and overall social unrest. 1817 was Germany’s “Das Bettlerjahr”, or the “Year of the Beggar”, with starvation, poverty, and displacement so severe that it was ingrained into the culture. The unusually cold and stormy weather impacted the literary gathering at Lake Geneva where Mary Shelley was staying, and inspired her to write the first ever science fiction novel, “Frankenstein”.", []),

@@ -75,9 +75,9 @@ export function MapStage() {
 
   return (
     <div>
-      {/* On desktop the map takes about two-thirds of the screen, so the timeline starts just below it.
+      {/* On desktop the map takes about three-quarters of the screen; the timeline and graphs follow just below.
           Phones keep a tall map (step 7 revisits phones). */}
-      <div className="relative h-[82vh] min-h-[560px] w-full md:h-[69vh] md:min-h-[500px] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
+      <div className="relative h-[82vh] min-h-[560px] w-full md:h-[74vh] md:min-h-[520px] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
         <Suspense fallback={<MapLoading cover />}>
           <ArcGISMapCanvas
             key={mapAttempt}

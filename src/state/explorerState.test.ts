@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { events } from "../content";
+import type { EventMapLayer } from "../types/mapLayer";
 import { createInitialState, explorerReducer, isLayerVisible, layerOpacity } from "./explorerState";
 
 const reduce = explorerReducer(events);
@@ -42,14 +43,22 @@ describe("explorer reducer", () => {
   });
 
   it("keeps layer preferences when switching events", () => {
-    let s = reduce(init(), { type: "setLayerOpacity", layerId: "tambora-ashfall-demo", opacity: 0.3 });
+    let s = reduce(init(), { type: "setLayerOpacity", layerId: "example-layer", opacity: 0.3 });
     s = reduce(s, { type: "selectEvent", eventId: "laki-1783" });
     s = reduce(s, { type: "selectEvent", eventId: "tambora-1815" });
-    expect(s.layerOpacity["tambora-ashfall-demo"]).toBe(0.3);
+    expect(s.layerOpacity["example-layer"]).toBe(0.3);
   });
 
   it("clamps opacity and falls back to layer defaults", () => {
-    const layer = events.find((e) => e.id === "tambora-1815")!.mapLayers.find((l) => l.id === "tambora-ashfall-demo")!;
+    const layer: EventMapLayer = {
+      id: "example-layer",
+      category: "volcanic",
+      title: "Example layer",
+      source: { type: "geojson", url: "example.geojson" },
+      opacity: 0.9,
+      classification: "illustrative",
+      sourceIds: [],
+    };
     let s = init();
     expect(isLayerVisible(s, layer)).toBe(true);
     expect(layerOpacity(s, layer)).toBe(0.9);
