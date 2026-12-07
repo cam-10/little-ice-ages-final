@@ -9,7 +9,6 @@ import { eventTime } from "../../lib/events";
 import { InfoPopover } from "../ui/InfoPopover";
 import { ClassificationBadge } from "../ui/Badges";
 import { SourceList } from "../references/SourceList";
-import { placeholderText } from "../ui/Placeholder";
 import { CHART_COLORS, CHART_MARGIN, PANEL_HEIGHT, PLOT_BOTTOM, PLOT_TOP, formatTime, formatValue, plotWidth, tickFormatter } from "./chartLayout";
 
 /** For "events" datasets: the rows within a few pixels of the cursor, largest first. */
@@ -216,16 +215,6 @@ export function ChartPanel({
         </InfoPopover>
         {zoomed && !c.yDomain && dataset.status === "ready" && <span className="ml-auto text-[11.5px] text-text-faint">Scale fitted to the zoomed view</span>}
       </div>
-      {/* One plain-language line per graph. The wording is for the group to write; until then a marked placeholder shows. */}
-      {c.caption ? (
-        <p className="mt-0.5 pr-4 text-[12.5px] text-text-muted" style={{ paddingLeft: CHART_MARGIN.left }}>
-          {c.caption}
-        </p>
-      ) : (
-        <p className={`mt-0.5 pr-4 text-[12.5px] ${placeholderText}`} style={{ paddingLeft: CHART_MARGIN.left }}>
-          Plain-language caption for this graph, to be written by the group.
-        </p>
-      )}
 
       {dataset.status === "loading" && (
         <div className="flex items-center gap-2 text-[12px] text-text-faint" style={{ height: PANEL_HEIGHT, paddingLeft: CHART_MARGIN.left }} role="status">

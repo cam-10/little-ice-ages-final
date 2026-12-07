@@ -43,11 +43,6 @@ export interface DatasetConfig {
   /** Short label drawn on the reference line, e.g. "1961–1990 average". */
   referenceLabel?: string;
   /**
-   * One plain-language line under the panel title. Wording comes from the group;
-   * until it is set, a marked placeholder is shown.
-   */
-  caption?: string;
-  /**
    * "line" (default): a continuous time series.
    * "events": one row per event (e.g. eruptions), drawn as vertical bars from
    * zero. Rows sharing a year are all kept.

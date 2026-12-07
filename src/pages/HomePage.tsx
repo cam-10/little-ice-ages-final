@@ -28,7 +28,7 @@ export default function HomePage() {
               Explore climate history <ArrowRight size={17} aria-hidden />
             </Link>
             <Link to="/methodology" className={buttonClass("secondary", "lg")}>
-              How it works
+              How to Use
             </Link>
           </div>
         </div>
