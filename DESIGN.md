@@ -1,5 +1,5 @@
 ---
-name: Volcanoes, Climate & Society
+name: Little Ice Ages
 description: An interactive exhibit on major eruptions, climate records and human history
 colors:
   gallery-white: "#ffffff"
@@ -149,7 +149,7 @@ components:
     padding: "6px 16px 6px 10px"
 ---
 
-# Design System: Volcanoes, Climate & Society
+# Design System: Little Ice Ages
 
 ## Overview
 

@@ -393,7 +393,7 @@ describe("Homepage introduction video", () => {
         <HomePage />
       </MemoryRouter>,
     );
-    const section = screen.getByRole("region", { name: "Introduction to Volcanoes, Climate & Society" });
+    const section = screen.getByRole("region", { name: "Introduction to Little Ice Ages" });
     expect(section).toHaveTextContent("Our class introduction video will appear here.");
     expect(section.querySelector("video, iframe")).toBeNull();
   });

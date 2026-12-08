@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-08T07:14:21.607Z",
-  "title": "Design System: Volcanoes, Climate & Society",
+  "title": "Design System: Little Ice Ages",
   "extensions": {
     "colorMeta": {
       "gallery-white": {
@@ -693,7 +693,7 @@
       "kind": "nav",
       "refersTo": "site-header",
       "description": "Sticky archive-blue band with serif title and rectangular nav links.",
-      "html": "<header class=\"ds-header\"><span class=\"ds-header-title\">Volcanoes, Climate &amp; Society</span><nav class=\"ds-header-nav\"><a href=\"#\" class=\"ds-nav-link ds-active\">Home</a><a href=\"#\" class=\"ds-nav-link\">Explorer</a><a href=\"#\" class=\"ds-nav-link\">How to Use</a><a href=\"#\" class=\"ds-nav-link\">Sources</a></nav></header>",
+      "html": "<header class=\"ds-header\"><span class=\"ds-header-title\">Little Ice Ages</span><nav class=\"ds-header-nav\"><a href=\"#\" class=\"ds-nav-link ds-active\">Home</a><a href=\"#\" class=\"ds-nav-link\">Explorer</a><a href=\"#\" class=\"ds-nav-link\">How to Use</a><a href=\"#\" class=\"ds-nav-link\">Sources</a></nav></header>",
       "css": ".ds-header { display:flex; align-items:center; gap:16px; height:60px; padding:0 24px; background:var(--color-header, #1c4587); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-header-title { font-size:18px; font-weight:600; letter-spacing:-0.01em; } .ds-header-nav { margin-left:auto; display:flex; gap:4px; } .ds-nav-link { padding:6px 14px; border-radius:2px; font-size:14px; color:rgba(255,255,255,.75); text-decoration:none; transition:background-color .15s, color .15s; } .ds-nav-link:hover { background:rgba(255,255,255,.1); color:#fff; } .ds-nav-link.ds-active { background:rgba(255,255,255,.15); color:#fff; font-weight:500; } .ds-nav-link:focus-visible { outline:2px solid #fff; outline-offset:2px; }"
     },
     {

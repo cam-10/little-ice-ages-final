@@ -1,4 +1,4 @@
-# Volcanoes, Climate & Society
+# Little Ice Ages
 
 An interactive "digital museum exhibit" about the climatic and social impacts of major
 historical volcanic eruptions, built for a university class project.

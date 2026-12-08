@@ -10,10 +10,10 @@ import type { IntroVideoConfig } from "../types/video";
  * then set status to "reviewed".
  */
 const introVideo: IntroVideoConfig = {
-  heading: "Introduction to Volcanoes, Climate & Society",
+  heading: "Introduction to Little Ice Ages",
   intro:
     "Our class introduces the exhibit: how a large eruption can change the atmosphere, how scientists read climate records from centuries ago, and why linking an eruption to events on the ground needs careful evidence.",
-  title: "Volcanoes, Climate & Society — class introduction",
+  title: "Little Ice Ages — class introduction",
   video: { type: "placeholder" },
   poster: undefined,
   captions: [],

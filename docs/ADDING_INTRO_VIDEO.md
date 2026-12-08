@@ -7,9 +7,9 @@ All settings are in **`src/content/introVideo.ts`**:
 
 ```ts
 const introVideo: IntroVideoConfig = {
-  heading: "Introduction to Volcanoes, Climate & Society",
+  heading: "Introduction to Little Ice Ages",
   intro: "Short introductory paragraph shown beside the video.",
-  title: "Volcanoes, Climate & Society — class introduction", // accessible name of the player
+  title: "Little Ice Ages — class introduction", // accessible name of the player
   video: { type: "placeholder" },                            // ← replace this
   poster: undefined,                                         // optional thumbnail
   captions: [],                                              // optional .vtt captions
@@ -50,7 +50,7 @@ Captions are a WebVTT file (`.vtt`) placed next to the video:
 WEBVTT
 
 00:00:00.000 --> 00:00:04.000
-Welcome to Volcanoes, Climate & Society.
+Welcome to Little Ice Ages.
 ```
 
 ```ts

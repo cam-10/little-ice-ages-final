@@ -2,7 +2,7 @@ import type { SiteInfo } from "../types/site";
 
 /** Course details shown in the footer and About page. */
 const site: SiteInfo = {
-  title: "Volcanoes, Climate & Society",
+  title: "Little Ice Ages",
   tagline: "An interactive exhibit on major eruptions, climate records and human history",
   course: "HIST 0798 — Little Ice Ages: Climate Crises and Human History",
   institution: "Yale University",
