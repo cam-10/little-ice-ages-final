@@ -154,6 +154,16 @@ components:
 
 ## Overview
 
+> **Direction change (December 2026): "The Printed Atlas".** The site should read as a printed historical atlas or a museum exhibit label, not a modern web app. Terracotta and the rounded/pill shapes are no longer protected and are being replaced, one step at a time (CLAUDE.md lists the steps):
+> 1. **Accent:** a historical map red (vermilion or iron-oxide) replaces terracotta in the same roles (volcanoes, selection, graph line), with a darker shade for text; contrast checked in both themes.
+> 2. **Corners:** 0–2px on buttons, cards, panels, popovers and the map frame; no pills anywhere, including the active nav link.
+> 3. **Fewer boxes:** hairline rules and white space instead of card borders and shadows where possible (Home step cards, eruption cards, Sources).
+> 4. **Links:** plain underlined text, no decorative "→" on UI links or buttons (student text untouched); buttons are simple rectangles.
+> 5. **Eyebrows:** none above headings, except the course line on Home.
+> 6. **"Fig." numbering:** on map and graph titles only if it reuses existing titles with no new wording.
+>
+> Until each step lands, the sections below still describe the current terracotta, rounded build.
+
 **Creative North Star: "The Quiet Gallery"**
 
 The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, a hairline-bordered structure, and colour kept back for meaning. Terracotta marks eruptions and selection. Blue marks places and links. Sage marks the land and the section eyebrows.
@@ -286,7 +296,7 @@ The system is softly lifted. Content in the page flow sits flat, defined by a ha
 
 ## Shapes
 
-Shapes are gently curved and friendly without being bubbly:
+Current build (being replaced by 0–2px corners and no pills; see the Overview):
 - cards, panels and the logo tile use 12px or 8px corners;
 - all text buttons and the header nav links are full pills;
 - icon buttons use 6px squares;
@@ -365,7 +375,7 @@ Refined and restrained: quiet pills that stay out of the content's way.
 ### Do:
 - **Do** keep the single serif stack (Cambria Math, Cambria, Georgia) for every piece of text.
 - **Do** keep the Archive Blue header (`#1c4587`; its dark-mode counterpart is `#122d58`), and keep the map's sage land (`#a9c2a9`) and ocean colours unchanged in both themes.
-- **Do** use Terracotta only for volcanoes and the selected state, and Impact Blue only for regional-impact dots.
+- **Do** use the one accent (Terracotta now, the historical map red once chosen) only for volcanoes and the selected state, and Impact Blue only for regional-impact dots.
 - **Do** show sulfur as bars, never as a smoothed line, and keep the graphs on a 1200–1850 range with a shared axis.
 - **Do** give floating panels the soft Float shadow and keep in-flow cards flat with a hairline border.
 - **Do** keep light mode as the default and define dark mode by redefining the same tokens.
