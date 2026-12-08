@@ -5,6 +5,7 @@ import { AlertTriangle, Globe2, Minus, Plus, X } from "lucide-react";
 import { IconButton } from "../ui/Button";
 import { VolcanoOverviewCard } from "../events/VolcanoOverviewCard";
 import { MapLegend } from "./MapLegend";
+import { MapPlaceholder } from "./MapPlaceholder";
 import { MapViewerDialog } from "./MapViewerDialog";
 import { RegionalImpactPanel } from "./RegionalImpactPanel";
 import type { MapApi } from "./ArcGISMapCanvas";
@@ -14,10 +15,10 @@ const ArcGISMapCanvas = lazy(() => import("./ArcGISMapCanvas"));
 /** If the basemap still hasn't drawn after this long, say so and offer a retry. */
 const SLOW_MAP_MS = 20_000;
 
-/** "Loading map…" status. Covers the stage while the map code downloads, then floats over it until the basemap has drawn. */
-function MapLoading({ cover }: { cover: boolean }) {
+/** "Loading map…" status, floating over the still picture of the map (MapPlaceholder) until the real map has drawn. */
+function MapLoading() {
   return (
-    <div className={`pointer-events-none absolute inset-0 z-[5] flex items-center justify-center ${cover ? "bg-paper-2" : ""}`} role="status">
+    <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center" role="status">
       <div className="flex items-center gap-2 rounded-full border border-paper-3 bg-surface px-3.5 py-1.5 text-[13px] text-text-muted shadow-sm">
         <Globe2 size={16} className="animate-pulse" aria-hidden /> Loading map…
       </div>
@@ -78,7 +79,8 @@ export function MapStage() {
       {/* On desktop the map leaves room below it for the timeline and the first graph on the first screen.
           On phones the box is about the shape of the world map (half as tall as it is wide), so it has no empty bands. */}
       <div className="relative h-[clamp(232px,62vw,520px)] w-full md:h-[clamp(400px,calc(100vh-480px),680px)] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
-        <Suspense fallback={<MapLoading cover />}>
+        <MapPlaceholder visible={!mapReady && !basemapError} />
+        <Suspense fallback={<MapLoading />}>
           <ArcGISMapCanvas
             key={mapAttempt}
             onApi={onApi}
@@ -87,8 +89,8 @@ export function MapStage() {
             sidePanelOpen={(overviewOpen && !!selectedEvent) || !!state.selectedRegionId}
           />
         </Suspense>
-        {/* Once the map code has loaded (api set), the status floats over the map until the basemap has drawn. */}
-        {api && !mapReady && !basemapError && <MapLoading cover={false} />}
+        {/* Once the map code has loaded (api set), the status stays until the basemap has drawn. */}
+        {api && !mapReady && !basemapError && <MapLoading />}
 
         {basemapError && (
           <div

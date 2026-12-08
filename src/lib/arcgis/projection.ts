@@ -11,8 +11,15 @@ import Polyline from "@arcgis/core/geometry/Polyline.js";
 import Polygon from "@arcgis/core/geometry/Polygon.js";
 import Extent from "@arcgis/core/geometry/Extent.js";
 
-/** Typeface for text drawn on the map (volcano names, country labels), matching the site font. */
-export const MAP_FONT = "Cambria Math";
+/**
+ * Typeface for the few labels ArcGIS draws itself (country names, shown when zoomed in).
+ * ArcGIS can only draw text in fonts hosted on its own font server
+ * (static.arcgis.com/fonts); Cambria Math is not there, so asking for it gave a
+ * 404 and ArcGIS fell back to Arial Unicode MS anyway. Naming that fallback here
+ * keeps the labels looking exactly as before without the failed request.
+ * Volcano names are HTML over the map, in the site's own Cambria Math stack.
+ */
+export const MAP_FONT = "Arial Unicode MS";
 
 /** EPSG:8857 — WGS 84 / Equal Earth Greenwich. */
 export const EQUAL_EARTH_WKID = 8857;
