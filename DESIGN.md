@@ -76,11 +76,10 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
 rounded:
-  xs: "4px"
-  sm: "6px"
-  md: "8px"
-  lg: "12px"
-  full: "9999px"
+  none: "0px"
+  xs: "1px"
+  sm: "2px"
+  dot: "9999px"
 spacing:
   xs: "8px"
   sm: "12px"
@@ -92,13 +91,13 @@ components:
   button-deep:
     backgroundColor: "{colors.archive-blue-deep}"
     textColor: "{colors.gallery-white}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: "44px"
     padding: "0 24px"
   button-primary:
     backgroundColor: "{colors.iron-oxide}"
     textColor: "{colors.gallery-white}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: "40px"
     padding: "0 16px"
   button-primary-hover:
@@ -106,27 +105,27 @@ components:
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: "40px"
     padding: "0 16px"
   button-secondary-hover:
     backgroundColor: "{colors.stone-wash}"
   button-ghost:
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: "40px"
     padding: "0 16px"
   icon-button:
     textColor: "{colors.ink-muted}"
     rounded: "{rounded.sm}"
     size: "32px"
-  card:
+  index-entry:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
-    padding: "20px"
+    rounded: "{rounded.none}"
+    padding: "12px 0 0"
   nav-link:
     textColor: "{colors.gallery-white}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     padding: "6px 14px"
   site-header:
     backgroundColor: "{colors.archive-blue}"
@@ -134,19 +133,19 @@ components:
     height: "60px"
   classification-badge:
     textColor: "{colors.ink-muted}"
-    rounded: "{rounded.xs}"
+    rounded: "{rounded.sm}"
     padding: "1px 6px"
   map-label:
     textColor: "{colors.ink}"
     typography: "{typography.map-label}"
   side-panel:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.sm}"
     width: "380px"
   overview-chip:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     padding: "6px 16px 6px 10px"
 ---
 
@@ -154,19 +153,19 @@ components:
 
 ## Overview
 
-> **Direction change (December 2026): "The Printed Atlas".** The site should read as a printed historical atlas or a museum exhibit label, not a modern web app. Terracotta and the rounded/pill shapes are no longer protected and are being replaced, one step at a time (CLAUDE.md lists the steps):
+> **Direction change (December 2026): "The Printed Atlas".** The site should read as a printed historical atlas or a museum exhibit label, not a modern web app. Terracotta and the rounded/pill shapes are no longer protected and have been replaced (CLAUDE.md lists the steps):
 > 1. **Accent (done):** Iron Oxide `#a63a28`, a historical map red, replaced terracotta in the same roles (volcanoes, selection, graph line); Iron Oxide Ink `#8c2f1f` for text. Contrast checked in both themes.
-> 2. **Corners:** 0–2px on buttons, cards, panels, popovers and the map frame; no pills anywhere, including the active nav link.
-> 3. **Fewer boxes:** hairline rules and white space instead of card borders and shadows where possible (Home step cards, eruption cards, Sources).
-> 4. **Links:** plain underlined text, no decorative "→" on UI links or buttons (student text untouched); buttons are simple rectangles.
-> 5. **Eyebrows:** none above headings, except the course line on Home.
-> 6. **"Fig." numbering:** on map and graph titles only if it reuses existing titles with no new wording.
+> 2. **Corners (done):** 2px on buttons, cards, panels, popovers and the map frame; no pills anywhere, including the active nav link. Only data marks (map and legend dots, timeline points) stay round.
+> 3. **Fewer boxes (done):** hairline rules and white space instead of card borders on the Home steps, the eruption index, Sources and the timeline/graphs block.
+> 4. **Links (done):** plain underlined text, no decorative arrows on UI links or buttons (student text untouched); buttons are simple rectangles.
+> 5. **Eyebrows (done):** none above headings, except the course line on Home. "On this page" and "Map key" stay as sentence-case labels.
+> 6. **"Fig." numbering (done for the graphs):** "Fig. 1–3" before the graphs' existing titles. The map has no visible title, so it is not numbered.
 >
-> Until each remaining step lands, the sections below still describe the current rounded build.
+> The sections below describe the build as it now stands.
 
 **Creative North Star: "The Quiet Gallery"**
 
-The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, a hairline-bordered structure, and colour kept back for meaning. Iron Oxide marks eruptions and selection. Blue marks places and links. Sage marks the land and the section eyebrows.
+The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, square corners, hairline rules instead of boxes, and colour kept back for meaning. Iron Oxide marks eruptions and selection. Blue marks places and links. Sage marks the land.
 
 Density is generous on reading pages (Home, How to Use, Sources, About) and tighter in the Explorer, where the map, timeline and graphs share one screen. The Explorer packs its information but keeps the same quiet materials: on a laptop screen the map, the timeline and the first graph all fit in the first view. The overview card and map key sit on the map as solid white plates; the reading panels slide in beside it. Cards rest on the page with a thin border and, where they hover over content, a gentle lift.
 
@@ -177,8 +176,10 @@ The look must read as made by people for this subject, not as a generic template
 - White gallery walls with warm stone greys for washes and hairlines.
 - A deep archive-blue header band as the single heavy colour block.
 - Iron Oxide is reserved for eruptions and the selected state.
-- Soft blue for regional-impact places, links and focus; sage for land and eyebrows.
-- Softly lifted floating panels; flat, hairline-bordered cards in the page flow.
+- Soft blue for regional-impact places, links and focus; sage for land.
+- Square corners (2px) everywhere; only data marks are round.
+- In the page flow, hairline rules and white space instead of boxes; only things that float over the map carry a border and shadow.
+- Text links are underlined; no decorative arrows.
 - Volcano names on the map are set in the same serif as the page, with a white halo, and appear only when they are needed.
 - Light mode is the default. Dark mode swaps every colour token but keeps the same roles.
 
@@ -187,7 +188,7 @@ The look must read as made by people for this subject, not as a generic template
 A restrained, earthy museum palette: white walls and warm stone neutrals, with three muted accents (iron-oxide red, glacier blue and sage), each holding one meaning.
 
 ### Primary
-- **Iron Oxide** (`iron-oxide`): the eruption colour. It's used for volcano markers on the map and in the hero, the selected timeline dot and its soft halo, the year numerals on volcano cards, and the primary button. **Iron Oxide Deep** is its hover state. **Iron Oxide Soft** is used for hover borders and hovered timeline dots. **Iron Oxide Tint** is the logo tile and the faint selected backgrounds. **Iron Oxide Ink** is the same hue darkened for text (years, dates, the selected timeline label), so it reads at 5.4:1 on white; fills and markers keep Iron Oxide.
+- **Iron Oxide** (`iron-oxide`): the eruption colour. It's used for volcano markers on the map and in the hero, the selected timeline dot and its soft halo, the year numerals in the Home eruption index, the Home step numerals, and the primary button. **Iron Oxide Deep** is its hover state. **Iron Oxide Soft** is used for hover borders and hovered timeline dots. **Iron Oxide Tint** is the logo tile and the faint selected backgrounds. **Iron Oxide Ink** is the same hue darkened for text (years, dates, the selected timeline label), so it reads at 5.4:1 on white; fills and markers keep Iron Oxide.
 - **Archive Blue** (`archive-blue`): the sticky site header band, the only large block of saturated colour. **Archive Blue Deep** fills the main call-to-action button ("Explore climate history"); in dark mode it lightens to `#3566b4` (hover `#2f5ea8`) so it still stands out from the dark page.
 
 ### Secondary
@@ -195,13 +196,13 @@ A restrained, earthy museum palette: white walls and warm stone neutrals, with t
 - **Impact Blue** (`impact-blue`): the regional-impact dots on the map, in the legend and in the overview's list of places. It is always a white-ringed dot.
 
 ### Tertiary
-- **Sage** (`sage`): the Southern Hemisphere temperature line, and the logo's plume stroke. **Sage Ink** is sage darkened for text: the eyebrow labels above page titles (5.6:1 on white). **Map Land** is the sage-green land fill of the Equal Earth map, and **Map Label** is its dark green place text.
+- **Sage** (`sage`): the Southern Hemisphere temperature line, and the logo's plume stroke. **Sage Ink** is sage darkened for text: the course line on the Home hero (5.6:1 on white). **Map Land** is the sage-green land fill of the Equal Earth map, and **Map Label** is its dark green place text.
 - **Sulfur Ochre** (`sulfur-ochre`): the bars of the volcanic sulfur injection graph, and only those. In dark mode every graph series is mixed 82% with white (`.chart-series` in `src/styles/index.css`) so lines and bars stay legible on the dark page.
 
 ### Neutral
 - **Gallery White** (`gallery-white`, also `surface`): the page background, cards, panels and dialogs.
 - **Stone Wash** (`stone-wash`): very light panels, hover fills on secondary and ghost controls, and placeholder outlines.
-- **Stone Line** (`stone-line`): card borders, section dividers and the timeline baseline. **Hairline** is the chart gridlines and inner dividers.
+- **Stone Line** (`stone-line`): hairline rules between entries, section dividers, floating-plate borders and the timeline baseline. **Hairline** is the chart gridlines and inner dividers.
 - **Chart Axis / Chart Event** (`chart-axis`, `chart-event`): graph axes and eruption marker lines.
 - **Ink** (`ink`): body text. **Ink Muted** is used for secondary text, captions and inactive nav. **Ink Faint** is used for step numbers, true-date ticks and the faintest labels. **Ink 900 / Ink 700** are dark ink used sparingly for emphasis.
 - **Map Ocean, Map Border, Map Graticule** (`map-ocean`, `map-border`, `map-graticule`): the basemap. **Volcano Muted** is the greyed volcano marker, and **Timeline Dot** is the resting timeline marker.
@@ -234,7 +235,7 @@ The map's land and ocean colours do not change between themes; only the area aro
 **Body Font:** the same stack
 **Label/Mono Font:** the same stack; numerals use `tabular-nums` where years align
 
-**Character:** a single scholarly serif does every job, from the hero title to the nav links. That gives the exhibit the voice of a printed catalogue rather than an app. Hierarchy comes from size, weight and the small-caps-like uppercase eyebrow, never from a second family.
+**Character:** a single scholarly serif does every job, from the hero title to the nav links. That gives the exhibit the voice of a printed catalogue rather than an app. Hierarchy comes from size and weight, never from a second family.
 
 ### Hierarchy
 - **Display** (600, 3rem rising to 3.75rem at `sm`, line height 1.05): the site title on the home hero only.
@@ -242,14 +243,14 @@ The map's land and ocean colours do not change between themes; only the area aro
 - **Title** (400, 1.875rem on reading pages, 1.5rem for home section headings): section headings ("Volcanoes covered in this project", How to Use sections).
 - **Subtitle** (400, 18px): card headings such as the "How it works" steps.
 - **Body** (400, 16.5px, line height 1.625): blurbs, overviews and prose, in a 3xl (48rem) measure. Secondary copy is 14–16px in Ink Muted.
-- **Label** (600, 11px, letter-spacing 0.14em, uppercase): the few eyebrows that remain, in Sage Ink: the course line on the Home hero, "On this page", "Volcano overview", "Explore" and "Map key". Reading-page titles no longer carry one.
+- **Label** (600, 11px, letter-spacing 0.14em, uppercase): only the course line on the Home hero, in Sage Ink. "On this page" and "Map key" are 12.5–14px semibold sentence case in Ink Muted.
 - **Small UI** (13–14px): nav links, button text, captions; badges and legend at 11–12px. Nothing on the site is set below 11px (the Esri credit, drawn by the map library, is the one exception).
 - **Map label** (700, 13px; 14px for the selected volcano): volcano name and year over the map, HTML text in the site stack with a four-layer white text-shadow halo.
 
 ### Named Rules
 **The One Voice Rule.** One serif stack everywhere. Never introduce a sans-serif, a display face or a monospace. The single exception is text ArcGIS draws itself (country names when zoomed in): its WebGL renderer can only use fonts from Esri's font server, which has no Cambria Math, so it is named as the Arial Unicode MS it falls back to (`MAP_FONT` in `src/lib/arcgis/projection.ts`). Anything new written on the map is HTML over the map, not ArcGIS text, so it keeps the serif.
 
-**The Quiet Label Rule.** Uppercase is used only for the tracked eyebrow label. Headings stay in sentence case.
+**The Quiet Label Rule.** Uppercase is used only for the Home course line and the small source-type and status tags. Headings stay in sentence case, with no label above them.
 
 ## Layout
 
@@ -261,11 +262,11 @@ The map's land and ocean colours do not change between themes; only the area aro
   - "How it works" as four numbered steps on a hairline (a compact list on phones);
   - full-width sections divided by a single Stone Line border;
   - each section 56px tall in padding (`py-14`).
-  - The volcano cards form a 2 / 3 / 6 column grid.
+  - The eruption index forms a 2 / 3 / 6 column grid of entries, each under a hairline rule (no boxes).
 - **Reading pages:**
   - a bordered page header block (48px padding);
   - then a two-column body: an "On this page" nav of 220px beside the content on How to Use (the section being read is marked with an iron-oxide red rule), or prose beside a 340px aside on About. Below `lg` the How to Use list folds into a collapsible "On this page" panel above the sections.
-  - Sources: one row of filters (search, source type, event), then a single 38rem column of source cards, only as wide as the citations (62ch).
+  - Sources: one row of filters (search, source type, event), then a single 38rem column of source entries divided by hairline rules, only as wide as the citations (62ch).
   - Sections are 56px apart.
 - **Explorer:**
   - the map stage: `clamp(480px, 100vh − 380px, 760px)` tall on desktop, most of the first screen with the timeline below it; `clamp(232px, 62vw, 520px)` on phones, about the shape of the Equal Earth world so there are no empty bands;
@@ -273,7 +274,7 @@ The map's land and ocean colours do not change between themes; only the area aro
   - the 72px timeline;
   - then the stacked graphs, 84px each, or 112px with a third gridline once the graph area is 900px wide, all sharing one horizontal margin so the years line up exactly.
   - Map overlays: zoom controls top-left, the overview card beside them, the map key bottom-left in the same column as a selected eruption's card (on a short map its list scrolls rather than sliding under the card) and bottom-right while the list of all volcanoes fills the left side.
-- **Rhythm:** 8, 12, 16, 24 and 32px steps; 16px is the default gap in card grids.
+- **Rhythm:** 8, 12, 16, 24 and 32px steps; 24px is the default gap between index entries.
 
 ### Named Rules
 **The Shared Axis Rule.** The timeline and every graph use the same left and right margins and the same year scale. A year must sit at the same x position in all of them.
@@ -282,7 +283,7 @@ The map's land and ocean colours do not change between themes; only the area aro
 
 ## Elevation & Depth
 
-The system is softly lifted. Content in the page flow sits flat, defined by a hairline Stone Line border on a white surface. Anything floating over the map or over other content carries a gentle shadow, scaled to how far it floats. The overview card and map legend use a whisper of a shadow. The side panels, glossary popups and info popovers use a soft medium shadow. Modal dialogs use the deepest one.
+The system is softly lifted. Content in the page flow sits flat, separated by hairline Stone Line rules and white space rather than boxes. Anything floating over the map or over other content carries a gentle shadow, scaled to how far it floats. The overview card and map legend use a whisper of a shadow. The side panels, glossary popups and info popovers use a soft medium shadow. Modal dialogs use the deepest one.
 
 ### Shadow Vocabulary
 - **Rest** (`box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05)`, Tailwind `shadow-sm`): the overview card, map legend, map control buttons and the content-check button. The overview card and legend are solid Surface, with no backdrop blur.
@@ -292,45 +293,43 @@ The system is softly lifted. Content in the page flow sits flat, defined by a ha
 - **Selection Halo** (`box-shadow: 0 0 0 4px rgba(166,58,40,0.18)`): an iron-oxide red glow ring around the selected timeline dot. Its map counterpart is a 34px iron-oxide red disc at 16% with a 55% ring around the selected volcano.
 
 ### Named Rules
-**The Float-Only Shadow Rule.** Shadows belong to things that float over other content. Cards in the normal page flow use a border, not a shadow.
+**The Float-Only Shadow Rule.** Shadows belong to things that float over other content. Content in the normal page flow uses hairline rules, not boxes or shadows.
 
 ## Shapes
 
-Current build (being replaced by 0–2px corners and no pills; see the Overview):
-- cards, panels and the logo tile use 12px or 8px corners;
-- all text buttons and the header nav links are full pills;
-- icon buttons use 6px squares;
-- classification badges use crisp 4px corners.
+Square, like a printed plate:
+- every radius step in the theme is 2px (`--radius-sm` to `--radius-3xl` in `src/styles/index.css`), so buttons, nav links, panels, popovers, dialogs, badges, the logo tile and the map frame all have 2px corners;
+- there are no pills: the active nav link, the loading and hint notices, the collapsed overview chip and the Content check badge are 2px rectangles;
+- `rounded-full` is kept only for data marks: map and legend dots and the timeline points.
 
 Markers are simple geometry: volcanoes are iron-oxide red triangles with a white stroke, and regional impacts are white-ringed blue circles. Borders are always 1px hairlines in Stone Line; the only dashed border is the amber outline of a placeholder the group has not yet filled in.
 
 ## Components
 
 ### Buttons
-Refined and restrained: quiet pills that stay out of the content's way.
-- **Shape:** full pill (9999px). Small buttons are 32px tall, medium 40px and large 44px, with medium-weight 13–15px text.
+Simple rectangles that stay out of the content's way.
+- **Shape:** 2px corners, no arrow icons. Small buttons are 32px tall, medium 40px and large 44px, with medium-weight 13–15px text.
 - **Deep:** Archive Blue Deep with white text, for the single main call to action on Home.
 - **Primary:** Iron Oxide with white text; its hover darkens to Iron Oxide Deep.
 - **Secondary:** a white surface with a Stone Line border and Ink text; it fills Stone Wash on hover.
 - **Ghost:** Ink text with no fill; it fills Stone Wash on hover.
-- **Icon button:** a 32px square with a 6px radius, in Ink Muted, filling Stone Wash on hover. Every icon button has a label.
+- **Icon button:** a 32px square with 2px corners, in Ink Muted, filling Stone Wash on hover. Every icon button has a label.
 - **Focus:** a 2px Glacier Blue outline with a 2px offset. **Disabled:** 40% opacity.
 
-### Cards / Containers
-- **Corner Style:** 12px.
-- **Background:** Surface (white; `#1a1f26` in dark mode).
-- **Shadow Strategy:** flat in the page flow (see Elevation).
-- **Border:** 1px Stone Line; placeholder entries use the dashed amber placeholder outline instead.
-- **Internal Padding:** 16–20px.
-- **Volcano cards:** a large iron-oxide red serif year, a semibold name, a muted country line and a blue "Explore →" whose arrow slides on hover. The border warms to Iron Oxide Soft on hover.
+### Entries and plates
+- **In the page flow, no boxes:** the Home steps, the eruption index, the Sources list and the timeline/graphs block are separated by 1px Stone Line rules and white space.
+- **Home steps:** a plain Iron Oxide Ink numeral (18px serif) sitting on each step's hairline rule.
+- **Eruption index:** under a hairline, a large Iron Oxide Ink serif year, a semibold name (underlined on hover), a muted country line and an underlined blue "Explore".
+- **Floating plates** (overview card, map key, side panels, popovers): Surface with a 1px Stone Line border, 2px corners and the shadow for their height (see Elevation). Placeholder entries use the dashed amber placeholder outline.
+- **Links:** underlined at rest (Glacier Blue at 30% underline, full on hover; muted links such as "All volcanoes" and "Back to overview" use a 40% current-colour underline). No decorative arrows; external links keep their small external-link icon.
 
 ### Chips / Badges
-- **Classification badge:** a 10.5px muted label in a 4px-radius Stone Line outline (Observational, Reconstructed, Modeled, Illustrative).
+- **Classification badge:** a 10.5px muted label in a 2px-corner Stone Line outline (Observational, Reconstructed, Modeled, Illustrative).
 - **Status badge:** an italic 11.5px Amber Ink line, "Draft — awaiting review". It carries no box, and it stays visible until content is reviewed.
 
 ### Navigation
 - **Header:** a sticky Archive Blue band, 60px tall, with the logo tile and the serif site title (18px, semibold) on the left.
-- **Nav links:** pill links on the right. White at 75% at rest, with a white 10% fill on hover. The active link is full white, medium weight, with a white 15% fill.
+- **Nav links:** rectangular links (2px corners) on the right. White at 75% at rest, with a white 10% fill on hover. The active link is full white, medium weight, with a white 15% fill.
 - **Controls:** the moon/sun theme toggle sits at the end of the nav.
 - **Mobile:** below `md`, the nav collapses into a menu button that opens a stacked list under a white hairline.
 
@@ -356,10 +355,10 @@ Refined and restrained: quiet pills that stay out of the content's way.
 ### Map (signature)
 - **Volcano names:** HTML text over the map in the Map label style, centred above the triangle and kept inside the map's edges; hidden from screen readers (the list beside the map names them). With nothing selected only the volcano under the pointer is named; with an eruption selected, its name stays shown.
 - **Framing:** selecting an eruption fits the volcano, its name and all its regional-impact dots inside the part of the map not covered by the overview card or side panel, with generous room around the volcano so it never lands clipped at an edge.
-- **Loading picture:** until the interactive map has drawn, a still d3 Equal Earth picture in the same ocean, land and graticule colours, with the six iron-oxide red triangles, fills the box under the "Loading map…" pill, then fades out (no fade with reduced motion). It is never shown together with the live map.
+- **Loading picture:** until the interactive map has drawn, a still d3 Equal Earth picture in the same ocean, land and graticule colours, with the six iron-oxide red triangles, fills the box under the "Loading map…" notice, then fades out (no fade with reduced motion). It is never shown together with the live map.
 
 ### Side Panels and Popups
-- **Side panels:** the volcano overview and regional impact panels float over the right of the map with the Float shadow and a 12px radius. While the overview is open, the overview card shrinks to a one-line pill: "← All volcanoes", a hairline divider, and the volcano's name.
+- **Side panels:** the volcano overview and regional impact panels float over the right of the map with the Float shadow and 2px corners. While the overview is open, the overview card shrinks to a one-line chip with 2px corners: "All volcanoes" (underlined), a hairline divider, and the volcano's name.
 - **Bottom sheets (phones):** the same panels are sheets fixed to the bottom of the screen with a 40px grip bar. The grip snaps between half height (46vh) and most of the screen (72vh): drag or tap. Regional blurbs open at half height and the page scrolls the map under the header, so the dot stays in view; the full overview opens at 72vh.
 - **Links out of the map:** each overview panel and regional blurb ends, below a hairline, with a plain 14px link "See the sources for [eruption]" that opens Sources filtered to that eruption (`?event=`); the shared Komagatake/Parker panels name both. The map key ends, below a hairline, with a 12px "How to read this map" link to How to Use. Neither carries an arrow.
 - **Glossary terms:** shown with a dotted underline in the text. Their popups are 300px Float cards (narrower on small screens), anchored to the term, opened by hover, focus or tap, and closed with Esc.
@@ -368,7 +367,7 @@ Refined and restrained: quiet pills that stay out of the content's way.
 - On touch screens (`pointer: coarse`), small controls (icon buttons, "What does this show?", the overview card's links, panel close buttons, timeline chevrons, footer links, source links) get an invisible 44×44px tap area from the `.touch-target` class; how they look does not change.
 
 ### Maintainer tools
-- **Content check** (development only, or `?contentcheck`): a small icon-and-count pill at the bottom-right at 80% opacity, full wording in its label; it opens the issue list.
+- **Content check** (development only, or `?contentcheck`): a small icon-and-count badge (2px corners) at the bottom-right at 80% opacity, full wording in its label; it opens the issue list.
 
 ## Do's and Don'ts
 
@@ -377,7 +376,8 @@ Refined and restrained: quiet pills that stay out of the content's way.
 - **Do** keep the Archive Blue header (`#1c4587`; its dark-mode counterpart is `#122d58`), and keep the map's sage land (`#a9c2a9`) and ocean colours unchanged in both themes.
 - **Do** use the one accent (Iron Oxide, the historical map red) only for volcanoes and the selected state, and Impact Blue only for regional-impact dots.
 - **Do** show sulfur as bars, never as a smoothed line, and keep the graphs on a 1200–1850 range with a shared axis.
-- **Do** give floating panels the soft Float shadow and keep in-flow cards flat with a hairline border.
+- **Do** give floating panels the soft Float shadow, and separate in-flow content with hairline rules and white space rather than boxes.
+- **Do** keep corners at 2px and text links underlined, with no decorative arrows.
 - **Do** keep light mode as the default and define dark mode by redefining the same tokens.
 - **Do** leave placeholders visibly as placeholders, in the one placeholder style: dashed amber outlines and Amber Ink italic text.
 - **Do** draw any new text on the map as HTML over it, in the site stack, not as ArcGIS text symbols.

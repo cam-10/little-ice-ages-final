@@ -593,8 +593,8 @@
         "purpose": "Blurbs, overviews and prose, in a 48rem measure."
       },
       "label": {
-        "displayName": "Eyebrow",
-        "purpose": "Tracked uppercase sage label above page titles."
+        "displayName": "Course line",
+        "purpose": "Tracked uppercase sage label, used only for the course line on the Home hero."
       },
       "map-label": {
         "displayName": "Map label",
@@ -670,7 +670,7 @@
       "refersTo": "button-deep",
       "description": "The single main call to action on Home.",
       "html": "<a class=\"ds-btn-deep\" href=\"#\">Explore climate history <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-btn-deep { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 24px; border-radius:9999px; background:#1d3a6b; color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:15px; font-weight:500; text-decoration:none; transition:background-color .15s; } .ds-btn-deep:hover { background:#152c53; } .ds-btn-deep:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
+      "css": ".ds-btn-deep { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 24px; border-radius:2px; background:#1d3a6b; color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:15px; font-weight:500; text-decoration:none; transition:background-color .15s; } .ds-btn-deep:hover { background:#152c53; } .ds-btn-deep:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
     },
     {
       "name": "Primary Button",
@@ -678,31 +678,31 @@
       "refersTo": "button-primary",
       "description": "Iron Oxide action tied to an eruption or selection.",
       "html": "<button class=\"ds-btn-primary\" type=\"button\">Read more</button>",
-      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:none; border-radius:9999px; background:var(--color-lava, #a63a28); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:14px; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-primary:hover { background:#8c2f1f; } .ds-btn-primary:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:none; border-radius:2px; background:var(--color-lava, #a63a28); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:14px; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-primary:hover { background:#8c2f1f; } .ds-btn-primary:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Quiet bordered pill for secondary actions.",
+      "description": "Quiet bordered rectangle for secondary actions.",
       "html": "<button class=\"ds-btn-secondary\" type=\"button\">How it works</button>",
-      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:9999px; background:var(--color-surface, #fff); color:var(--color-text, #2b2f36); font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:14px; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-secondary:hover { background:var(--color-paper-2, #f3f2ee); } .ds-btn-secondary:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:2px; background:var(--color-surface, #fff); color:var(--color-text, #2b2f36); font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:14px; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-secondary:hover { background:var(--color-paper-2, #f3f2ee); } .ds-btn-secondary:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
     },
     {
       "name": "Site Header",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Sticky archive-blue band with serif title and pill nav links.",
+      "description": "Sticky archive-blue band with serif title and rectangular nav links.",
       "html": "<header class=\"ds-header\"><span class=\"ds-header-title\">Volcanoes, Climate &amp; Society</span><nav class=\"ds-header-nav\"><a href=\"#\" class=\"ds-nav-link ds-active\">Home</a><a href=\"#\" class=\"ds-nav-link\">Explorer</a><a href=\"#\" class=\"ds-nav-link\">How to Use</a><a href=\"#\" class=\"ds-nav-link\">Sources</a></nav></header>",
-      "css": ".ds-header { display:flex; align-items:center; gap:16px; height:60px; padding:0 24px; background:var(--color-header, #1c4587); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-header-title { font-size:18px; font-weight:600; letter-spacing:-0.01em; } .ds-header-nav { margin-left:auto; display:flex; gap:4px; } .ds-nav-link { padding:6px 14px; border-radius:9999px; font-size:14px; color:rgba(255,255,255,.75); text-decoration:none; transition:background-color .15s, color .15s; } .ds-nav-link:hover { background:rgba(255,255,255,.1); color:#fff; } .ds-nav-link.ds-active { background:rgba(255,255,255,.15); color:#fff; font-weight:500; } .ds-nav-link:focus-visible { outline:2px solid #fff; outline-offset:2px; }"
+      "css": ".ds-header { display:flex; align-items:center; gap:16px; height:60px; padding:0 24px; background:var(--color-header, #1c4587); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-header-title { font-size:18px; font-weight:600; letter-spacing:-0.01em; } .ds-header-nav { margin-left:auto; display:flex; gap:4px; } .ds-nav-link { padding:6px 14px; border-radius:2px; font-size:14px; color:rgba(255,255,255,.75); text-decoration:none; transition:background-color .15s, color .15s; } .ds-nav-link:hover { background:rgba(255,255,255,.1); color:#fff; } .ds-nav-link.ds-active { background:rgba(255,255,255,.15); color:#fff; font-weight:500; } .ds-nav-link:focus-visible { outline:2px solid #fff; outline-offset:2px; }"
     },
     {
-      "name": "Volcano Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Home grid card: iron-oxide red year, name, country, blue Explore link.",
-      "html": "<a class=\"ds-volcano-card\" href=\"#\"><div class=\"ds-vc-year\">1815</div><div class=\"ds-vc-name\">Tambora</div><div class=\"ds-vc-place\">Indonesia</div><div class=\"ds-vc-link\">Explore <span aria-hidden=\"true\">→</span></div></a>",
-      "css": ".ds-volcano-card { display:block; width:160px; padding:16px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:12px; background:var(--color-surface, #fff); color:var(--color-text, #2b2f36); font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); text-decoration:none; transition:border-color .15s; } .ds-volcano-card:hover { border-color:var(--color-lava-soft, #e2ada2); } .ds-volcano-card:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; } .ds-vc-year { font-size:24px; font-weight:600; color:var(--color-lava, #a63a28); font-variant-numeric:tabular-nums; } .ds-vc-name { margin-top:4px; font-size:16px; font-weight:600; } .ds-vc-place { font-size:13px; color:var(--color-text-muted, #6b7079); } .ds-vc-link { margin-top:12px; display:inline-flex; gap:4px; font-size:13px; color:var(--color-sky, #4f7fae); transition:gap .15s; } .ds-volcano-card:hover .ds-vc-link { gap:8px; }"
+      "name": "Eruption Index Entry",
+      "kind": "entry",
+      "refersTo": "index-entry",
+      "description": "Home eruption index entry: under a hairline rule, an iron-oxide red year, name (underlined on hover), country, and an underlined blue Explore link. No box.",
+      "html": "<a class=\"ds-volcano-card\" href=\"#\"><div class=\"ds-vc-year\">1815</div><div class=\"ds-vc-name\">Tambora</div><div class=\"ds-vc-place\">Indonesia</div><div class=\"ds-vc-link\">Explore</div></a>",
+      "css": ".ds-volcano-card { display:block; width:160px; padding:12px 0 0; border-top:1px solid var(--color-paper-3, #e6e4de); color:var(--color-text, #2b2f36); font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); text-decoration:none; } .ds-vc-year { font-size:24px; font-weight:600; color:var(--color-lava-ink, #8c2f1f); } .ds-vc-name { margin-top:4px; font-size:16px; font-weight:600; } .ds-volcano-card:hover .ds-vc-name { text-decoration:underline; } .ds-vc-place { font-size:13px; color:var(--color-text-muted, #636871); } .ds-vc-link { margin-top:12px; font-size:13px; color:var(--color-sky, #4f7fae); text-decoration:underline; text-decoration-color:color-mix(in srgb, currentColor 30%, transparent); text-underline-offset:2px; }"
     },
     {
       "name": "Classification Badge",
@@ -710,14 +710,14 @@
       "refersTo": "classification-badge",
       "description": "Quiet outlined label for how data was produced.",
       "html": "<span class=\"ds-badge\">Reconstructed</span> <span class=\"ds-status\">Draft — awaiting review</span>",
-      "css": ".ds-badge { display:inline-flex; padding:1px 6px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:4px; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:10.5px; font-weight:500; color:var(--color-text-muted, #6b7079); } .ds-status { font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:11.5px; font-style:italic; color:var(--color-amber, #c9962f); }"
+      "css": ".ds-badge { display:inline-flex; padding:1px 6px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:2px; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:10.5px; font-weight:500; color:var(--color-text-muted, #6b7079); } .ds-status { font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:11.5px; font-style:italic; color:var(--color-amber, #c9962f); }"
     },
     {
       "name": "Timeline Marker",
       "kind": "custom",
       "description": "Resting and selected eruption dots on the timeline baseline.",
       "html": "<div class=\"ds-tl\"><span class=\"ds-tl-line\"></span><span class=\"ds-tl-dot\" style=\"left:30%\"></span><span class=\"ds-tl-dot ds-tl-sel\" style=\"left:65%\"></span><span class=\"ds-tl-label\" style=\"left:65%\">1815 Tambora</span></div>",
-      "css": ".ds-tl { position:relative; width:320px; height:60px; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-tl-line { position:absolute; left:0; right:0; top:36px; height:1px; background:var(--color-paper-3, #e6e4de); } .ds-tl-dot { position:absolute; top:36px; width:10px; height:10px; border:2px solid #fff; border-radius:9999px; background:#b8b2a8; transform:translate(-50%,-50%); transition:background-color .15s; } .ds-tl-dot:hover { background:var(--color-lava-soft, #e2ada2); } .ds-tl-sel { width:16px; height:16px; background:var(--color-lava, #a63a28); box-shadow:0 0 0 4px rgba(166,58,40,.18); } .ds-tl-label { position:absolute; top:4px; transform:translateX(-50%); font-size:13px; font-weight:600; color:var(--color-lava, #a63a28); white-space:nowrap; }"
+      "css": ".ds-tl { position:relative; width:320px; height:60px; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-tl-line { position:absolute; left:0; right:0; top:36px; height:1px; background:var(--color-paper-3, #e6e4de); } .ds-tl-dot { position:absolute; top:36px; width:10px; height:10px; border:2px solid #fff; border-radius:2px; background:#b8b2a8; transform:translate(-50%,-50%); transition:background-color .15s; } .ds-tl-dot:hover { background:var(--color-lava-soft, #e2ada2); } .ds-tl-sel { width:16px; height:16px; background:var(--color-lava, #a63a28); box-shadow:0 0 0 4px rgba(166,58,40,.18); } .ds-tl-label { position:absolute; top:4px; transform:translateX(-50%); font-size:13px; font-weight:600; color:var(--color-lava, #a63a28); white-space:nowrap; }"
     },
     {
       "name": "Map Label",
@@ -725,7 +725,7 @@
       "refersTo": "map-label",
       "description": "Volcano name and year over the Equal Earth map, in the site serif with a white halo.",
       "html": "<div class=\"ds-map\"><span class=\"ds-map-label\">Tambora 1815</span><svg class=\"ds-map-tri\" width=\"18\" height=\"16\" viewBox=\"0 0 18 16\" aria-hidden=\"true\"><path d=\"M1 15 L9 1 L17 15 Z\" fill=\"#a63a28\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></div>",
-      "css": ".ds-map { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 28px; background: #a9c2a9; border-radius: 8px; } .ds-map-label { font-family: \"Cambria Math\", Cambria, Georgia, serif; font-size: 14px; font-weight: 700; line-height: 1.2; color: #2b2f36; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }"
+      "css": ".ds-map { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 28px; background: #a9c2a9; border-radius:2px; } .ds-map-label { font-family: \"Cambria Math\", Cambria, Georgia, serif; font-size: 14px; font-weight: 700; line-height: 1.2; color: #2b2f36; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }"
     },
     {
       "name": "Overview Chip",
@@ -733,18 +733,18 @@
       "refersTo": "overview-chip",
       "description": "The overview card collapsed to one line while the full overview panel is open.",
       "html": "<div class=\"ds-chip\"><button class=\"ds-chip-back\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg> All volcanoes</button><span class=\"ds-chip-rule\"></span><span class=\"ds-chip-name\">Mount Tambora</span></div>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px; border: 1px solid var(--color-paper-3, #e6e4de); border-radius: 9999px; background: var(--color-surface, #fff); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); font-family: \"Cambria Math\", Cambria, Georgia, serif; font-size: 13px; color: var(--color-text, #2b2f36); } .ds-chip-back { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--color-text-muted, #636871); cursor: pointer; } .ds-chip-back:hover { color: var(--color-text, #2b2f36); } .ds-chip-back:focus-visible { outline: 2px solid #4f7fae; outline-offset: 2px; border-radius: 4px; } .ds-chip-rule { width: 1px; height: 14px; background: var(--color-paper-3, #e6e4de); } .ds-chip-name { font-weight: 600; }"
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px; border: 1px solid var(--color-paper-3, #e6e4de); border-radius:2px; background: var(--color-surface, #fff); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); font-family: \"Cambria Math\", Cambria, Georgia, serif; font-size: 13px; color: var(--color-text, #2b2f36); } .ds-chip-back { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--color-text-muted, #636871); cursor: pointer; } .ds-chip-back:hover { color: var(--color-text, #2b2f36); } .ds-chip-back:focus-visible { outline: 2px solid #4f7fae; outline-offset: 2px; border-radius:2px; } .ds-chip-rule { width: 1px; height: 14px; background: var(--color-paper-3, #e6e4de); } .ds-chip-name { font-weight: 600; }"
     }
   ],
   "narrative": {
     "northStar": "The Quiet Gallery",
-    "overview": "The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, a hairline-bordered structure, and colour kept back for meaning. Iron Oxide marks eruptions and selection. Blue marks places and links. Sage marks the land and the section eyebrows.\n\nDensity is generous on reading pages (Home, How to Use, Sources, About) and tighter in the Explorer, where the map, timeline and graphs share one screen. The Explorer packs its information but keeps the same quiet materials: on a laptop screen the map, the timeline and the first graph all fit in the first view. The overview card and map key sit on the map as solid white plates; the reading panels slide in beside it. Cards rest on the page with a thin border and, where they hover over content, a gentle lift.\n\nThe look must read as made by people for this subject, not as a generic template. It earns that through restraint and precise detail, not ornament.",
+    "overview": "The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, square corners, hairline rules instead of boxes, and colour kept back for meaning. Iron Oxide marks eruptions and selection. Blue marks places and links. Sage marks the land.",
     "keyCharacteristics": [
       "One serif typeface for everything, headings and interface alike.",
       "White gallery walls with warm stone greys for washes and hairlines.",
       "A deep archive-blue header band as the single heavy colour block.",
       "Iron Oxide is reserved for eruptions and the selected state.",
-      "Soft blue for regional-impact places, links and focus; sage for land and eyebrows.",
+      "Soft blue for regional-impact places, links and focus; sage for land.",
       "Softly lifted floating panels; flat, hairline-bordered cards in the page flow.",
       "Volcano names on the map are set in the same serif as the page, with a white halo, and appear only when they are needed.",
       "Light mode is the default. Dark mode swaps every colour token but keeps the same roles."
@@ -777,7 +777,7 @@
       },
       {
         "name": "The Quiet Label Rule",
-        "body": "Uppercase is used only for the tracked eyebrow label. Headings stay in sentence case.",
+        "body": "Uppercase is used only for the Home course line and the small source-type and status tags. Headings stay in sentence case, with no label above them.",
         "section": "typography"
       },
       {
