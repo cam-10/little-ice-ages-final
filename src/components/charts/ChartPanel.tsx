@@ -167,6 +167,7 @@ function Readout({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleLinea
 }
 
 export function ChartPanel({
+  figure,
   dataset,
   x,
   width,
@@ -176,6 +177,8 @@ export function ChartPanel({
   brush,
   zoomed = false,
 }: {
+  /** Figure number shown before the existing title, as in a printed atlas ("Fig. 1"). */
+  figure: number;
   dataset: LoadedDataset;
   x: ScaleLinear<number, number>;
   width: number;
@@ -200,6 +203,7 @@ export function ChartPanel({
   return (
     <div className="pt-2">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-4 text-[12.5px]" style={{ paddingLeft: CHART_MARGIN.left }}>
+        <span className="mr-1 text-text-muted tabular-nums">Fig. {figure}</span>
         <span className="chart-series h-[2px] w-3 rounded-full" style={{ ["--ink" as string]: c.color, backgroundColor: "var(--series)" }} aria-hidden />
         <span className="font-medium text-text">{c.title}</span>
         <span className="text-text-faint">{c.units}</span>

@@ -157,8 +157,8 @@ export function SyncedCharts({
       onKeyDown={onKeyDown}
       onBlur={() => setHoverT(null)}
     >
-      {datasets.map((d) => (
-        <ChartPanel key={d.config.id} dataset={d} x={x} width={width} events={events} selected={selected} hoverT={hoverT} brush={brush} zoomed={zoomed} />
+      {datasets.map((d, i) => (
+        <ChartPanel key={d.config.id} figure={i + 1} dataset={d} x={x} width={width} events={events} selected={selected} hoverT={hoverT} brush={brush} zoomed={zoomed} />
       ))}
 
       {/* Shared time axis */}
