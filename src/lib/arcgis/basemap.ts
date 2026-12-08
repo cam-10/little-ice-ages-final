@@ -55,7 +55,7 @@ export function createEqualEarthBasemap(s: BasemapSettings): { basemap: Basemap;
     "Ocean",
     "polygon",
     [new Graphic({ geometry: globeOutline(), attributes: { ObjectID: 1 } })],
-    new SimpleRenderer({ symbol: new SimpleFillSymbol({ color: s.oceanColor, outline: new SimpleLineSymbol({ color: "#bfc4ca", width: 0.8 }) }) }),
+    new SimpleRenderer({ symbol: new SimpleFillSymbol({ color: s.oceanColor, outline: new SimpleLineSymbol({ color: "#93b1cf", width: 0.8 }) }) }),
   );
   const grid = clientLayer(
     "basemap-graticule",

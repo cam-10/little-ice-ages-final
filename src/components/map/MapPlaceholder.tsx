@@ -80,7 +80,7 @@ export function MapPlaceholder({ visible }: { visible: boolean }) {
     >
       {drawn && (
         <svg width={size.w} height={size.h} className="block">
-          <path d={drawn.sphere} fill={b.oceanColor} stroke="#bfc4ca" strokeWidth={0.8} />
+          <path d={drawn.sphere} fill={b.oceanColor} stroke="#93b1cf" strokeWidth={0.8} />
           <path d={drawn.graticule} fill="none" stroke={b.graticuleColor} strokeWidth={0.6} />
           {drawn.land && <path d={drawn.land} fill={b.landColor} stroke={b.borderColor} strokeWidth={0.5} strokeOpacity={0.7} />}
           {drawn.volcanoes.map(({ id, p }) =>

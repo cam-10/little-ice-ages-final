@@ -22,11 +22,11 @@ const explorerSettings = {
     countriesUrl: "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Countries_(Generalized)/FeatureServer/0",
     countryNameField: "COUNTRY",
     // These colours are shared with the globe on the homepage.
-    oceanColor: "#d8e3ec",
+    oceanColor: "#b3cde4", // soft blue, from the same family as the site's sky blue
     landColor: "#a9c2a9", // sage green
     borderColor: "#5f6b63", // country borders
     borderWidth: 0.8,
-    graticuleColor: "#c9d5df",
+    graticuleColor: "#cadcec",
     labelColor: "#3f4d3c",
   },
 };
