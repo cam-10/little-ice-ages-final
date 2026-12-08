@@ -122,7 +122,7 @@ export function TranscriptToggle({ url }: { url: string }) {
 
   return (
     <div>
-      <button type="button" onClick={toggle} aria-expanded={open} className="inline-flex items-center gap-1.5 text-[13px] text-sky hover:underline">
+      <button type="button" onClick={toggle} aria-expanded={open} className="link inline-flex items-center gap-1.5 text-[13px]">
         <FileText size={14} aria-hidden /> {open ? "Hide transcript" : "Show transcript"}
       </button>
       {open && (

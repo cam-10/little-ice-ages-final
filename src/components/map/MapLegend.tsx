@@ -46,7 +46,7 @@ function LegendEntry({ layer }: { layer: EventMapLayer }) {
         </p>
       )}
       {viewer ? (
-        <button type="button" onClick={() => dispatch({ type: "openViewer", layerId: layer.id })} className="inline-flex items-center gap-1 text-[12px] text-sky hover:underline">
+        <button type="button" onClick={() => dispatch({ type: "openViewer", layerId: layer.id })} className="link inline-flex items-center gap-1 text-[12px]">
           View this map <ExternalLink size={11} aria-hidden />
         </button>
       ) : (

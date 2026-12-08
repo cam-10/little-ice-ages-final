@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
 import { events, site } from "../content";
 import { buttonClass } from "../components/ui/Button";
 import { HeroVisual } from "../components/home/HeroVisual";
@@ -25,7 +24,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/explorer" className={buttonClass("deep", "lg")}>
-              Explore climate history <ArrowRight size={17} aria-hidden />
+              Explore climate history
             </Link>
             <Link to="/methodology" className={buttonClass("secondary", "lg")}>
               How to Use
@@ -71,8 +70,8 @@ export default function HomePage() {
                   <div className="font-serif text-2xl font-semibold text-lava-ink tabular-nums">{e.year}</div>
                   <div className="mt-1 text-[16px] font-semibold decoration-1 underline-offset-2 group-hover:underline">{e.shortName ?? e.name}</div>
                   <div className="text-[13px] text-text-muted">{e.location.country ?? e.location.name}</div>
-                  <div className="mt-3 inline-flex items-center gap-1 text-[13px] text-sky group-hover:gap-2">
-                    Explore <ArrowRight size={13} aria-hidden />
+                  <div className="mt-3 text-[13px] text-sky underline decoration-sky/30 underline-offset-2 group-hover:decoration-sky">
+                    Explore
                   </div>
                 </Link>
               </li>

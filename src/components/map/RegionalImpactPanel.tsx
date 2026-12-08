@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowLeft, MapPin, X } from "lucide-react";
+import { MapPin, X } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { assetUrl } from "../../lib/assets";
 import { StatusBadge } from "../ui/Badges";
@@ -48,9 +48,9 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
           <button
             type="button"
             onClick={onBackToOverview}
-            className="touch-target -ml-1 mb-2 inline-flex items-center gap-1 rounded-sm px-1 text-[12px] text-text-muted hover:text-text"
+            className="touch-target -ml-1 mb-2 inline-block rounded-sm px-1 text-[12px] text-text-muted underline decoration-current/40 underline-offset-2 hover:decoration-current hover:text-text"
           >
-            <ArrowLeft size={12} aria-hidden /> Back to overview
+            Back to overview
           </button>
           {impact.title && (
             <div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-sky">

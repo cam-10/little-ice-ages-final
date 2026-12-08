@@ -1,4 +1,3 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { PlaceholderNote } from "../ui/Placeholder";
 
@@ -57,9 +56,9 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
         <button
           type="button"
           onClick={() => dispatch({ type: "clearSelection" })}
-          className="touch-target inline-flex shrink-0 items-center gap-1 rounded-sm px-1 text-text-muted hover:text-text"
+          className="touch-target shrink-0 rounded-sm px-1 text-text-muted underline decoration-current/40 underline-offset-2 hover:decoration-current hover:text-text"
         >
-          <ArrowLeft size={12} aria-hidden /> All volcanoes
+          All volcanoes
         </button>
         <span className="h-3.5 w-px shrink-0 bg-paper-3" aria-hidden />
         <span className="truncate font-semibold">{e.name}</span>
@@ -76,9 +75,9 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       <button
         type="button"
         onClick={() => dispatch({ type: "clearSelection" })}
-        className="touch-target -ml-1 inline-flex items-center gap-1 rounded-sm px-1 text-[12px] text-text-muted hover:text-text"
+        className="touch-target -ml-1 rounded-sm px-1 text-[12px] text-text-muted underline decoration-current/40 underline-offset-2 hover:decoration-current hover:text-text"
       >
-        <ArrowLeft size={12} aria-hidden /> All volcanoes
+        All volcanoes
       </button>
       <div className="eyebrow mt-2 text-sage-ink">Volcano overview</div>
       <h2 className="mt-1 text-[21px] leading-tight">{e.name}</h2>
@@ -91,8 +90,8 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       ) : (
         <PlaceholderNote className="mt-2.5 text-[13px]">The volcano overview will be added by students.</PlaceholderNote>
       )}
-      <button type="button" onClick={onReadMore} className="touch-target mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-sky hover:underline">
-        Read more <ArrowRight size={13} aria-hidden />
+      <button type="button" onClick={onReadMore} className="link touch-target mt-2.5 text-[13px] font-medium">
+        Read more
       </button>
     </article>
   );
