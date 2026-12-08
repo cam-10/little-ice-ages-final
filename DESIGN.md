@@ -17,11 +17,11 @@ colors:
   ink-faint: "#6f747c"
   ink-900: "#1f242b"
   ink-700: "#3b414b"
-  terracotta: "#c4673e"
-  terracotta-deep: "#b05a34"
-  terracotta-soft: "#e9b9a1"
-  terracotta-tint: "#f8ece5"
-  terracotta-ink: "#a8522c"
+  iron-oxide: "#a63a28"
+  iron-oxide-deep: "#8c2f1f"
+  iron-oxide-soft: "#e2ada2"
+  iron-oxide-tint: "#f6e6e2"
+  iron-oxide-ink: "#8c2f1f"
   sulfur-ochre: "#b0703f"
   glacier-blue: "#4f7fae"
   glacier-tint: "#e8f0f7"
@@ -96,13 +96,13 @@ components:
     height: "44px"
     padding: "0 24px"
   button-primary:
-    backgroundColor: "{colors.terracotta}"
+    backgroundColor: "{colors.iron-oxide}"
     textColor: "{colors.gallery-white}"
     rounded: "{rounded.full}"
     height: "40px"
     padding: "0 16px"
   button-primary-hover:
-    backgroundColor: "{colors.terracotta-deep}"
+    backgroundColor: "{colors.iron-oxide-deep}"
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -155,18 +155,18 @@ components:
 ## Overview
 
 > **Direction change (December 2026): "The Printed Atlas".** The site should read as a printed historical atlas or a museum exhibit label, not a modern web app. Terracotta and the rounded/pill shapes are no longer protected and are being replaced, one step at a time (CLAUDE.md lists the steps):
-> 1. **Accent:** a historical map red (vermilion or iron-oxide) replaces terracotta in the same roles (volcanoes, selection, graph line), with a darker shade for text; contrast checked in both themes.
+> 1. **Accent (done):** Iron Oxide `#a63a28`, a historical map red, replaced terracotta in the same roles (volcanoes, selection, graph line); Iron Oxide Ink `#8c2f1f` for text. Contrast checked in both themes.
 > 2. **Corners:** 0–2px on buttons, cards, panels, popovers and the map frame; no pills anywhere, including the active nav link.
 > 3. **Fewer boxes:** hairline rules and white space instead of card borders and shadows where possible (Home step cards, eruption cards, Sources).
 > 4. **Links:** plain underlined text, no decorative "→" on UI links or buttons (student text untouched); buttons are simple rectangles.
 > 5. **Eyebrows:** none above headings, except the course line on Home.
 > 6. **"Fig." numbering:** on map and graph titles only if it reuses existing titles with no new wording.
 >
-> Until each step lands, the sections below still describe the current terracotta, rounded build.
+> Until each remaining step lands, the sections below still describe the current rounded build.
 
 **Creative North Star: "The Quiet Gallery"**
 
-The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, a hairline-bordered structure, and colour kept back for meaning. Terracotta marks eruptions and selection. Blue marks places and links. Sage marks the land and the section eyebrows.
+The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, a hairline-bordered structure, and colour kept back for meaning. Iron Oxide marks eruptions and selection. Blue marks places and links. Sage marks the land and the section eyebrows.
 
 Density is generous on reading pages (Home, How to Use, Sources, About) and tighter in the Explorer, where the map, timeline and graphs share one screen. The Explorer packs its information but keeps the same quiet materials: on a laptop screen the map, the timeline and the first graph all fit in the first view. The overview card and map key sit on the map as solid white plates; the reading panels slide in beside it. Cards rest on the page with a thin border and, where they hover over content, a gentle lift.
 
@@ -176,7 +176,7 @@ The look must read as made by people for this subject, not as a generic template
 - One serif typeface for everything, headings and interface alike.
 - White gallery walls with warm stone greys for washes and hairlines.
 - A deep archive-blue header band as the single heavy colour block.
-- Terracotta is reserved for eruptions and the selected state.
+- Iron Oxide is reserved for eruptions and the selected state.
 - Soft blue for regional-impact places, links and focus; sage for land and eyebrows.
 - Softly lifted floating panels; flat, hairline-bordered cards in the page flow.
 - Volcano names on the map are set in the same serif as the page, with a white halo, and appear only when they are needed.
@@ -184,10 +184,10 @@ The look must read as made by people for this subject, not as a generic template
 
 ## Colors
 
-A restrained, earthy museum palette: white walls and warm stone neutrals, with three muted accents (terracotta, glacier blue and sage), each holding one meaning.
+A restrained, earthy museum palette: white walls and warm stone neutrals, with three muted accents (iron-oxide red, glacier blue and sage), each holding one meaning.
 
 ### Primary
-- **Terracotta** (`terracotta`): the eruption colour. It's used for volcano markers on the map and in the hero, the selected timeline dot and its soft halo, the year numerals on volcano cards, and the primary button. **Terracotta Deep** is its hover state. **Terracotta Soft** is used for hover borders and hovered timeline dots. **Terracotta Tint** is the logo tile and the faint selected backgrounds. **Terracotta Ink** is the same hue darkened for text (years, dates, the selected timeline label), so it reads at 5.4:1 on white; fills and markers keep Terracotta.
+- **Iron Oxide** (`iron-oxide`): the eruption colour. It's used for volcano markers on the map and in the hero, the selected timeline dot and its soft halo, the year numerals on volcano cards, and the primary button. **Iron Oxide Deep** is its hover state. **Iron Oxide Soft** is used for hover borders and hovered timeline dots. **Iron Oxide Tint** is the logo tile and the faint selected backgrounds. **Iron Oxide Ink** is the same hue darkened for text (years, dates, the selected timeline label), so it reads at 5.4:1 on white; fills and markers keep Iron Oxide.
 - **Archive Blue** (`archive-blue`): the sticky site header band, the only large block of saturated colour. **Archive Blue Deep** fills the main call-to-action button ("Explore climate history"); in dark mode it lightens to `#3566b4` (hover `#2f5ea8`) so it still stands out from the dark page.
 
 ### Secondary
@@ -217,14 +217,14 @@ A restrained, earthy museum palette: white walls and warm stone neutrals, with t
 - hairline `#313945`;
 - header `#122d58`;
 - text `#e4e7eb`, muted `#a8afb9`, faint `#8c949e`;
-- the accents brighten: terracotta `#e08a62`, glacier `#82addb`, sage `#8fb59a`.
+- the accents brighten: iron-oxide red `#d9705a` (text `#e3836f`), glacier `#82addb`, sage `#8fb59a`.
 
 The map's land and ocean colours do not change between themes; only the area around the globe (`map-surround`, `#fafaf7`) darkens to `#161b22`. Because the map itself stays light, the volcano names on it keep dark Ink with a white halo in both themes.
 
 ### Named Rules
-**The One Meaning Rule.** Each accent carries one meaning: terracotta is eruptions and selection, blue is places, links and focus, sage is land and labels, and ochre is sulfur. Never borrow an accent for decoration.
+**The One Meaning Rule.** Each accent carries one meaning: iron-oxide red is eruptions and selection, blue is places, links and focus, sage is land and labels, and ochre is sulfur. Never borrow an accent for decoration.
 
-**The Readable Accent Rule.** Accent colours used as text use their Ink shade (Terracotta Ink, Sage Ink, Amber Ink) and meet 4.5:1; the lighter accent is kept for fills, markers and lines.
+**The Readable Accent Rule.** Accent colours used as text use their Ink shade (Iron Oxide Ink, Sage Ink, Amber Ink) and meet 4.5:1; the lighter accent is kept for fills, markers and lines.
 
 **The Single Band Rule.** Archive Blue is the only large field of saturated colour, and it lives in the header. Everything below it is white and stone.
 
@@ -264,7 +264,7 @@ The map's land and ocean colours do not change between themes; only the area aro
   - The volcano cards form a 2 / 3 / 6 column grid.
 - **Reading pages:**
   - a bordered page header block (48px padding);
-  - then a two-column body: an "On this page" nav of 220px beside the content on How to Use (the section being read is marked with a terracotta rule), or prose beside a 340px aside on About. Below `lg` the How to Use list folds into a collapsible "On this page" panel above the sections.
+  - then a two-column body: an "On this page" nav of 220px beside the content on How to Use (the section being read is marked with an iron-oxide red rule), or prose beside a 340px aside on About. Below `lg` the How to Use list folds into a collapsible "On this page" panel above the sections.
   - Sources: one row of filters (search, source type, event), then a single 38rem column of source cards, only as wide as the citations (62ch).
   - Sections are 56px apart.
 - **Explorer:**
@@ -289,7 +289,7 @@ The system is softly lifted. Content in the page flow sits flat, defined by a ha
 - **Float** (`box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`, `shadow-lg`): the volcano overview panel, regional impact panel, glossary popup and info popover.
 - **Overlay** (`box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25)`, `shadow-2xl`): modal dialogs. The content-check panel uses `shadow-xl`.
 - **Sheet** (`box-shadow: 0 -8px 24px rgba(0,0,0,0.12)`): phone bottom sheets, cast upward over the page.
-- **Selection Halo** (`box-shadow: 0 0 0 4px rgba(196,103,62,0.18)`): a terracotta glow ring around the selected timeline dot. Its map counterpart is a 34px terracotta disc at 16% with a 55% ring around the selected volcano.
+- **Selection Halo** (`box-shadow: 0 0 0 4px rgba(166,58,40,0.18)`): an iron-oxide red glow ring around the selected timeline dot. Its map counterpart is a 34px iron-oxide red disc at 16% with a 55% ring around the selected volcano.
 
 ### Named Rules
 **The Float-Only Shadow Rule.** Shadows belong to things that float over other content. Cards in the normal page flow use a border, not a shadow.
@@ -302,7 +302,7 @@ Current build (being replaced by 0–2px corners and no pills; see the Overview)
 - icon buttons use 6px squares;
 - classification badges use crisp 4px corners.
 
-Markers are simple geometry: volcanoes are terracotta triangles with a white stroke, and regional impacts are white-ringed blue circles. Borders are always 1px hairlines in Stone Line; the only dashed border is the amber outline of a placeholder the group has not yet filled in.
+Markers are simple geometry: volcanoes are iron-oxide red triangles with a white stroke, and regional impacts are white-ringed blue circles. Borders are always 1px hairlines in Stone Line; the only dashed border is the amber outline of a placeholder the group has not yet filled in.
 
 ## Components
 
@@ -310,7 +310,7 @@ Markers are simple geometry: volcanoes are terracotta triangles with a white str
 Refined and restrained: quiet pills that stay out of the content's way.
 - **Shape:** full pill (9999px). Small buttons are 32px tall, medium 40px and large 44px, with medium-weight 13–15px text.
 - **Deep:** Archive Blue Deep with white text, for the single main call to action on Home.
-- **Primary:** Terracotta with white text; its hover darkens to Terracotta Deep.
+- **Primary:** Iron Oxide with white text; its hover darkens to Iron Oxide Deep.
 - **Secondary:** a white surface with a Stone Line border and Ink text; it fills Stone Wash on hover.
 - **Ghost:** Ink text with no fill; it fills Stone Wash on hover.
 - **Icon button:** a 32px square with a 6px radius, in Ink Muted, filling Stone Wash on hover. Every icon button has a label.
@@ -322,7 +322,7 @@ Refined and restrained: quiet pills that stay out of the content's way.
 - **Shadow Strategy:** flat in the page flow (see Elevation).
 - **Border:** 1px Stone Line; placeholder entries use the dashed amber placeholder outline instead.
 - **Internal Padding:** 16–20px.
-- **Volcano cards:** a large terracotta serif year, a semibold name, a muted country line and a blue "Explore →" whose arrow slides on hover. The border warms to Terracotta Soft on hover.
+- **Volcano cards:** a large iron-oxide red serif year, a semibold name, a muted country line and a blue "Explore →" whose arrow slides on hover. The border warms to Iron Oxide Soft on hover.
 
 ### Chips / Badges
 - **Classification badge:** a 10.5px muted label in a 4px-radius Stone Line outline (Observational, Reconstructed, Modeled, Illustrative).
@@ -339,10 +339,10 @@ Refined and restrained: quiet pills that stay out of the content's way.
 - **Markers:**
   - one marker per eruption at its true date;
   - resting dots are 10px Timeline Dot circles with a white ring;
-  - the selected dot grows to 16px in Terracotta with a Selection Halo.
+  - the selected dot grows to 16px in Iron Oxide with a Selection Halo.
 - **Labels:** the year (13.5px, semibold, tabular) and short name sit above or below the line, nudged sideways when they would collide.
 - **Close eruptions:** eruptions too close to click apart are fanned out 26px apart, with a faint tick marking their shared true date. Each marker's click target is as wide as the gap to its neighbours allows, from 26px up to 44px.
-- **Phones:** below 560px the labels show the year only, and the selected eruption's year and short name repeat in Terracotta Ink under the line.
+- **Phones:** below 560px the labels show the year only, and the selected eruption's year and short name repeat in Iron Oxide Ink under the line.
 - **Controls:** Previous / Next chevrons at both ends. Arrow, Home and End keys move the selection.
 
 ### Synced Graphs (signature)
@@ -356,7 +356,7 @@ Refined and restrained: quiet pills that stay out of the content's way.
 ### Map (signature)
 - **Volcano names:** HTML text over the map in the Map label style, centred above the triangle and kept inside the map's edges; hidden from screen readers (the list beside the map names them). With nothing selected only the volcano under the pointer is named; with an eruption selected, its name stays shown.
 - **Framing:** selecting an eruption fits the volcano, its name and all its regional-impact dots inside the part of the map not covered by the overview card or side panel, with generous room around the volcano so it never lands clipped at an edge.
-- **Loading picture:** until the interactive map has drawn, a still d3 Equal Earth picture in the same ocean, land and graticule colours, with the six terracotta triangles, fills the box under the "Loading map…" pill, then fades out (no fade with reduced motion). It is never shown together with the live map.
+- **Loading picture:** until the interactive map has drawn, a still d3 Equal Earth picture in the same ocean, land and graticule colours, with the six iron-oxide red triangles, fills the box under the "Loading map…" pill, then fades out (no fade with reduced motion). It is never shown together with the live map.
 
 ### Side Panels and Popups
 - **Side panels:** the volcano overview and regional impact panels float over the right of the map with the Float shadow and a 12px radius. While the overview is open, the overview card shrinks to a one-line pill: "← All volcanoes", a hairline divider, and the volcano's name.
@@ -375,7 +375,7 @@ Refined and restrained: quiet pills that stay out of the content's way.
 ### Do:
 - **Do** keep the single serif stack (Cambria Math, Cambria, Georgia) for every piece of text.
 - **Do** keep the Archive Blue header (`#1c4587`; its dark-mode counterpart is `#122d58`), and keep the map's sage land (`#a9c2a9`) and ocean colours unchanged in both themes.
-- **Do** use the one accent (Terracotta now, the historical map red once chosen) only for volcanoes and the selected state, and Impact Blue only for regional-impact dots.
+- **Do** use the one accent (Iron Oxide, the historical map red) only for volcanoes and the selected state, and Impact Blue only for regional-impact dots.
 - **Do** show sulfur as bars, never as a smoothed line, and keep the graphs on a 1200–1850 range with a shared axis.
 - **Do** give floating panels the soft Float shadow and keep in-flow cards flat with a hairline border.
 - **Do** keep light mode as the default and define dark mode by redefining the same tokens.

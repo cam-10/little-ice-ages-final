@@ -196,7 +196,7 @@ export function EventTimeline({
                 </span>
                 <span
                   className={`absolute top-[43.5px] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-all ${
-                    selected ? "h-4 w-4 border-white bg-lava shadow-[0_0_0_4px_rgba(196,103,62,0.18)]" : "h-2.5 w-2.5 border-white bg-[#b8b2a8] group-hover:bg-lava-soft"
+                    selected ? "h-4 w-4 border-white bg-lava shadow-[0_0_0_4px_rgba(166,58,40,0.18)]" : "h-2.5 w-2.5 border-white bg-[#b8b2a8] group-hover:bg-lava-soft"
                   }`}
                   aria-hidden
                 />

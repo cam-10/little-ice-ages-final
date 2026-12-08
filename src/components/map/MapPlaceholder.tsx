@@ -84,7 +84,7 @@ export function MapPlaceholder({ visible }: { visible: boolean }) {
           <path d={drawn.graticule} fill="none" stroke={b.graticuleColor} strokeWidth={0.6} />
           {drawn.land && <path d={drawn.land} fill={b.landColor} stroke={b.borderColor} strokeWidth={0.5} strokeOpacity={0.7} />}
           {drawn.volcanoes.map(({ id, p }) =>
-            p ? <path key={id} d={`M${p[0] - 6.5},${p[1] + 5} L${p[0]},${p[1] - 6.5} L${p[0] + 6.5},${p[1] + 5} Z`} fill="#c4673e" stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" /> : null,
+            p ? <path key={id} d={`M${p[0] - 6.5},${p[1] + 5} L${p[0]},${p[1] - 6.5} L${p[0] + 6.5},${p[1] + 5} Z`} fill="#a63a28" stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" /> : null,
           )}
         </svg>
       )}

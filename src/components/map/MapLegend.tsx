@@ -82,7 +82,7 @@ export function MapLegend() {
               {showVolcano && (
                 <div className="flex items-center gap-2 text-[12px] text-text-muted">
                   <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden>
-                    <path d="M8 1 L15 11 L1 11 Z" fill="#c4673e" stroke="#fff" />
+                    <path d="M8 1 L15 11 L1 11 Z" fill="#a63a28" stroke="#fff" />
                   </svg>
                   {selectedEvent ? "Selected volcano" : "Volcano — click to select"}
                 </div>

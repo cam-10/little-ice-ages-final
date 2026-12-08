@@ -103,7 +103,7 @@ const PanelBody = memo(function PanelBody({
         </g>
       )}
       <g clipPath={`url(#${clipId})`}>
-        {win && <rect x={x(win[0])} width={Math.max(1, x(win[1]) - x(win[0]))} y={PLOT_TOP - 3} height={PLOT_BOTTOM - PLOT_TOP + 6} fill="rgba(196,103,62,0.08)" />}
+        {win && <rect x={x(win[0])} width={Math.max(1, x(win[1]) - x(win[0]))} y={PLOT_TOP - 3} height={PLOT_BOTTOM - PLOT_TOP + 6} fill="rgba(166,58,40,0.08)" />}
         {events
           .filter((e) => e.id !== selected?.id)
           .map((e) => (

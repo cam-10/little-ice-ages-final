@@ -24,10 +24,10 @@
   --color-text-faint: #6f747c;
 
   /* Accents */
-  --color-lava: #c4673e; /* muted terracotta — selected eruption */
-  --color-lava-soft: #e9b9a1;
-  --color-lava-tint: #f8ece5;
-  --color-lava-ink: #a8522c; /* terracotta for text: same hue, dark enough to read (5.4:1 on white) */
+  --color-lava: #a63a28; /* iron-oxide red, as on old printed maps — volcanoes and the selected eruption */
+  --color-lava-soft: #e2ada2;
+  --color-lava-tint: #f6e6e2;
+  --color-lava-ink: #8c2f1f; /* the same red darkened for text (8.3:1 on white, 7.4:1 on the grey panels) */
   --color-sky: #4f7fae; /* soft blue */
   --color-sky-tint: #e8f0f7;
   --color-sage: #6f8f78; /* sage green */
@@ -63,10 +63,10 @@ html.dark {
   --color-text-muted: #a8afb9;
   --color-text-faint: #8c949e;
 
-  --color-lava: #e08a62;
-  --color-lava-soft: #8f5439;
-  --color-lava-tint: #3a2a22;
-  --color-lava-ink: #e08a62;
+  --color-lava: #d9705a;
+  --color-lava-soft: #7a3528;
+  --color-lava-tint: #33211d;
+  --color-lava-ink: #e3836f; /* 6.7:1 on the dark page, 6.1:1 on dark panels */
   --color-sky: #82addb;
   --color-sky-tint: #1d2b3a;
   --color-sage: #8fb59a;

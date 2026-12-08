@@ -7,7 +7,7 @@ const layerCategories: LayerCategoryInfo[] = [
     label: "Volcanic activity",
     description:
       "Volcano markers. With no eruption selected, every volcano in the exhibit is shown; selecting one shows only that volcano, plus any event-specific maps such as ash fall.",
-    color: "#c4673e",
+    color: "#a63a28",
     drawOrder: 2,
   },
   {

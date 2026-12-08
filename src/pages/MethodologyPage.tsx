@@ -145,7 +145,7 @@ export default function MethodologyPage() {
             <div id="on-this-page" className="eyebrow mb-3 text-sage-ink">
               On this page
             </div>
-            {/* The section being read is marked with a terracotta rule and darker text. */}
+            {/* The section being read is marked with a red rule and darker text. */}
             <ul className="space-y-0.5 border-l border-paper-3 text-[14px]">
               {SECTIONS.map((s) => (
                 <li key={s.id}>

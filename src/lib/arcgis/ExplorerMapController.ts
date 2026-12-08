@@ -40,7 +40,7 @@ export interface MapSettings {
 }
 
 const COLORS = {
-  lava: "#c4673e",
+  lava: "#a63a28",
   volcanoMuted: "#a39a91",
   impact: "#3e6f9e",
   text: "#2b2f36",
@@ -287,7 +287,7 @@ export class ExplorerMapController {
           new Graphic({
             geometry,
             attributes,
-            symbol: new SimpleMarkerSymbol({ style: "circle", size: 34, color: [196, 103, 62, 0.16], outline: { color: [196, 103, 62, 0.55], width: 1 } }),
+            symbol: new SimpleMarkerSymbol({ style: "circle", size: 34, color: [166, 58, 40, 0.16], outline: { color: [166, 58, 40, 0.55], width: 1 } }),
           }),
         );
       }

@@ -15,8 +15,8 @@ export const NAV_ITEMS = [
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" fill="#f8ece5" />
-      <path d="M5 25 L13 12 L16 15 L19 12 L27 25 Z" fill="#c4673e" />
+      <rect width="32" height="32" rx="8" fill="#f6e6e2" />
+      <path d="M5 25 L13 12 L16 15 L19 12 L27 25 Z" fill="#a63a28" />
       <path d="M10.5 9 C12.5 6 14.5 8 16 5.8 C17.5 8 19.5 6 21.5 9" stroke="#6f8f78" strokeWidth="1.6" fill="none" strokeLinecap="round" />
     </svg>
   );

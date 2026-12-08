@@ -126,8 +126,8 @@ export function HeroVisual({ className = "" }: { className?: string }) {
       {/* The exhibit's volcanoes on the side facing the viewer */}
       {volcanoes.map(({ id, xy: [x, y], opacity }) => (
         <g key={id} opacity={opacity}>
-          <circle cx={x} cy={y} r={11} fill="#c4673e" fillOpacity="0.16" />
-          <path d={`M${x - 7} ${y + 5.5} L${x} ${y - 7} L${x + 7} ${y + 5.5} Z`} fill="#c4673e" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+          <circle cx={x} cy={y} r={11} fill="#a63a28" fillOpacity="0.16" />
+          <path d={`M${x - 7} ${y + 5.5} L${x} ${y - 7} L${x + 7} ${y + 5.5} Z`} fill="#a63a28" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
         </g>
       ))}
     </svg>
