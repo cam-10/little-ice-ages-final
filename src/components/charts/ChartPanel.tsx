@@ -207,7 +207,7 @@ export function ChartPanel({
         <span className="chart-series h-[2px] w-3 rounded-full" style={{ ["--ink" as string]: c.color, backgroundColor: "var(--series)" }} aria-hidden />
         <span className="font-medium text-text">{c.title}</span>
         <span className="text-text-faint">{c.units}</span>
-        <InfoPopover label={`About the ${c.title} graph`} text="What does this show?">
+        <InfoPopover label={`What does this show? About the ${c.title} graph`}>
           <span className="block font-semibold">{c.variable}</span>
           <span className="mt-1 block text-text-muted">{c.description}</span>
           <span className="mt-2 block text-[11.5px] text-text-muted">

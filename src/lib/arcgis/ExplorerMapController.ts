@@ -9,6 +9,7 @@ import FeatureLayer from "@arcgis/core/layers/FeatureLayer.js";
 import type Layer from "@arcgis/core/layers/Layer.js";
 import Graphic from "@arcgis/core/Graphic.js";
 import Point from "@arcgis/core/geometry/Point.js";
+import Extent from "@arcgis/core/geometry/Extent.js";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol.js";
 import UniqueValueRenderer from "@arcgis/core/renderers/UniqueValueRenderer.js";
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils.js";
@@ -108,6 +109,12 @@ export class ExplorerMapController {
   private loadCountries: () => Promise<Layer>;
   /** Furthest the map may zoom out: the whole globe just fits in the map box. */
   private zoomOutLimit = MIN_SCALE;
+  /**
+   * Where the map itself last moved to (to show an eruption or a regional dot). That spot
+   * may lie past the globe's edge (to clear a side panel), so it is allowed and the map
+   * does not slide away from it, hiding what it was moved to show.
+   */
+  private allowedCentre: Point | null = null;
 
   constructor(container: HTMLDivElement, private callbacks: MapCallbacks, settings: MapSettings) {
     configureArcGIS();
@@ -184,15 +191,20 @@ export class ExplorerMapController {
         () => this.updateZoomOutLimit(),
       ),
       // After a drag or zoom ends, slide back if the globe has been pulled away from the box.
+      // (A moment later, so the map's own settling at the globe's edge has finished.)
       reactiveUtils.when(
         () => this.view.stationary,
-        () => this.keepWorldInView(),
+        () => {
+          window.setTimeout(() => {
+            if (this.view.stationary) this.keepWorldInView();
+          }, 120);
+        },
       ),
     );
     void this.ready.then(() => {
       if (this.destroyed) return;
       // The map's centre must stay over the globe, so it can never be dragged off into empty space.
-      this.view.constraints.geometry = worldExtent();
+      this.setAllowedCentre(null);
       this.updateZoomOutLimit();
     });
   }
@@ -309,14 +321,35 @@ export class ExplorerMapController {
     const world = worldExtent();
     const halfW = (this.view.width * this.view.resolution) / 2;
     const halfH = (this.view.height * this.view.resolution) / 2;
-    const clamp = (v: number, min: number, max: number, mid: number) => (min > max ? mid : Math.min(max, Math.max(min, v)));
+    const a = this.allowedCentre;
+    // Allowed range for the centre: where the globe fills the view, stretched to take in the
+    // spot the map last moved itself to.
+    const clamp = (v: number, min: number, max: number, mid: number, allow?: number) => {
+      let lo = min > max ? mid : min;
+      let hi = min > max ? mid : max;
+      if (allow !== undefined) [lo, hi] = [Math.min(lo, allow), Math.max(hi, allow)];
+      return Math.min(hi, Math.max(lo, v));
+    };
     const { x, y } = this.view.center;
-    const nx = clamp(x, world.xmin + halfW, world.xmax - halfW, (world.xmin + world.xmax) / 2);
-    const ny = clamp(y, world.ymin + halfH, world.ymax - halfH, (world.ymin + world.ymax) / 2);
+    const nx = clamp(x, world.xmin + halfW, world.xmax - halfW, (world.xmin + world.xmax) / 2, a?.x);
+    const ny = clamp(y, world.ymin + halfH, world.ymax - halfH, (world.ymin + world.ymax) / 2, a?.y);
     if (Math.abs(nx - x) < this.view.resolution && Math.abs(ny - y) < this.view.resolution) return;
     void this.view
       .goTo(new Point({ x: nx, y: ny, spatialReference: VIEW_SR }), { animate: !prefersReducedMotion(), duration: 300 })
       .catch(() => {});
+  }
+
+  /**
+   * Marks the spot the map is about to move itself to as allowed (null clears it), and lets
+   * the view's centre go there even if it is past the globe's edge.
+   */
+  private setAllowedCentre(p: Point | null) {
+    this.allowedCentre = p;
+    if (this.destroyed || !this.projectionReady) return;
+    const world = worldExtent();
+    this.view.constraints.geometry = p
+      ? world.clone().union(new Extent({ xmin: p.x - 1, ymin: p.y - 1, xmax: p.x + 1, ymax: p.y + 1, spatialReference: VIEW_SR }))
+      : world;
   }
 
   /** Scale after zooming in by `factor` (e.g. 4 = two zoom levels), within limits. */
@@ -581,6 +614,7 @@ export class ExplorerMapController {
     const offX = (inset.left - inset.right) / 2;
     const offY = (inset.top - inset.bottom) / 2;
     const target = new Point({ x: ((bx.l + bx.r) / 2 - offX) * res, y: -((bx.t + bx.b) / 2 - offY) * res, spatialReference: VIEW_SR });
+    this.setAllowedCentre(target);
     return { target, scale: res * scalePerRes };
   }
 
@@ -622,6 +656,7 @@ export class ExplorerMapController {
       const visibleCentre = { x: (covered.left + width - covered.right) / 2, y: (covered.top + height - covered.bottom) / 2 };
       const newCentre = this.view.toMap({ x: dot.x - (visibleCentre.x - width / 2), y: dot.y - (visibleCentre.y - height / 2) });
       if (!newCentre) return;
+      this.setAllowedCentre(newCentre);
       void this.view.goTo({ target: newCentre }, { animate: !prefersReducedMotion(), duration: 600, easing: "ease-in-out" }).catch(() => {});
     });
   }
@@ -712,7 +747,7 @@ export class ExplorerMapController {
     if (gen === this.generation) {
       // Zoom to the selected volcano and all of its regional dots, or out to the whole globe when none is selected.
       this.view
-        .when(() => this.view.goTo(event ? this.fitEventTarget(event) : worldExtent().expand(1.04), { animate: animate && !prefersReducedMotion(), duration: 900, easing: "cubic-in-out" }))
+        .when(() => this.view.goTo(event ? this.fitEventTarget(event) : (this.setAllowedCentre(null), worldExtent().expand(1.04)), { animate: animate && !prefersReducedMotion(), duration: 900, easing: "cubic-in-out" }))
         .catch(() => {
           /* interrupted by another navigation or by unmount */
         });
@@ -754,6 +789,7 @@ export class ExplorerMapController {
   /** Fits the whole Equal Earth globe on screen. */
   goHome() {
     void this.ready
+      .then(() => this.setAllowedCentre(null))
       .then(() => this.view.goTo(worldExtent().expand(1.04), { animate: !prefersReducedMotion(), duration: 700 }))
       .catch(() => {});
   }

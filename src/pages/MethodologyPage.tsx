@@ -111,11 +111,17 @@ function useCurrentSection(ids: string[]) {
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const visible = new Set<string>();
+    let fromBand = ids[0];
+    // The last section is too short to reach the band near the top of the screen, so at the
+    // very bottom of the page it is the current one.
+    const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const update = () => setCurrent(atBottom() ? ids[ids.length - 1] : fromBand);
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id));
         const first = ids.find((id) => visible.has(id));
-        if (first) setCurrent(first);
+        if (first) fromBand = first;
+        update();
       },
       // A band across the upper part of the screen, below the sticky header.
       { rootMargin: "-90px 0px -55% 0px" },
@@ -124,7 +130,11 @@ function useCurrentSection(ids: string[]) {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     }
-    return () => io.disconnect();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", update);
+    };
   }, [ids]);
   return current;
 }
