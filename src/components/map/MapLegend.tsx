@@ -65,18 +65,18 @@ export function MapLegend() {
   const layers = activeLayers.filter((l) => l.visibleByDefault !== false);
 
   return (
-    <div className="pointer-events-auto w-[222px] rounded-xl border border-paper-3 bg-surface shadow-sm">
+    <div className="pointer-events-auto flex min-h-0 w-[222px] flex-col rounded-xl border border-paper-3 bg-surface shadow-sm">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between px-3 py-2 text-[11px] font-semibold tracking-[0.12em] text-text-muted uppercase"
+        className="flex w-full shrink-0 items-center justify-between px-3 py-2 text-[11px] font-semibold tracking-[0.12em] text-text-muted uppercase"
       >
         Map key
         <ChevronDown size={14} className={`transition-transform ${open ? "" : "-rotate-90"}`} aria-hidden />
       </button>
       {open && (
-        <div className="scrollbar-thin max-h-[170px] space-y-2.5 overflow-y-auto border-t border-paper-3 px-3 pt-2 pb-3">
+        <div className="scrollbar-thin max-h-[170px] min-h-0 space-y-2.5 overflow-y-auto border-t border-paper-3 px-3 pt-2 pb-3">
           {(showVolcano || showImpacts) && (
             <div className="space-y-1">
               {showVolcano && (

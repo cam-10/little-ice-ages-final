@@ -258,11 +258,11 @@ The map's land and ocean colours do not change between themes; only the area aro
   - Sources: one row of filters (search, source type, event), then a single 38rem column of source cards, only as wide as the citations (62ch).
   - Sections are 56px apart.
 - **Explorer:**
-  - the map stage: `clamp(400px, 100vh − 480px, 680px)` tall on desktop, so the timeline and the first graph share the first screen; `clamp(232px, 62vw, 520px)` on phones, about the shape of the Equal Earth world so there are no empty bands;
+  - the map stage: `clamp(480px, 100vh − 380px, 760px)` tall on desktop, most of the first screen with the timeline below it; `clamp(232px, 62vw, 520px)` on phones, about the shape of the Equal Earth world so there are no empty bands;
   - side panels float over its right edge (380px, 440px from `xl`); on phones they are bottom sheets;
   - the 72px timeline;
   - then the stacked graphs, 84px each, or 112px with a third gridline once the graph area is 900px wide, all sharing one horizontal margin so the years line up exactly.
-  - Map overlays: zoom controls top-left, the overview card beside them, the map key bottom-left beside a selected eruption's card and bottom-right while the list of all volcanoes fills the left side.
+  - Map overlays: zoom controls top-left, the overview card beside them, the map key bottom-left in the same column as a selected eruption's card (on a short map its list scrolls rather than sliding under the card) and bottom-right while the list of all volcanoes fills the left side.
 - **Rhythm:** 8, 12, 16, 24 and 32px steps; 16px is the default gap in card grids.
 
 ### Named Rules

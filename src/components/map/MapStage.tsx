@@ -76,9 +76,9 @@ export function MapStage() {
 
   return (
     <div>
-      {/* On desktop the map leaves room below it for the timeline and the first graph on the first screen.
+      {/* On desktop the map takes most of the first screen, leaving room below it for the timeline.
           On phones the box is about the shape of the world map (half as tall as it is wide), so it has no empty bands. */}
-      <div className="relative h-[clamp(232px,62vw,520px)] w-full md:h-[clamp(400px,calc(100vh-480px),680px)] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
+      <div className="relative h-[clamp(232px,62vw,520px)] w-full md:h-[clamp(480px,calc(100vh-380px),760px)] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
         <MapPlaceholder visible={!mapReady && !basemapError} />
         <Suspense fallback={<MapLoading />}>
           <ArcGISMapCanvas
@@ -123,16 +123,25 @@ export function MapStage() {
           </IconButton>
         </div>
 
-        {/* Volcano overview, top-left beside the zoom controls (desktop) */}
-        <div className="pointer-events-none absolute top-3 left-[60px] z-10 hidden md:block">
-          <VolcanoOverviewCard onReadMore={onReadMore} collapsed={cardCollapsed} />
+        {/* Left column: the volcano overview card at the top beside the zoom controls (desktop) and, while an eruption is
+            selected, the map key at the bottom above the attribution. On a short map the key's list scrolls rather than
+            sliding under the card. */}
+        <div className="pointer-events-none absolute top-3 bottom-7 left-3 z-10 hidden flex-col gap-3 sm:flex">
+          <div className="ml-12 hidden shrink-0 md:block">
+            <VolcanoOverviewCard onReadMore={onReadMore} collapsed={cardCollapsed} />
+          </div>
+          {selectedEvent && (
+            <div className="mt-auto flex min-h-0 flex-col">
+              <MapLegend />
+            </div>
+          )}
         </div>
-
-        {/* Map key above the attribution: bottom-left beside a selected eruption's short card; bottom-right on desktop
-            while the taller list of all volcanoes fills the left side. */}
-        <div className={`pointer-events-none absolute bottom-7 z-10 hidden sm:block ${selectedEvent ? "left-3" : "left-3 md:right-3 md:left-auto"}`}>
-          <MapLegend />
-        </div>
+        {/* With nothing selected, the taller list of all volcanoes fills the left side, so the key sits bottom-right. */}
+        {!selectedEvent && (
+          <div className="pointer-events-none absolute right-3 bottom-7 z-10 hidden sm:block">
+            <MapLegend />
+          </div>
+        )}
 
         {/* Right-hand panel: a regional blurb if a dot is open, otherwise the volcano overview if "Read more" was clicked.
             Closing a blurb opened from the overview returns to the overview. */}
