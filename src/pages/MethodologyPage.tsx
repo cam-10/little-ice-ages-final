@@ -135,7 +135,7 @@ export default function MethodologyPage() {
   const current = useCurrentSection(SECTION_IDS);
   return (
     <div className="pb-24">
-      <PageHeader title="Reading the exhibit">
+      <PageHeader title="How to Use">
         A short guide to the explorer's controls, maps, charts and written descriptions.
       </PageHeader>
 

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import { Search } from "lucide-react";
 import { events, references } from "../content";
 import type { SourceType } from "../types/reference";
@@ -8,7 +9,20 @@ import { SOURCE_TYPE_LABELS } from "../components/references/referenceFormat";
 
 export default function ReferencesPage() {
   const [type, setType] = useState<SourceType | "all">("all");
-  const [eventId, setEventId] = useState<string>("all");
+  // The event filter lives in the address (?event=…), so the "See the sources for …" links in the explorer open it pre-filtered.
+  const [params, setParams] = useSearchParams();
+  const requested = params.get("event");
+  const eventId = requested && (requested === "general" || events.some((e) => e.id === requested)) ? requested : "all";
+  const setEventId = (id: string) =>
+    setParams(
+      (p) => {
+        const next = new URLSearchParams(p);
+        if (id === "all") next.delete("event");
+        else next.set("event", id);
+        return next;
+      },
+      { replace: true },
+    );
   const [query, setQuery] = useState("");
 
   const typesPresent = useMemo(

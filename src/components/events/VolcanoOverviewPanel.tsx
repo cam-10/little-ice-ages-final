@@ -6,6 +6,7 @@ import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { sidePanelClass } from "../map/sidePanel";
 import { SheetGrip, useSheetSize } from "../map/SheetGrip";
+import { EventSourcesLink } from "../references/EventSourcesLink";
 import { RichText } from "./RichText";
 
 function OverviewBlock({ title, body }: { title: string; body?: string }) {
@@ -121,6 +122,8 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
             </ul>
           </section>
         )}
+
+        <EventSourcesLink event={e} kind="overview" />
       </div>
     </aside>
   );

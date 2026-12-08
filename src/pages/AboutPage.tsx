@@ -6,7 +6,7 @@ import { initials } from "../lib/initials";
 export default function AboutPage() {
   return (
     <div className="pb-24">
-      <PageHeader title={site.title}>
+      <PageHeader title="About this project">
         {site.tagline}.
       </PageHeader>
 

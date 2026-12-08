@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { AlertTriangle, ChevronDown, ExternalLink, Loader2 } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import type { EventMapLayer } from "../../types/mapLayer";
@@ -103,6 +104,11 @@ export function MapLegend() {
               ))}
             </ul>
           )}
+          <p className="border-t border-paper-3 pt-2 text-[12px]">
+            <Link to="/methodology" className="link">
+              How to read this map
+            </Link>
+          </p>
         </div>
       )}
     </div>

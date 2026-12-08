@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T07:14:21.607Z",
+  "title": "Design System: Volcanoes, Climate & Society",
+  "extensions": {
+    "colorMeta": {
+      "gallery-white": {
+        "role": "neutral",
+        "displayName": "Gallery White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "archive-blue": {
+        "role": "primary",
+        "displayName": "Archive Blue",
+        "canonical": "#1c4587",
+        "tonalRamp": [
+          "#000827",
+          "#022258",
+          "#194284",
+          "#3a65aa",
+          "#5c89d1",
+          "#89afed",
+          "#b9d3fb",
+          "#e5efff"
+        ]
+      },
+      "archive-blue-deep": {
+        "role": "primary",
+        "displayName": "Archive Blue Deep",
+        "canonical": "#1d3a6b",
+        "tonalRamp": [
+          "#010a20",
+          "#0d254d",
+          "#264476",
+          "#46669b",
+          "#688ac1",
+          "#92afdf",
+          "#bfd2f2",
+          "#e7effc"
+        ]
+      },
+      "archive-blue-deep-hover": {
+        "role": "neutral",
+        "displayName": "Archive Blue Deep Hover",
+        "canonical": "#152c53",
+        "tonalRamp": [
+          "#020a1d",
+          "#122646",
+          "#2c456e",
+          "#4c6692",
+          "#6e8ab8",
+          "#97afd7",
+          "#c2d2ec",
+          "#e8effa"
+        ]
+      },
+      "stone-wash": {
+        "role": "neutral",
+        "displayName": "Stone Wash",
+        "canonical": "#f3f2ee",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272624",
+          "#464542",
+          "#676663",
+          "#8a8985",
+          "#afaeab",
+          "#d1d1cf",
+          "#efeeed"
+        ]
+      },
+      "stone-line": {
+        "role": "neutral",
+        "displayName": "Stone Line",
+        "canonical": "#e6e4de",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#474540",
+          "#686661",
+          "#8b8984",
+          "#afaea9",
+          "#d2d1ce",
+          "#efeeed"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#eceae5",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#464541",
+          "#686662",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeed"
+        ]
+      },
+      "chart-axis": {
+        "role": "neutral",
+        "displayName": "Chart Axis",
+        "canonical": "#d6d3cc",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#47453f",
+          "#686660",
+          "#8c8982",
+          "#b0aea8",
+          "#d2d1cd",
+          "#efeeed"
+        ]
+      },
+      "chart-event": {
+        "role": "neutral",
+        "displayName": "Chart Event",
+        "canonical": "#cfcac1",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292620",
+          "#49443d",
+          "#6a655e",
+          "#8d8980",
+          "#b1ada6",
+          "#d3d1cc",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#2b2f36",
+        "tonalRamp": [
+          "#090b0e",
+          "#23272c",
+          "#41454d",
+          "#62666e",
+          "#858992",
+          "#aaaeb5",
+          "#ced1d6",
+          "#edeef0"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#636871",
+        "tonalRamp": [
+          "#090b0f",
+          "#23272d",
+          "#41454e",
+          "#61666f",
+          "#848993",
+          "#aaaeb6",
+          "#ced1d6",
+          "#edeef1"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#6f747c",
+        "tonalRamp": [
+          "#090b0e",
+          "#23272c",
+          "#41454d",
+          "#61666e",
+          "#848992",
+          "#aaaeb5",
+          "#ced1d6",
+          "#edeef0"
+        ]
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Ink 900",
+        "canonical": "#1f242b",
+        "tonalRamp": [
+          "#090b0f",
+          "#22272d",
+          "#40454d",
+          "#61676f",
+          "#838a92",
+          "#a9aeb6",
+          "#ced1d6",
+          "#edeef1"
+        ]
+      },
+      "ink-700": {
+        "role": "neutral",
+        "displayName": "Ink 700",
+        "canonical": "#3b414b",
+        "tonalRamp": [
+          "#090b10",
+          "#22272f",
+          "#3f454f",
+          "#606671",
+          "#838a95",
+          "#a8aeb8",
+          "#cdd1d8",
+          "#edeef1"
+        ]
+      },
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Terracotta",
+        "canonical": "#c4673e",
+        "tonalRamp": [
+          "#210000",
+          "#4f0400",
+          "#7a2300",
+          "#a1481c",
+          "#c96c43",
+          "#e89775",
+          "#f9c3ad",
+          "#ffe9e0"
+        ]
+      },
+      "terracotta-deep": {
+        "role": "primary",
+        "displayName": "Terracotta Deep",
+        "canonical": "#b05a34",
+        "tonalRamp": [
+          "#200000",
+          "#4d0800",
+          "#782700",
+          "#9e4a23",
+          "#c66e48",
+          "#e59979",
+          "#f7c4af",
+          "#ffe9e1"
+        ]
+      },
+      "terracotta-soft": {
+        "role": "primary",
+        "displayName": "Terracotta Soft",
+        "canonical": "#e9b9a1",
+        "tonalRamp": [
+          "#170601",
+          "#3c1d0b",
+          "#613a25",
+          "#855b45",
+          "#aa7e67",
+          "#cba491",
+          "#e5cbbe",
+          "#f7ece7"
+        ]
+      },
+      "terracotta-tint": {
+        "role": "primary",
+        "displayName": "Terracotta Tint",
+        "canonical": "#f8ece5",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2c2520",
+          "#4c433d",
+          "#6e645e",
+          "#918780",
+          "#b5aca6",
+          "#d6d0cc",
+          "#f0eeec"
+        ]
+      },
+      "terracotta-ink": {
+        "role": "neutral",
+        "displayName": "Terracotta Ink",
+        "canonical": "#a8522c",
+        "tonalRamp": [
+          "#200000",
+          "#4d0700",
+          "#782600",
+          "#9f4a23",
+          "#c76e48",
+          "#e59879",
+          "#f7c4af",
+          "#ffe9e1"
+        ]
+      },
+      "sulfur-ochre": {
+        "role": "tertiary",
+        "displayName": "Sulfur Ochre",
+        "canonical": "#b0703f",
+        "tonalRamp": [
+          "#1c0300",
+          "#451600",
+          "#6d3300",
+          "#925522",
+          "#b97847",
+          "#d8a078",
+          "#eec9af",
+          "#fbebe1"
+        ]
+      },
+      "glacier-blue": {
+        "role": "secondary",
+        "displayName": "Glacier Blue",
+        "canonical": "#4f7fae",
+        "tonalRamp": [
+          "#000b1f",
+          "#00284a",
+          "#174773",
+          "#3a6a97",
+          "#5d8dbd",
+          "#8ab2db",
+          "#bad4f0",
+          "#e5f0fb"
+        ]
+      },
+      "glacier-tint": {
+        "role": "secondary",
+        "displayName": "Glacier Tint",
+        "canonical": "#e8f0f7",
+        "tonalRamp": [
+          "#090c0e",
+          "#22272c",
+          "#3f464b",
+          "#60676d",
+          "#838a90",
+          "#a9afb4",
+          "#cdd1d5",
+          "#edeff0"
+        ]
+      },
+      "impact-blue": {
+        "role": "secondary",
+        "displayName": "Impact Blue",
+        "canonical": "#3e6f9e",
+        "tonalRamp": [
+          "#000b1f",
+          "#00274b",
+          "#154774",
+          "#396a98",
+          "#5c8ebe",
+          "#89b2dc",
+          "#b9d4f0",
+          "#e5f0fb"
+        ]
+      },
+      "sage": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "#6f8f78",
+        "tonalRamp": [
+          "#030f06",
+          "#142d1c",
+          "#2f4d38",
+          "#506f59",
+          "#72927b",
+          "#9bb6a2",
+          "#c5d6c9",
+          "#e9f1eb"
+        ]
+      },
+      "sage-tint": {
+        "role": "tertiary",
+        "displayName": "Sage Tint",
+        "canonical": "#ebf1ec",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#242824",
+          "#424642",
+          "#626863",
+          "#858b86",
+          "#abafab",
+          "#cfd2cf",
+          "#edefee"
+        ]
+      },
+      "sage-ink": {
+        "role": "neutral",
+        "displayName": "Sage Ink",
+        "canonical": "#4f6f58",
+        "tonalRamp": [
+          "#030f06",
+          "#132d1c",
+          "#2e4d38",
+          "#4f6f58",
+          "#71937a",
+          "#9ab6a1",
+          "#c4d7c9",
+          "#e9f1eb"
+        ]
+      },
+      "amber": {
+        "role": "neutral",
+        "displayName": "Amber",
+        "canonical": "#c9962f",
+        "tonalRamp": [
+          "#1a0500",
+          "#411b00",
+          "#673900",
+          "#8b5b00",
+          "#b17f04",
+          "#d1a75a",
+          "#e9cd9e",
+          "#f8eddb"
+        ]
+      },
+      "amber-ink": {
+        "role": "neutral",
+        "displayName": "Amber Ink",
+        "canonical": "#8a5a0b",
+        "tonalRamp": [
+          "#190500",
+          "#401b00",
+          "#663900",
+          "#8b5b0c",
+          "#b07e3a",
+          "#d0a570",
+          "#e8ccaa",
+          "#f8ecdf"
+        ]
+      },
+      "warn": {
+        "role": "neutral",
+        "displayName": "Warn",
+        "canonical": "#9a4f2d",
+        "tonalRamp": [
+          "#1e0100",
+          "#4a0f00",
+          "#732c03",
+          "#994e2c",
+          "#c0724f",
+          "#df9b7e",
+          "#f3c5b2",
+          "#fdeae2"
+        ]
+      },
+      "map-land": {
+        "role": "tertiary",
+        "displayName": "Map Land",
+        "canonical": "#a9c2a9",
+        "tonalRamp": [
+          "#050e05",
+          "#1a2b1b",
+          "#364b36",
+          "#566d57",
+          "#799179",
+          "#a0b4a0",
+          "#c8d5c8",
+          "#ebf0eb"
+        ]
+      },
+      "map-ocean": {
+        "role": "neutral",
+        "displayName": "Map Ocean",
+        "canonical": "#b3cde4",
+        "tonalRamp": [
+          "#080c0f",
+          "#20272d",
+          "#3d464e",
+          "#5e676f",
+          "#818b93",
+          "#a7afb6",
+          "#ccd2d6",
+          "#eceff1"
+        ]
+      },
+      "map-border": {
+        "role": "neutral",
+        "displayName": "Map Border",
+        "canonical": "#5f6b63",
+        "tonalRamp": [
+          "#080d09",
+          "#202923",
+          "#3d4841",
+          "#5e6a62",
+          "#808d84",
+          "#a6b1aa",
+          "#ccd3ce",
+          "#ecefed"
+        ]
+      },
+      "map-graticule": {
+        "role": "neutral",
+        "displayName": "Map Graticule",
+        "canonical": "#cadcec",
+        "tonalRamp": [
+          "#070c0f",
+          "#20282e",
+          "#3c464f",
+          "#5d6870",
+          "#808b94",
+          "#a6afb7",
+          "#ccd2d7",
+          "#eceff1"
+        ]
+      },
+      "map-label": {
+        "role": "tertiary",
+        "displayName": "Map Label",
+        "canonical": "#3f4d3c",
+        "tonalRamp": [
+          "#070d06",
+          "#1f2a1d",
+          "#3c4a39",
+          "#5c6b59",
+          "#7f8e7b",
+          "#a5b3a2",
+          "#cbd4c9",
+          "#ecf0eb"
+        ]
+      },
+      "volcano-muted": {
+        "role": "neutral",
+        "displayName": "Volcano Muted",
+        "canonical": "#a39a91",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2b251f",
+          "#4b433c",
+          "#6d645c",
+          "#90877f",
+          "#b4aca5",
+          "#d5d0cb",
+          "#f0eeec"
+        ]
+      },
+      "timeline-dot": {
+        "role": "neutral",
+        "displayName": "Timeline Dot",
+        "canonical": "#b8b2a8",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2a261f",
+          "#49443c",
+          "#6b655c",
+          "#8e887f",
+          "#b2ada5",
+          "#d4d0cb",
+          "#efeeec"
+        ]
+      },
+      "map-surround": {
+        "role": "neutral",
+        "displayName": "Map Surround",
+        "canonical": "#fafaf7",
+        "tonalRamp": [
+          "#1b1b18",
+          "#33332e",
+          "#4f4f48",
+          "#6e6e66",
+          "#8f8f86",
+          "#b2b2a9",
+          "#d4d4cc",
+          "#f2f2ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The site title on the home hero only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles in the reading-page header block."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings on reading pages and Home."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Blurbs, overviews and prose, in a 48rem measure."
+      },
+      "label": {
+        "displayName": "Eyebrow",
+        "purpose": "Tracked uppercase sage label above page titles."
+      },
+      "map-label": {
+        "displayName": "Map label",
+        "purpose": "Volcano name and year over the map, HTML text with a white halo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Overview card, map legend, map controls."
+      },
+      {
+        "name": "float",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Side panels, glossary popups, info popovers."
+      },
+      {
+        "name": "overlay",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Modal dialogs."
+      },
+      {
+        "name": "selection-halo",
+        "value": "0 0 0 4px rgba(196,103,62,0.18)",
+        "purpose": "Ring around the selected timeline dot."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -8px 24px rgba(0,0,0,0.12)",
+        "purpose": "Phone bottom sheets, cast upward over the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade-in",
+        "value": "220ms ease-out, translateY(4px) to 0",
+        "purpose": "Panels and cards appearing."
+      },
+      {
+        "name": "state",
+        "value": "Tailwind transition-colors (150ms)",
+        "purpose": "Hover and selection colour changes; disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "touch",
+        "value": "(pointer: coarse)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Deep Button",
+      "kind": "button",
+      "refersTo": "button-deep",
+      "description": "The single main call to action on Home.",
+      "html": "<a class=\"ds-btn-deep\" href=\"#\">Explore climate history <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-deep { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 24px; border-radius:9999px; background:#1d3a6b; color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:15px; font-weight:500; text-decoration:none; transition:background-color .15s; } .ds-btn-deep:hover { background:#152c53; } .ds-btn-deep:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Terracotta action tied to an eruption or selection.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Read more</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:none; border-radius:9999px; background:var(--color-lava, #c4673e); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:14px; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-primary:hover { background:#b05a34; } .ds-btn-primary:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet bordered pill for secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">How it works</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:9999px; background:var(--color-surface, #fff); color:var(--color-text, #2b2f36); font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:14px; font-weight:500; cursor:pointer; transition:background-color .15s; } .ds-btn-secondary:hover { background:var(--color-paper-2, #f3f2ee); } .ds-btn-secondary:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky archive-blue band with serif title and pill nav links.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-header-title\">Volcanoes, Climate &amp; Society</span><nav class=\"ds-header-nav\"><a href=\"#\" class=\"ds-nav-link ds-active\">Home</a><a href=\"#\" class=\"ds-nav-link\">Explorer</a><a href=\"#\" class=\"ds-nav-link\">How to Use</a><a href=\"#\" class=\"ds-nav-link\">Sources</a></nav></header>",
+      "css": ".ds-header { display:flex; align-items:center; gap:16px; height:60px; padding:0 24px; background:var(--color-header, #1c4587); color:#fff; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-header-title { font-size:18px; font-weight:600; letter-spacing:-0.01em; } .ds-header-nav { margin-left:auto; display:flex; gap:4px; } .ds-nav-link { padding:6px 14px; border-radius:9999px; font-size:14px; color:rgba(255,255,255,.75); text-decoration:none; transition:background-color .15s, color .15s; } .ds-nav-link:hover { background:rgba(255,255,255,.1); color:#fff; } .ds-nav-link.ds-active { background:rgba(255,255,255,.15); color:#fff; font-weight:500; } .ds-nav-link:focus-visible { outline:2px solid #fff; outline-offset:2px; }"
+    },
+    {
+      "name": "Volcano Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Home grid card: terracotta year, name, country, blue Explore link.",
+      "html": "<a class=\"ds-volcano-card\" href=\"#\"><div class=\"ds-vc-year\">1815</div><div class=\"ds-vc-name\">Tambora</div><div class=\"ds-vc-place\">Indonesia</div><div class=\"ds-vc-link\">Explore <span aria-hidden=\"true\">→</span></div></a>",
+      "css": ".ds-volcano-card { display:block; width:160px; padding:16px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:12px; background:var(--color-surface, #fff); color:var(--color-text, #2b2f36); font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); text-decoration:none; transition:border-color .15s; } .ds-volcano-card:hover { border-color:var(--color-lava-soft, #e9b9a1); } .ds-volcano-card:focus-visible { outline:2px solid var(--color-sky, #4f7fae); outline-offset:2px; } .ds-vc-year { font-size:24px; font-weight:600; color:var(--color-lava, #c4673e); font-variant-numeric:tabular-nums; } .ds-vc-name { margin-top:4px; font-size:16px; font-weight:600; } .ds-vc-place { font-size:13px; color:var(--color-text-muted, #6b7079); } .ds-vc-link { margin-top:12px; display:inline-flex; gap:4px; font-size:13px; color:var(--color-sky, #4f7fae); transition:gap .15s; } .ds-volcano-card:hover .ds-vc-link { gap:8px; }"
+    },
+    {
+      "name": "Classification Badge",
+      "kind": "chip",
+      "refersTo": "classification-badge",
+      "description": "Quiet outlined label for how data was produced.",
+      "html": "<span class=\"ds-badge\">Reconstructed</span> <span class=\"ds-status\">Draft — awaiting review</span>",
+      "css": ".ds-badge { display:inline-flex; padding:1px 6px; border:1px solid var(--color-paper-3, #e6e4de); border-radius:4px; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:10.5px; font-weight:500; color:var(--color-text-muted, #6b7079); } .ds-status { font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); font-size:11.5px; font-style:italic; color:var(--color-amber, #c9962f); }"
+    },
+    {
+      "name": "Timeline Marker",
+      "kind": "custom",
+      "description": "Resting and selected eruption dots on the timeline baseline.",
+      "html": "<div class=\"ds-tl\"><span class=\"ds-tl-line\"></span><span class=\"ds-tl-dot\" style=\"left:30%\"></span><span class=\"ds-tl-dot ds-tl-sel\" style=\"left:65%\"></span><span class=\"ds-tl-label\" style=\"left:65%\">1815 Tambora</span></div>",
+      "css": ".ds-tl { position:relative; width:320px; height:60px; font-family:var(--font-serif, 'Cambria Math', Cambria, Georgia, serif); } .ds-tl-line { position:absolute; left:0; right:0; top:36px; height:1px; background:var(--color-paper-3, #e6e4de); } .ds-tl-dot { position:absolute; top:36px; width:10px; height:10px; border:2px solid #fff; border-radius:9999px; background:#b8b2a8; transform:translate(-50%,-50%); transition:background-color .15s; } .ds-tl-dot:hover { background:var(--color-lava-soft, #e9b9a1); } .ds-tl-sel { width:16px; height:16px; background:var(--color-lava, #c4673e); box-shadow:0 0 0 4px rgba(196,103,62,.18); } .ds-tl-label { position:absolute; top:4px; transform:translateX(-50%); font-size:13px; font-weight:600; color:var(--color-lava, #c4673e); white-space:nowrap; }"
+    },
+    {
+      "name": "Map Label",
+      "kind": "custom",
+      "refersTo": "map-label",
+      "description": "Volcano name and year over the Equal Earth map, in the site serif with a white halo.",
+      "html": "<div class=\"ds-map\"><span class=\"ds-map-label\">Tambora 1815</span><svg class=\"ds-map-tri\" width=\"18\" height=\"16\" viewBox=\"0 0 18 16\" aria-hidden=\"true\"><path d=\"M1 15 L9 1 L17 15 Z\" fill=\"#c4673e\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></div>",
+      "css": ".ds-map { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 28px; background: #a9c2a9; border-radius: 8px; } .ds-map-label { font-family: \"Cambria Math\", Cambria, Georgia, serif; font-size: 14px; font-weight: 700; line-height: 1.2; color: #2b2f36; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }"
+    },
+    {
+      "name": "Overview Chip",
+      "kind": "chip",
+      "refersTo": "overview-chip",
+      "description": "The overview card collapsed to one line while the full overview panel is open.",
+      "html": "<div class=\"ds-chip\"><button class=\"ds-chip-back\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg> All volcanoes</button><span class=\"ds-chip-rule\"></span><span class=\"ds-chip-name\">Mount Tambora</span></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px; border: 1px solid var(--color-paper-3, #e6e4de); border-radius: 9999px; background: var(--color-surface, #fff); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); font-family: \"Cambria Math\", Cambria, Georgia, serif; font-size: 13px; color: var(--color-text, #2b2f36); } .ds-chip-back { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--color-text-muted, #636871); cursor: pointer; } .ds-chip-back:hover { color: var(--color-text, #2b2f36); } .ds-chip-back:focus-visible { outline: 2px solid #4f7fae; outline-offset: 2px; border-radius: 4px; } .ds-chip-rule { width: 1px; height: 14px; background: var(--color-paper-3, #e6e4de); } .ds-chip-name { font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Gallery",
+    "overview": "The site is a calm museum room. Walls are white, objects are few, and each one has space around it and a small, precise label. The objects are the map, the timeline, the graphs and the students' writing. The interface is the room, not the exhibit, so it stays quiet: one serif voice, a hairline-bordered structure, and colour kept back for meaning. Terracotta marks eruptions and selection. Blue marks places and links. Sage marks the land and the section eyebrows.\n\nDensity is generous on reading pages (Home, How to Use, Sources, About) and tighter in the Explorer, where the map, timeline and graphs share one screen. The Explorer packs its information but keeps the same quiet materials: on a laptop screen the map, the timeline and the first graph all fit in the first view. The overview card and map key sit on the map as solid white plates; the reading panels slide in beside it. Cards rest on the page with a thin border and, where they hover over content, a gentle lift.\n\nThe look must read as made by people for this subject, not as a generic template. It earns that through restraint and precise detail, not ornament.",
+    "keyCharacteristics": [
+      "One serif typeface for everything, headings and interface alike.",
+      "White gallery walls with warm stone greys for washes and hairlines.",
+      "A deep archive-blue header band as the single heavy colour block.",
+      "Terracotta is reserved for eruptions and the selected state.",
+      "Soft blue for regional-impact places, links and focus; sage for land and eyebrows.",
+      "Softly lifted floating panels; flat, hairline-bordered cards in the page flow.",
+      "Volcano names on the map are set in the same serif as the page, with a white halo, and appear only when they are needed.",
+      "Light mode is the default. Dark mode swaps every colour token but keeps the same roles."
+    ],
+    "rules": [
+      {
+        "name": "The One Placeholder Rule",
+        "body": "Anything the group has not supplied yet looks the same everywhere: inline text in Amber Ink italic, blocks in a dashed amber outline on a faint amber wash (`src/components/ui/Placeholder.tsx`). Unfilled values written in square brackets in content files show in that style without the raw brackets.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Meaning Rule",
+        "body": "Each accent carries one meaning: terracotta is eruptions and selection, blue is places, links and focus, sage is land and labels, and ochre is sulfur. Never borrow an accent for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Accent Rule",
+        "body": "Accent colours used as text use their Ink shade (Terracotta Ink, Sage Ink, Amber Ink) and meet 4.5:1; the lighter accent is kept for fills, markers and lines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Band Rule",
+        "body": "Archive Blue is the only large field of saturated colour, and it lives in the header. Everything below it is white and stone.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "One serif stack everywhere. Never introduce a sans-serif, a display face or a monospace. The single exception is text ArcGIS draws itself (country names when zoomed in): its WebGL renderer can only use fonts from Esri's font server, which has no Cambria Math, so it is named as the Arial Unicode MS it falls back to (`MAP_FONT` in `src/lib/arcgis/projection.ts`). Anything new written on the map is HTML over the map, not ArcGIS text, so it keeps the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Label Rule",
+        "body": "Uppercase is used only for the tracked eyebrow label. Headings stay in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Axis Rule",
+        "body": "The timeline and every graph use the same left and right margins and the same year scale. A year must sit at the same x position in all of them.",
+        "section": "layout"
+      },
+      {
+        "name": "The Gallery Wall Rule",
+        "body": "Reading pages keep generous white space: wide section padding, a single measure for prose and no more than one bordered element per idea.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "Shadows belong to things that float over other content. Cards in the normal page flow use a border, not a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the single serif stack (Cambria Math, Cambria, Georgia) for every piece of text.",
+      "Do keep the Archive Blue header (`#1c4587`; its dark-mode counterpart is `#122d58`), and keep the map's sage land (`#a9c2a9`) and ocean colours unchanged in both themes.",
+      "Do use Terracotta only for volcanoes and the selected state, and Impact Blue only for regional-impact dots.",
+      "Do show sulfur as bars, never as a smoothed line, and keep the graphs on a 1200–1850 range with a shared axis.",
+      "Do give floating panels the soft Float shadow and keep in-flow cards flat with a hairline border.",
+      "Do keep light mode as the default and define dark mode by redefining the same tokens.",
+      "Do leave placeholders visibly as placeholders, in the one placeholder style: dashed amber outlines and Amber Ink italic text.",
+      "Do draw any new text on the map as HTML over it, in the site stack, not as ArcGIS text symbols.",
+      "Do give every small control at least a 44px tap area on touch screens (`.touch-target`)."
+    ],
+    "donts": [
+      "Don't change, reword, shorten or \"fix\" any student-written text, including known typos, for the sake of layout.",
+      "Don't introduce a second typeface, a gradient, or a new accent hue.",
+      "Don't add map layers, switch away from the Equal Earth projection, or turn the overview side panel into a pop-up.",
+      "Don't use heavy shadows on cards in the page flow, or more than one large colour field per screen.",
+      "Don't add gradients, glassy blur or decorative glows. The only halos in the system are the selection rings (timeline dot and map volcano) and the white legibility halo behind map names."
+    ]
+  }
+}
