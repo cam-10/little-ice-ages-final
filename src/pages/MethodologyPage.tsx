@@ -142,7 +142,7 @@ export default function MethodologyPage() {
       <div className="container-wide grid gap-12 pt-12 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav aria-labelledby="on-this-page" className="hidden lg:block">
           <div className="sticky top-24">
-            <div id="on-this-page" className="eyebrow mb-3 text-sage-ink">
+            <div id="on-this-page" className="mb-2 text-[13px] font-semibold text-text-muted">
               On this page
             </div>
             {/* The section being read is marked with a red rule and darker text. */}
@@ -167,7 +167,7 @@ export default function MethodologyPage() {
         {/* Small screens: the same list of sections, folded under the page title. */}
         <details className="group -mb-4 rounded-xl border border-paper-3 bg-surface lg:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
-            <span className="eyebrow text-sage-ink">On this page</span>
+            <span className="text-[14px] font-semibold text-text-muted">On this page</span>
             <ChevronDown size={16} className="text-text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
           </summary>
           <ul className="border-t border-paper-3 px-2 py-2 text-[15px]">

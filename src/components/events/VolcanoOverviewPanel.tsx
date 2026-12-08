@@ -54,8 +54,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
       <SheetGrip size={sheet.size} onChange={sheet.setSize} />
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
-          <div className="eyebrow text-sage-ink">Volcano overview — the big picture</div>
-          <h2 id="overview-panel-title" ref={headingRef} tabIndex={-1} className="mt-1 text-[21px] leading-snug outline-none">
+          <h2 id="overview-panel-title" ref={headingRef} tabIndex={-1} className="text-[21px] leading-snug outline-none">
             {e.name}
           </h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px]">

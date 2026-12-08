@@ -70,7 +70,7 @@ export function MapLegend() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full shrink-0 items-center justify-between px-3 py-2 text-[11px] font-semibold tracking-[0.12em] text-text-muted uppercase"
+        className="flex w-full shrink-0 items-center justify-between px-3 py-2 text-[12.5px] font-semibold text-text-muted"
       >
         Map key
         <ChevronDown size={14} className={`transition-transform ${open ? "" : "-rotate-90"}`} aria-hidden />

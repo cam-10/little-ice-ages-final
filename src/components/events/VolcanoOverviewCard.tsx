@@ -17,8 +17,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
         aria-label="Volcano overview: all volcanoes"
         className="animate-fade-in pointer-events-auto w-full rounded-xl border border-paper-3 bg-surface p-4 shadow-sm md:w-[290px]"
       >
-        <div className="eyebrow text-sage-ink">Explore</div>
-        <h2 className="mt-1 text-[20px] leading-tight">{events.length} major eruptions</h2>
+        <h2 className="text-[20px] leading-tight">{events.length} major eruptions</h2>
         <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">
           Click a volcano on the map or the timeline to see its story and the places it affected.
         </p>
@@ -79,8 +78,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       >
         All volcanoes
       </button>
-      <div className="eyebrow mt-2 text-sage-ink">Volcano overview</div>
-      <h2 className="mt-1 text-[21px] leading-tight">{e.name}</h2>
+      <h2 className="mt-2 text-[21px] leading-tight">{e.name}</h2>
       <p className="mt-0.5 text-[12.5px]">
         <span className="font-semibold text-lava-ink">{e.dateLabel ?? e.year}</span>
         <span className="text-text-muted"> · {e.location.name}</span>

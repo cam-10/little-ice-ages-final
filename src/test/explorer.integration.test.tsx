@@ -363,7 +363,7 @@ describe("Volcano overview", () => {
   it("shows a compact preview and the full overview under Read more, separate from regional blurbs", async () => {
     renderExplorer("/explorer?event=huaynaputina-1600");
     await screen.findByTestId("map-event");
-    expect(overviewCard()).toHaveTextContent("Volcano overview");
+    expect(overviewCard()).toHaveAccessibleName("Volcano overview: Huaynaputina");
     fireEvent.click(within(overviewCard()).getByRole("button", { name: /Read more/ }));
     // Opens beside the map (like the regional blurbs), not as a pop-up dialog.
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
