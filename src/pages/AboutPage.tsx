@@ -27,14 +27,14 @@ export default function AboutPage() {
           </ul>
           <h2 className="mt-10 mb-3 text-3xl">A student collaboration</h2>
           <p>
-            Eleven students researched the eruptions, located and processed datasets, built maps in ArcGIS, wrote the volcano overviews and
+            Eleven students researched the eruptions, located and processed datasets, wrote the volcano overviews and
             regional-impact descriptions, and produced one introduction video together. One or two maintainers integrate the finished materials
             into the site using structured content files, so contributors never need to change the website's code.
           </p>
-          <p>All maps, writing, the introduction video and research materials in this exhibit were prepared by students unless another source is credited.</p>
+          <p>All writing, the introduction video and research materials in this exhibit were prepared by students unless another source is credited.</p>
           <h2 className="mt-10 mb-3 text-3xl">Combining data and narrative</h2>
           <p>
-            Each eruption has a single entry that links its map layers, an overall overview (the big picture), regional-impact descriptions tied to
+            Each eruption has a single entry that links an overall overview (the big picture), regional-impact descriptions tied to
             places on the map, and sources. The climate charts show long records against which the eruptions are marked. Where a regional or social
             consequence is described, the exhibit cites the evidence for the connection rather than assuming that every event of the period was
             caused by the eruption.

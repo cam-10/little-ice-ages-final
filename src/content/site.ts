@@ -8,7 +8,7 @@ const site: SiteInfo = {
   institution: "Yale University",
   semester: "Fall 2026",
   instructor: "Fabian Drixler",
-  attribution: "Research, maps, writing and the introduction video prepared by students of HIST 0798. Website built for the class project.",
+  attribution: "Research, writing and the introduction video prepared by students of HIST 0798. Website built for the class project.",
   placeholder: false,
 };
 
