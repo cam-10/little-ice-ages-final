@@ -3,7 +3,7 @@
 An interactive "digital museum exhibit" about the climatic and social impacts of major
 historical volcanic eruptions, built for a university class project.
 
-Visitors pick one of five eruptions (Samalas 1257, Huaynaputina 1600, Komagatake 1640,
+Visitors pick one of six eruptions (Samalas 1257, Huaynaputina 1600, Komagatake 1640, Parker 1641, 
 Laki 1783, Tambora 1815) on a **timeline**, the **world map** or one of **two synchronised
 climate charts**; every part of the page follows that selection. A **volcano overview** card
 gives the big picture, and clickable **blue dots** on the map open short written
