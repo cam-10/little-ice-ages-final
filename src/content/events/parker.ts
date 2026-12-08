@@ -33,5 +33,5 @@ export default defineEvent({
     writtenImpact("parker-europe", "Europe (France, Germany, Ireland, Central Europe)", 49.5, 7.0, EUROPE, EUROPE_SOURCES),
   ],
   mapLayers: [],
-  sourceIds: ["stoffel-2022", ...MING_CHINA_SOURCES, ...EUROPE_SOURCES, "gvp-melebingoy"].filter((id, i, all) => all.indexOf(id) === i),
+  sourceIds: ["stoffel-2022", ...MING_CHINA_SOURCES, ...EUROPE_SOURCES, "gvp-melebingoy", ...JOINT_OVERVIEW_SOURCES].filter((id, i, all) => all.indexOf(id) === i),
 });

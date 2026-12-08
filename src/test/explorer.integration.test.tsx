@@ -280,32 +280,26 @@ describe("Regional-impact dots", () => {
     expect(panel).not.toHaveTextContent("devastating for Ireland");
   });
 
-  it("empty markers sit on the right eruption and show only the place name and a notice", async () => {
-    const expected: Record<string, [string, string, number][]> = {
-      "laki-1783": [
-        ["laki-southern-iceland", "Southern Iceland", 63.85],
-        ["laki-egypt", "Egypt", 30.04],
-        ["laki-england", "England", 52.5],
-      ],
-    };
-    renderExplorer("/explorer?event=samalas-1257");
+  it("Laki's dots sit on Laki and open their written blurbs, with no empty notice", async () => {
+    const laki = events.find((e) => e.id === "laki-1783")!;
+    const expected: [string, string, number, RegExp, string[]][] = [
+      ["laki-southern-iceland", "Southern Iceland", 63.85, /^In Iceland, where the Laki eruption took place/, ["kleemann-2023"]],
+      ["laki-england", "England", 52.5, /^The volcanic fog reached England around the 21st of June 1783/, []],
+      ["laki-france", "France", 48.86, /^In France, the effects of the eruption began around the 14th of June 1783/, ["kleemann-2023"]],
+      ["laki-egypt", "Egypt", 30.04, /^In the broader Northern Hemisphere, climate models suggested/, []],
+    ];
+    expect(laki.regionalImpacts.map((r) => r.id)).toEqual(expected.map(([id]) => id));
+    renderExplorer("/explorer?event=laki-1783");
     await screen.findByTestId("map-event");
-    for (const [eventId, dots] of Object.entries(expected)) {
-      const event = events.find((e) => e.id === eventId)!;
-      fireEvent.click(timelineRadio(new RegExp(event.shortName!)));
-      for (const [id, name, lat] of dots) {
-        const dot = event.regionalImpacts.find((r) => r.id === id)!;
-        expect(dot.eventId).toBe(eventId);
-        expect(dot.latitude).toBe(lat);
-        expect(dot.summary).toBe("");
-        expect(dot.title).toBeUndefined();
-        expect(dot.sourceIds).toEqual([]);
-        fireEvent.click(screen.getByRole("button", { name: `dot ${id}` }));
-        const panel = impactPanel()!;
-        expect(within(panel).getByRole("heading", { level: 2 })).toHaveTextContent(name);
-        expect(panel).toHaveTextContent("Regional impact information will be added by students.");
-        expect(within(panel).queryByRole("heading", { name: "Sources" })).toBeNull();
-      }
+    for (const [id, name, lat, start, sources] of expected) {
+      const dot = laki.regionalImpacts.find((r) => r.id === id)!;
+      expect(dot.latitude).toBe(lat);
+      expect(dot.summary).toMatch(start);
+      expect(dot.sourceIds).toEqual(sources);
+      fireEvent.click(screen.getByRole("button", { name: `dot ${id}` }));
+      const panel = impactPanel()!;
+      expect(within(panel).getByRole("heading", { level: 2 })).toHaveTextContent(name);
+      expect(panel).not.toHaveTextContent("Regional impact information will be added by students.");
     }
   });
 
@@ -329,7 +323,7 @@ describe("Regional-impact dots", () => {
     expect(impactPanel()).not.toHaveTextContent("Regional impact information will be added by students.");
   });
 
-  it("Komagatake and Parker share the Ming China and Europe blurbs and have no overview yet", async () => {
+  it("Komagatake and Parker share the Ming China and Europe blurbs and one overview", async () => {
     const [k, p] = ["komagatake-1640", "parker-1641"].map((id) => events.find((e) => e.id === id)!);
     expect(k.regionalImpacts[1].summary).toBe(p.regionalImpacts[1].summary);
     expect(k.regionalImpacts[2].summary).toBe(p.regionalImpacts[2].summary);
@@ -340,7 +334,11 @@ describe("Regional-impact dots", () => {
     expect(k.regionalImpacts[2].sourceIds).toEqual(["stoffel-2022", "brazdil-2023", "parker-2008", "degroot-2018"]);
     renderExplorer("/explorer?event=parker-1641");
     await screen.findByTestId("map-event");
-    expect(overviewCard()).toHaveTextContent("The volcano overview will be added by students.");
+    expect(k.overview!.description).toBe(p.overview!.description);
+    expect(k.overview!.description!.startsWith("On July 31, 1640, Komagatake in Hokkaido, Japan erupted for about 70 days (VEI 5)")).toBe(true);
+    expect(k.overview!.sourceIds).toEqual(["gvp-volcanoes-of-the-world", "stoffel-2022", "parker-2008", "kaniewski-2025"]);
+    expect(overviewCard()).toHaveTextContent("On July 31, 1640, Komagatake in Hokkaido");
+    expect(overviewCard()).not.toHaveTextContent("The volcano overview will be added by students.");
   });
 
   it("the close button closes the panel", async () => {

@@ -4,9 +4,9 @@
 // Europe blurbs between both volcanoes. Edit the text here once and both
 // volcanoes update. (Files starting with "_" are not events themselves.)
 
-/** The joint volcano overview — not written yet. Leave "" until it is. */
-export const JOINT_OVERVIEW = "";
-export const JOINT_OVERVIEW_SOURCES: string[] = [];
+/** The joint volcano overview, written by the group. */
+export const JOINT_OVERVIEW = "On July 31, 1640, Komagatake in Hokkaido, Japan erupted for about 70 days (VEI 5), and on December 26, 1640 Mt. Parker in Mindanao, Philippines began to erupt as well, with its most significant eruption on January 4, 1641, with estimated VEI 5 (Global Volcanism Program, n.d.; Stoffel et al., 2022). Together the two eruptions, with Parker likely the main source, contributed approximately 18.7 Tg of sulfur to the stratosphere. The ash that entered the atmosphere led to night-like conditions during daylight hours near both volcanoes, and the stratospheric sulfur resulted in surface cooling across the Northern Hemisphere: the years 1641 and 1643 saw the 13th- and 17th-coldest summers in 1,500 years (Stoffel et al., 2022). The eruptions’ effects were felt immediately in Hokkaido and Mindanao, but also spanned continents, influencing weather in East Asia and Europe. The greater cooling of land relative to the ocean weakened the pressure gradient driving the summer monsoon, and the West Pacific Subtropical High weakened and shifted east, reducing the rainfall in China, which intensified the drought and famine already underway (Stoffel et al., 2022). Europe experienced late-spring and early-autumn frosts in 1641 with late grape harvests, sour wine, and an increase in French wheat prices (Stoffel et al., 2022). Rather than independently causing famine in Japan, peasant rebellion in Ming China, and revolts across Europe, these two eruptions were a catalyst for ongoing crises (Parker, 2008). Catastrophe ensued where societies were already vulnerable and governments failed to respond effectively (Kaniewski et al., 2025).";
+export const JOINT_OVERVIEW_SOURCES = ["gvp-volcanoes-of-the-world", "stoffel-2022", "parker-2008", "kaniewski-2025"];
 
 export const MING_CHINA_SOURCES = ["shen-2007", "stoffel-2022", "parker-2008", "brook-2023", "zheng-2014", "gao-2021"];
 export const EUROPE_SOURCES = ["stoffel-2022", "brazdil-2023", "parker-2008", "degroot-2018"];

@@ -291,6 +291,32 @@ export default defineReferences([
     notes: "Used by the site developer for Mount Parker's location and eruption dates on the map and timeline.",
     eventIds: ["parker-1641"],
   },
+  {
+    id: "gvp-volcanoes-of-the-world",
+    type: "dataset",
+    status: "needs-verification",
+    authors: ["Global Volcanism Program"],
+    title: "Volcanoes of the world [Database]",
+    year: "n.d.",
+    publisher: "Smithsonian Institution",
+    url: "https://volcano.si.edu/",
+    accessed: "2026-12-08",
+    notes: "Cites the whole database, for the shared Komagatake/Parker overview. If the site's \"cite this\" line gives a version year, use it in place of n.d. here and in the overview text.",
+    eventIds: ["komagatake-1640", "parker-1641"],
+  },
+  {
+    id: "kaniewski-2025",
+    type: "article",
+    status: "needs-verification",
+    authors: ["Kaniewski, D.", "Marriner, N.", "Luce, F.", "Escarpe, M.", "Pourkerman, M.", "Otto, T."],
+    title: "A climate of conflict: How the Little Ice Age sparked rebellions and revolutions across Europe",
+    journal: "Global and Planetary Change",
+    year: 2025,
+    volumeIssuePages: "254, Article 105038",
+    doi: "10.1016/j.gloplacha.2025.105038",
+    notes: "Authors after Kaniewski and Marriner are taken from the DOI record (Crossref); check them against the first page of the PDF.",
+    eventIds: ["komagatake-1640", "parker-1641"],
+  },
 
   // ================================================================ Laki, 1783
   {

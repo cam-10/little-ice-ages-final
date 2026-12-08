@@ -5,7 +5,7 @@
 These rules apply to all design work on this site.
 
 - This is a visual/design pass only. Never change, reword, fix typos in, shorten, or "improve" any student-written text: blurbs, overviews, glossary definitions, How to Use outlines, headings written by the group. Keep the known glossary typos ("Explositivity", etc.) as they are.
-- Never add, invent, or fill in content. Placeholders (About page, intro video, How to Use outlines, Laki blurbs, Parker/Komagatake overview) stay as placeholders.
+- Never add, invent, or fill in content. Placeholders (About page, intro video, How to Use outlines) stay as placeholders until the group supplies the text.
 - Never touch data, citations, the Sources page entries, or the glossary sources.
 - Keep:
   - the single serif font stack (Cambria Math, Cambria, Georgia);
