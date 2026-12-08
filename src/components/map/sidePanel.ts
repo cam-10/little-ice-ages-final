@@ -5,4 +5,4 @@
  * bottom of the screen (over the page, not squeezed inside the map).
  */
 export const sidePanelClass =
-  "animate-fade-in pointer-events-auto fixed inset-x-0 bottom-0 z-[80] flex max-h-[72vh] flex-col rounded-t-2xl border border-paper-3 bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.12)] md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:z-20 md:max-h-none md:w-[380px] md:rounded-2xl md:pb-0 md:shadow-lg";
+  "animate-fade-in pointer-events-auto fixed inset-x-0 bottom-0 z-[80] flex max-h-[72vh] flex-col rounded-t-2xl border border-paper-3 bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.12)] md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:z-20 md:max-h-none md:w-[380px] xl:w-[440px] md:rounded-2xl md:pb-0 md:shadow-lg";

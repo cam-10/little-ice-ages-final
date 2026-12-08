@@ -75,9 +75,9 @@ export function MapStage() {
 
   return (
     <div>
-      {/* On desktop the map takes about three-quarters of the screen; the timeline and graphs follow just below.
+      {/* On desktop the map leaves room below it for the timeline and the first graph on the first screen.
           On phones the box is shorter, since the whole world is only about half as tall as it is wide. */}
-      <div className="relative h-[clamp(300px,82vw,520px)] w-full md:h-[74vh] md:min-h-[520px] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
+      <div className="relative h-[clamp(300px,82vw,520px)] w-full md:h-[clamp(400px,calc(100vh-480px),680px)] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
         <Suspense fallback={<MapLoading cover />}>
           <ArcGISMapCanvas
             key={mapAttempt}
@@ -126,8 +126,9 @@ export function MapStage() {
           <VolcanoOverviewCard onReadMore={onReadMore} collapsed={cardCollapsed} />
         </div>
 
-        {/* Map key, bottom-left above the attribution */}
-        <div className="pointer-events-none absolute bottom-7 left-3 z-10 hidden sm:block">
+        {/* Map key above the attribution: bottom-left beside a selected eruption's short card; bottom-right on desktop
+            while the taller list of all volcanoes fills the left side. */}
+        <div className={`pointer-events-none absolute bottom-7 z-10 hidden sm:block ${selectedEvent ? "left-3" : "left-3 md:right-3 md:left-auto"}`}>
           <MapLegend />
         </div>
 

@@ -5,7 +5,7 @@ import type { VolcanicEvent } from "../../types/event";
 import { eventTime, nearestEvent } from "../../lib/events";
 import { clampDomain, zoomDomain } from "../../lib/data/timeSeries";
 import { useElementWidth } from "../../hooks/useElementWidth";
-import { ChartPanel } from "./ChartPanel";
+import { ChartPanel, eventsNear } from "./ChartPanel";
 import { CHART_COLORS, CHART_MARGIN } from "./chartLayout";
 
 const DRAG_THRESHOLD_PX = 6;
@@ -49,6 +49,22 @@ export function SyncedCharts({
     return x.invert(px);
   };
 
+  /**
+   * The pointer cursor snaps onto a sulfur bar it is within a few pixels of, so
+   * every graph's readout and the year on the axis name that bar's year (one
+   * year for the whole cursor, not the pointer's year on some graphs and the
+   * bar's on another).
+   */
+  const snapToBar = (t: number) => {
+    for (const d of datasets) {
+      if (d.config.chartType !== "events" || d.status !== "ready") continue;
+      const near = eventsNear(d, x, t);
+      if (near.length) return near[0].t;
+    }
+    // Otherwise a whole year, so the year on the axis and every graph's readout agree.
+    return Math.round(t);
+  };
+
   const fromControl = (e: PointerEvent) => !!(e.target as HTMLElement).closest("button, a, [role=note]");
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -61,8 +77,8 @@ export function SyncedCharts({
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (fromControl(e) && !drag.current) return;
     const t = timeAt(e.clientX);
-    setHoverT(t);
     const d = drag.current;
+    setHoverT(d?.moved ? t : snapToBar(t));
     if (d) {
       if (Math.abs(e.clientX - d.startX) > DRAG_THRESHOLD_PX) d.moved = true;
       if (d.moved) setBrush([d.startT, t]);

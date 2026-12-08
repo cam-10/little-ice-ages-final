@@ -13,9 +13,12 @@ export interface MapApi {
   focusSelected: () => void;
 }
 
+/** Width of the side panel (overview / regional blurb) on desktop; see sidePanel.ts. */
+const sidePanelWidth = () => (window.matchMedia("(min-width: 1280px)").matches ? 440 : 380);
+
 /**
  * How much of each edge of the map is hidden while a regional blurb is open
- * (sizes from MapStage and sidePanel.ts). Desktop: the 380px side panel on the
+ * (sizes from MapStage and sidePanel.ts). Desktop: the side panel (380 or 440px) on the
  * right, the zoom buttons on the left and, when there is room, the 290px
  * overview card beside them. Small screens: the bottom sheet (up to 64% high).
  */
@@ -23,7 +26,7 @@ function coveredEdges(el: HTMLElement | null) {
   const width = el?.clientWidth ?? 0;
   const height = el?.clientHeight ?? 0;
   if (window.matchMedia("(min-width: 768px)").matches) {
-    const right = 380 + 12;
+    const right = sidePanelWidth() + 12;
     const withCard = 60 + 290 + 12;
     const left = width - right - withCard >= 260 ? withCard : 56;
     return { top: 0, right, bottom: 24, left };
@@ -45,7 +48,7 @@ function fitInsets(el: HTMLElement | null, sidePanelOpen: boolean) {
   const width = el?.clientWidth ?? 0;
   if (window.matchMedia("(min-width: 768px)").matches) {
     const withCard = 60 + 290 + 12;
-    const right = sidePanelOpen ? 380 + 12 : 16;
+    const right = sidePanelOpen ? sidePanelWidth() + 12 : 16;
     return { top: 12, right, bottom: 40, left: width - withCard - right >= 360 ? withCard : 56 };
   }
   return { top: 8, right: 8, bottom: 8, left: 52 };

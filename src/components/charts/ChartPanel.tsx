@@ -9,23 +9,23 @@ import { eventTime } from "../../lib/events";
 import { InfoPopover } from "../ui/InfoPopover";
 import { ClassificationBadge } from "../ui/Badges";
 import { SourceList } from "../references/SourceList";
-import { CHART_COLORS, CHART_MARGIN, PANEL_HEIGHT, PLOT_BOTTOM, PLOT_TOP, formatTime, formatValue, plotWidth, tickFormatter } from "./chartLayout";
+import { CHART_COLORS, CHART_MARGIN, formatTime, formatValue, panelGeometry, plotWidth, tickFormatter, type PanelGeometry } from "./chartLayout";
 
 /** For "events" datasets: the rows within a few pixels of the cursor, largest first. */
-function eventsNear(dataset: LoadedDataset, x: ScaleLinear<number, number>, t: number): DataPoint[] {
+export function eventsNear(dataset: LoadedDataset, x: ScaleLinear<number, number>, t: number): DataPoint[] {
   const pxPerYear = Math.abs(x(1) - x(0)) || 1;
   const tol = Math.max(0.5, 4 / pxPerYear);
   return dataset.points.filter((p) => p.value !== null && Math.abs(p.t - t) <= tol).sort((a, b) => (b.value as number) - (a.value as number));
 }
 
-function yScaleFor(dataset: LoadedDataset, x: ScaleLinear<number, number>) {
+function yScaleFor(dataset: LoadedDataset, x: ScaleLinear<number, number>, g: PanelGeometry) {
   const [d0, d1] = x.domain() as [number, number];
   const visible = visibleSlice(dataset.points, d0, d1);
   const fitted = valueExtent(visible, dataset.config.referenceValue);
   const yDomain: [number, number] =
     dataset.config.yDomain ??
     (dataset.config.chartType === "events" ? [0, Math.max(1, ...visible.filter((p) => p.t >= d0 && p.t <= d1).map((p) => p.value ?? 0)) * 1.05] : fitted ?? [0, 1]);
-  return { visible, y: scaleLinear().domain(yDomain).range([PLOT_BOTTOM, PLOT_TOP]).nice(3) };
+  return { visible, y: scaleLinear().domain(yDomain).range([g.bottom, g.top]).nice(g.ticks + 1) };
 }
 
 /** The static part of a panel (line, band, gridlines, event lines). Memoised so hovering does not redraw it. */
@@ -44,8 +44,11 @@ const PanelBody = memo(function PanelBody({
   selected: VolcanicEvent | null;
   clipId: string;
 }) {
-  const { visible, y } = useMemo(() => yScaleFor(dataset, x), [dataset, x]);
-  const yTicks = y.ticks(2);
+  const g = panelGeometry(width);
+  const PLOT_TOP = g.top;
+  const PLOT_BOTTOM = g.bottom;
+  const { visible, y } = useMemo(() => yScaleFor(dataset, x, panelGeometry(width)), [dataset, x, width]);
+  const yTicks = y.ticks(g.ticks);
   const fmt = tickFormatter(yTicks);
   const runs = continuousRuns(visible);
   const lineGen = line<DataPoint>()
@@ -61,12 +64,14 @@ const PanelBody = memo(function PanelBody({
   const win = selected?.chartWindow;
   const ref = dataset.config.referenceValue;
   const isEvents = dataset.config.chartType === "events";
+  // The baseline label sits at the right end of its line, or at the left end when the selected eruption's line would cross it.
+  const labelOnLeft = selT !== null && x(selT) > right - 130 && x(selT) <= right;
 
   return (
     <g>
       <defs>
         <clipPath id={clipId}>
-          <rect x={CHART_MARGIN.left} y={0} width={plotWidth(width)} height={PANEL_HEIGHT} />
+          <rect x={CHART_MARGIN.left} y={0} width={plotWidth(width)} height={g.height} />
         </clipPath>
       </defs>
       {yTicks.map((t) => (
@@ -82,10 +87,10 @@ const PanelBody = memo(function PanelBody({
           <line x1={CHART_MARGIN.left} x2={right} y1={y(ref)} y2={y(ref)} stroke={CHART_COLORS.axis} strokeDasharray="3 3" />
           {dataset.config.referenceLabel && (
             <text
-              x={right - 4}
+              x={labelOnLeft ? CHART_MARGIN.left + 4 : right - 4}
               y={y(ref)}
               dy="-0.4em"
-              textAnchor="end"
+              textAnchor={labelOnLeft ? "start" : "end"}
               fontSize={10.5}
               fill={CHART_COLORS.label}
               stroke={CHART_COLORS.surface}
@@ -182,6 +187,7 @@ export function ChartPanel({
   zoomed?: boolean;
 }) {
   const c = dataset.config;
+  const g = panelGeometry(width);
   // The readout sits beside the cursor, flipping to its left on the right part of the plot.
   const hoverX = hoverT !== null ? x(hoverT) : 0;
   const flip = hoverX > CHART_MARGIN.left + plotWidth(width) * 0.6;
@@ -217,12 +223,12 @@ export function ChartPanel({
       </div>
 
       {dataset.status === "loading" && (
-        <div className="flex items-center gap-2 text-[12px] text-text-faint" style={{ height: PANEL_HEIGHT, paddingLeft: CHART_MARGIN.left }} role="status">
+        <div className="flex items-center gap-2 text-[12px] text-text-faint" style={{ height: g.height, paddingLeft: CHART_MARGIN.left }} role="status">
           <Loader2 size={13} className="animate-spin" aria-hidden /> Loading…
         </div>
       )}
       {dataset.status === "error" && (
-        <div role="alert" className="flex items-center text-[12px] text-warn" style={{ height: PANEL_HEIGHT, paddingLeft: CHART_MARGIN.left }}>
+        <div role="alert" className="flex items-center text-[12px] text-warn" style={{ height: g.height, paddingLeft: CHART_MARGIN.left }}>
           <AlertTriangle size={13} className="mr-1.5 shrink-0" aria-hidden />
           {dataset.issues[0] ?? "This dataset could not be loaded."}
         </div>
@@ -232,7 +238,7 @@ export function ChartPanel({
         {/* --ink is the dataset's colour; .chart-series lightens it in dark mode (src/styles/index.css) so the lines stay clear. */}
         <svg
           width={width}
-          height={PANEL_HEIGHT}
+          height={g.height}
           role="img"
           aria-label={summary}
           className="chart-series block overflow-visible"
@@ -243,13 +249,13 @@ export function ChartPanel({
             <rect
               x={x(Math.min(...brush))}
               width={Math.abs(x(brush[1]) - x(brush[0]))}
-              y={PLOT_TOP - 3}
-              height={PLOT_BOTTOM - PLOT_TOP + 6}
+              y={g.top - 3}
+              height={g.bottom - g.top + 6}
               fill="rgba(79,127,174,0.10)"
               stroke="rgba(79,127,174,0.45)"
             />
           )}
-          {showReadout && hoverT !== null && <HoverMarker dataset={dataset} x={x} hoverT={hoverT} />}
+          {showReadout && hoverT !== null && <HoverMarker dataset={dataset} x={x} hoverT={hoverT} g={g} />}
         </svg>
         {showReadout && (
           <div
@@ -265,8 +271,9 @@ export function ChartPanel({
   );
 }
 
-function HoverMarker({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleLinear<number, number>; hoverT: number }) {
-  const { y } = yScaleFor(dataset, x);
+function HoverMarker({ dataset, x, hoverT, g }: { dataset: LoadedDataset; x: ScaleLinear<number, number>; hoverT: number; g: PanelGeometry }) {
+  const { y } = yScaleFor(dataset, x, g);
+  const { top: PLOT_TOP, bottom: PLOT_BOTTOM } = g;
   const isEvents = dataset.config.chartType === "events";
   const s = isEvents ? null : sampleAt(dataset.points, hoverT);
   const ev = isEvents ? eventsNear(dataset, x, hoverT)[0] : undefined;

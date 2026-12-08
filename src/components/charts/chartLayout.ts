@@ -4,10 +4,21 @@
  * axes line up exactly regardless of y-axis label length.
  */
 export const CHART_MARGIN = { left: 56, right: 16 };
-/** Short panels: the graphs are for seeing trends line up with eruptions, not for reading exact values. */
-export const PANEL_HEIGHT = 84;
-export const PLOT_TOP = 6;
-export const PLOT_BOTTOM = 76;
+/**
+ * Short panels: the graphs are for seeing trends line up with eruptions, not for
+ * reading exact values. On wide screens a 84px strip becomes a thin ribbon, so the
+ * panels grow a little there (and get a third gridline).
+ */
+export interface PanelGeometry {
+  height: number;
+  top: number;
+  bottom: number;
+  ticks: number;
+}
+export function panelGeometry(width: number): PanelGeometry {
+  if (width >= 900) return { height: 112, top: 6, bottom: 104, ticks: 3 };
+  return { height: 84, top: 6, bottom: 76, ticks: 2 };
+}
 
 /** Muted chart colours and neutral greys — CSS variables, so they follow light/dark mode (src/styles/index.css). */
 export const CHART_COLORS = {
