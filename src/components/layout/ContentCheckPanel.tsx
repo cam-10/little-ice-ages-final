@@ -13,6 +13,7 @@ export function ContentCheckPanel() {
   if (!enabled) return null;
   const errors = contentIssues.filter((i) => i.level === "error").length;
   const warnings = contentIssues.length - errors;
+  const summary = `Content check: ${errors ? `${errors} errors` : warnings ? `${warnings} warnings` : "OK"}`;
 
   // Bottom-right, clear of the map key and the map attribution in the bottom-left.
   return (
@@ -46,14 +47,18 @@ export function ContentCheckPanel() {
           </div>
         </div>
       ) : (
+        // A small icon-and-count pill, so it covers as little of the page as possible; the full wording is its label and tooltip.
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={`inline-flex items-center gap-1.5 rounded-full border bg-surface px-3 py-1.5 text-[12px] font-medium shadow-sm ${
+          aria-label={summary}
+          title={summary}
+          className={`inline-flex items-center gap-1 rounded-full border bg-surface px-2 py-1 text-[12px] font-semibold tabular-nums opacity-80 shadow-sm transition-opacity hover:opacity-100 focus-visible:opacity-100 ${
             errors ? "border-lava text-lava-ink" : warnings ? "border-amber/50 text-amber-ink" : "border-sage/50 text-sage-ink"
           }`}
         >
-          <ClipboardCheck size={14} aria-hidden /> Content check: {errors ? `${errors} errors` : warnings ? `${warnings} warnings` : "OK"}
+          <ClipboardCheck size={14} aria-hidden />
+          {errors || warnings ? <span aria-hidden>{errors || warnings}</span> : null}
         </button>
       )}
     </div>

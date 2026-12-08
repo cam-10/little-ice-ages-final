@@ -84,8 +84,8 @@ export default function ReferencesPage() {
           Showing {filtered.length} of {references.length} sources.
         </p>
 
-        {/* One reading column (about 75 characters per line in the citations) rather than the full page width. */}
-        <div className="mt-4 max-w-4xl space-y-10">
+        {/* One reading column, only as wide as the citations need (about 62 characters a line), so the cards carry no empty right half. */}
+        <div className="mt-4 max-w-[38rem] space-y-10">
           {grouped.map((g) => (
             <section key={g.type} aria-labelledby={`type-${g.type}`}>
               <h2 id={`type-${g.type}`} className="mb-3 text-2xl">
@@ -98,7 +98,22 @@ export default function ReferencesPage() {
               </div>
             </section>
           ))}
-          {!grouped.length && <p className="text-text-muted">No sources match these filters.</p>}
+          {!grouped.length && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="text-text-muted">No sources match these filters.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setType("all");
+                  setEventId("all");
+                }}
+                className="touch-target inline-flex h-9 items-center rounded-full border border-paper-3 bg-surface px-4 text-[14px] font-medium text-text hover:bg-paper-2"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
