@@ -283,10 +283,11 @@ describe("Regional-impact dots", () => {
   it("Laki's dots sit on Laki and open their written blurbs, with no empty notice", async () => {
     const laki = events.find((e) => e.id === "laki-1783")!;
     const expected: [string, string, number, RegExp, string[]][] = [
-      ["laki-southern-iceland", "Southern Iceland", 63.85, /^In Iceland, where the Laki eruption took place/, ["kleemann-2023"]],
-      ["laki-england", "England", 52.5, /^The volcanic fog reached England around the 21st of June 1783/, ["grattan-2005", "wieners-halfdanarson-2024", "dawson-2021", "witham-oppenheimer-2004"]],
+      ["laki-southern-iceland", "Southern Iceland", 63.85, /^In Iceland, where the Laki eruption took place/, ["kleemann-2023", "wieners-2020"]],
+      ["laki-england", "England", 52.5, /^The volcanic fog reached England around the 21st of June 1783/, ["grattan-2005", "grattan-pyatt-1994", "wieners-halfdanarson-2024", "dawson-2021", "witham-oppenheimer-2004"]],
       ["laki-france", "France", 48.86, /^In France, the effects of the eruption began around the 14th of June 1783/, ["grattan-2005", "wieners-halfdanarson-2024", "kleemann-2023"]],
       ["laki-egypt", "Egypt", 30.04, /^In the broader Northern Hemisphere, climate models suggested/, ["oman-2006", "volney-1788"]],
+      ["laki-northwest-alaska", "Northwest Alaska", 67.5, /^Tree ring data in Alaska demonstrates a particularly cold summer anomaly in 1783/, ["jacoby-1999", "oman-2006", "kleemann-2023"]],
     ];
     expect(laki.regionalImpacts.map((r) => r.id)).toEqual(expected.map(([id]) => id));
     renderExplorer("/explorer?event=laki-1783");
