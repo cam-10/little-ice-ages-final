@@ -10,7 +10,6 @@ import type Layer from "@arcgis/core/layers/Layer.js";
 import Graphic from "@arcgis/core/Graphic.js";
 import Point from "@arcgis/core/geometry/Point.js";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol.js";
-import TextSymbol from "@arcgis/core/symbols/TextSymbol.js";
 import UniqueValueRenderer from "@arcgis/core/renderers/UniqueValueRenderer.js";
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils.js";
 import type { VolcanicEvent } from "../../types/event";
@@ -19,7 +18,7 @@ import { configureArcGIS } from "./setup";
 import { createLayer, LayerConfigError } from "./layerFactory";
 import { layerPresentation } from "./layerConfig";
 import { createEqualEarthBasemap, type BasemapSettings } from "./basemap";
-import { ensureProjection, MAP_FONT, scaleForZoom, toViewPoint, VIEW_SR, worldExtent } from "./projection";
+import { ensureProjection, scaleForZoom, toViewPoint, VIEW_SR, worldExtent } from "./projection";
 
 export interface MapCallbacks {
   onSelectEvent: (eventId: string) => void;
@@ -78,6 +77,17 @@ export class ExplorerMapController {
   private currentImpacts: VolcanicEvent["regionalImpacts"] = [];
   private currentVolcano: { longitude: number; latitude: number } | null = null;
   private volcanoPositions: { eventId: string; longitude: number; latitude: number }[] = [];
+  /**
+   * Volcano names are HTML text over the map (not map graphics), so they use the
+   * site's own typeface. With nothing selected only the hovered volcano is named
+   * (the list beside the map names them all); with an eruption selected, its name
+   * stays shown.
+   */
+  private labelHost: HTMLElement | null = null;
+  private labels = new Map<string, { el: HTMLSpanElement; point: Point }>();
+  private selectedId: string | null = null;
+  private hoveredId: string | null = null;
+  private labelFrame = 0;
   /** Created layers by config id. Kept while the controller lives so revisiting an event is instant. */
   private cache = new Map<string, Layer>();
   private inFlight = new Map<string, AbortController>();
@@ -145,6 +155,9 @@ export class ExplorerMapController {
             const hit = await this.view.hitTest(e, { include: this.markerLayers() });
             const near = this.markersNear(e.x, e.y);
             const over = hit.results.length > 0 || near.impacts.length > 0 || near.volcanoes.length > 0;
+            const hitVolcano = hit.results.find((r) => r.type === "graphic" && r.graphic.layer === this.volcanoLayer);
+            const hitId = hitVolcano?.type === "graphic" ? (hitVolcano.graphic.attributes?.eventId as string | undefined) : undefined;
+            this.setHovered(near.volcanoes[0]?.eventId ?? hitId ?? null);
             const container = this.view.container as HTMLElement | null;
             if (container) container.style.cursor = over ? "pointer" : "";
           } catch {
@@ -152,6 +165,12 @@ export class ExplorerMapController {
           }
         });
       }),
+      this.view.on("pointer-leave", () => this.setHovered(null)),
+      // Keep the HTML names on their volcanoes while the map pans, zooms or resizes.
+      reactiveUtils.watch(
+        () => [this.view.center?.x, this.view.center?.y, this.view.scale, this.view.width, this.view.height],
+        () => this.scheduleLabels(),
+      ),
     );
   }
 
@@ -198,7 +217,17 @@ export class ExplorerMapController {
     const volcanic = this.groups.get("volcanic")!.visible;
     return {
       impacts: social ? [...this.currentImpacts].filter((h) => near(h.longitude, h.latitude, this.dotOffset(h))) : [],
-      volcanoes: volcanic ? this.volcanoPositions.filter((v) => near(v.longitude, v.latitude)) : [],
+      // Nearest first, so Samalas and Tambora (close together at world zoom) each answer to their own triangle.
+      volcanoes: volcanic
+        ? this.volcanoPositions
+            .filter((v) => near(v.longitude, v.latitude))
+            .map((v) => {
+              const p = this.view.toScreen(toViewPoint(v.longitude, v.latitude));
+              return { v, d: p ? Math.hypot(p.x - x, p.y - y) : Infinity };
+            })
+            .sort((a, b) => a.d - b.d)
+            .map((o) => o.v)
+        : [],
     };
   }
 
@@ -249,17 +278,8 @@ export class ExplorerMapController {
     const shown = selectedId ? events.filter((e) => e.id === selectedId) : events;
     this.volcanoPositions = shown.map((e) => ({ eventId: e.id, longitude: e.location.longitude, latitude: e.location.latitude }));
     const graphics: Graphic[] = [];
-    // Volcanoes close together (e.g. Samalas and Tambora) get labels on opposite sides so they don't overlap.
-    const labelSide = (e: VolcanicEvent): "above" | "left" | "right" => {
-      const neighbour = shown.find(
-        (o) => o.id !== e.id && Math.abs(o.location.longitude - e.location.longitude) < 8 && Math.abs(o.location.latitude - e.location.latitude) < 6,
-      );
-      if (!neighbour) return "above";
-      return e.location.longitude < neighbour.location.longitude ? "left" : "right";
-    };
     for (const e of shown) {
       const selected = e.id === selectedId;
-      const side = labelSide(e);
       const geometry = toViewPoint(e.location.longitude, e.location.latitude);
       const attributes = { eventId: e.id, name: e.name };
       if (selected) {
@@ -282,23 +302,90 @@ export class ExplorerMapController {
             outline: { color: COLORS.white, width: 1.5 },
           }),
         }),
-        new Graphic({
-          geometry,
-          attributes,
-          symbol: new TextSymbol({
-            text: `${e.shortName ?? e.name} ${e.year}`,
-            color: COLORS.text,
-            haloColor: COLORS.white,
-            haloSize: 1.5,
-            ...(side === "above"
-              ? { yoffset: selected ? -22 : -19 }
-              : { xoffset: side === "left" ? -11 : 11, yoffset: -3, horizontalAlignment: side === "left" ? ("right" as const) : ("left" as const) }),
-            font: { size: selected ? 11 : 10, weight: "bold", family: MAP_FONT },
-          }),
-        }),
       );
     }
     this.volcanoLayer.addMany(graphics);
+    this.selectedId = selectedId;
+    this.buildLabels(events);
+  }
+
+  /** The element the volcano names are drawn into (laid over the map, the same size). */
+  setLabelHost(host: HTMLElement | null) {
+    this.labelHost = host;
+    this.labels.clear();
+    host?.replaceChildren();
+  }
+
+  private buildLabels(events: VolcanicEvent[]) {
+    const host = this.labelHost;
+    if (!host) return;
+    host.replaceChildren();
+    this.labels.clear();
+    for (const e of events) {
+      const el = document.createElement("span");
+      el.className = "map-label";
+      el.dataset.shown = "false";
+      el.textContent = `${e.shortName ?? e.name} ${e.year}`;
+      host.appendChild(el);
+      this.labels.set(e.id, { el, point: toViewPoint(e.location.longitude, e.location.latitude) });
+    }
+    this.positionLabels();
+  }
+
+  private setHovered(id: string | null) {
+    if (id === this.hoveredId) return;
+    this.hoveredId = id;
+    this.positionLabels();
+  }
+
+  private scheduleLabels() {
+    if (this.labelFrame || this.destroyed) return;
+    this.labelFrame = requestAnimationFrame(() => {
+      this.labelFrame = 0;
+      if (!this.destroyed) this.positionLabels();
+    });
+  }
+
+  /** Gap in pixels between a volcano and the bottom of its name (clears the selection ring). */
+  private labelGap(id: string) {
+    return id === this.selectedId ? 19 : 11;
+  }
+
+  /** Places each shown name centred above its volcano, nudged sideways to stay inside the map. */
+  private positionLabels() {
+    if (this.destroyed) return;
+    const { width, height } = this.view;
+    for (const [id, { el, point }] of this.labels) {
+      const shown = this.selectedId ? id === this.selectedId : id === this.hoveredId;
+      const s = shown && this.projectionReady ? this.view.toScreen(point) : null;
+      if (!s || s.x < 0 || s.y < 0 || s.x > width || s.y > height) {
+        el.dataset.shown = "false";
+        continue;
+      }
+      el.dataset.shown = "true";
+      el.classList.toggle("map-label--selected", id === this.selectedId);
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const x = Math.min(Math.max(4, s.x - w / 2), Math.max(4, width - w - 4));
+      const y = Math.max(4, s.y - this.labelGap(id) - h);
+      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    }
+  }
+
+  /**
+   * Room each point needs on screen, in pixels: the selected volcano keeps space
+   * for its name above it and its selection ring; a regional dot only needs its own size.
+   */
+  private fitPadding(event: VolcanicEvent) {
+    const label = this.labels.get(event.id)?.el;
+    const labelW = label?.offsetWidth || 110;
+    const labelH = label?.offsetHeight || 18;
+    // Generous room around the volcano so it reads as the subject, not a point on the edge.
+    const half = Math.max(72, labelW / 2 + 28);
+    return {
+      volcano: { left: half, right: half, top: this.labelGap(event.id) + labelH + 28, bottom: 56 },
+      dot: { left: 18, right: 18, top: 18, bottom: 18 },
+    };
   }
 
   /** Replaces the regional-impact dots with the selected event's dots (none when nothing is selected). */
@@ -394,30 +481,51 @@ export class ExplorerMapController {
   }
 
   /**
-   * Centre and scale that fit the volcano and every one of its regional dots
-   * inside the part of the map not covered by the overview card. Never zooms
-   * in closer than the event's own mapZoom, nor out past the whole world.
+   * Centre and scale that fit the volcano, its name and every one of its
+   * regional dots inside the part of the map not covered by the overview card
+   * or side panel. The volcano keeps room for its name, so it is never left
+   * clipped at an edge. Never zooms in closer than the event's own mapZoom,
+   * nor out past the whole world.
    */
   private fitEventTarget(event: VolcanicEvent) {
-    const closest = scaleForZoom(event.mapZoom ?? 4);
-    const pts = [event.location, ...event.regionalImpacts].map((p) => toViewPoint(p.longitude, p.latitude));
-    const xs = pts.map((p) => p.x);
-    const ys = pts.map((p) => p.y);
-    const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const pad = this.fitPadding(event);
+    const items = [
+      { p: toViewPoint(event.location.longitude, event.location.latitude), q: pad.volcano },
+      ...event.regionalImpacts.map((h) => ({ p: toViewPoint(h.longitude, h.latitude), q: pad.dot })),
+    ];
     const { width, height } = this.view;
-    const pad = 40; // keeps dots and their labels off the very edge
     const inset = this.fitInsets;
-    const freeW = Math.max(120, width - inset.left - inset.right - 2 * pad);
-    const freeH = Math.max(120, height - inset.top - inset.bottom - 2 * pad);
+    const margin = 12;
+    const freeW = Math.max(120, width - inset.left - inset.right - 2 * margin);
+    const freeH = Math.max(120, height - inset.top - inset.bottom - 2 * margin);
     const scalePerRes = this.view.scale / this.view.resolution;
-    const fitScale = Math.max((maxX - minX) / freeW, (maxY - minY) / freeH) * scalePerRes;
-    const scale = Math.min(MIN_SCALE, Math.max(closest, fitScale));
-    const res = scale / scalePerRes;
-    // Put the middle of the dots at the middle of the uncovered area (screen y runs down, map y runs up).
+    // Screen box (pixels, y down) around every point plus the room it needs, at a given resolution.
+    const box = (res: number) => {
+      let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
+      for (const { p, q } of items) {
+        const x = p.x / res;
+        const y = -p.y / res;
+        l = Math.min(l, x - q.left);
+        r = Math.max(r, x + q.right);
+        t = Math.min(t, y - q.top);
+        b = Math.max(b, y + q.bottom);
+      }
+      return { l, r, t, b };
+    };
+    // Start at the closest allowed zoom and step out until everything fits.
+    const maxRes = MIN_SCALE / scalePerRes;
+    let res = Math.min(maxRes, scaleForZoom(event.mapZoom ?? 4) / scalePerRes);
+    for (let i = 0; i < 120 && res < maxRes; i++) {
+      const bx = box(res);
+      if (bx.r - bx.l <= freeW && bx.b - bx.t <= freeH) break;
+      res = Math.min(maxRes, res * 1.05);
+    }
+    const bx = box(res);
+    // Put the middle of that box at the middle of the uncovered area (screen y runs down, map y runs up).
     const offX = (inset.left - inset.right) / 2;
     const offY = (inset.top - inset.bottom) / 2;
-    const centre = new Point({ x: (minX + maxX) / 2 - offX * res, y: (minY + maxY) / 2 + offY * res, spatialReference: VIEW_SR });
-    return { target: centre, scale };
+    const target = new Point({ x: ((bx.l + bx.r) / 2 - offX) * res, y: -((bx.t + bx.b) / 2 - offY) * res, spatialReference: VIEW_SR });
+    return { target, scale: res * scalePerRes };
   }
 
   /** Refits to the event only if the volcano or one of its dots is off-screen or under an overlay. */
@@ -426,9 +534,12 @@ export class ExplorerMapController {
       if (this.destroyed) return;
       const { width, height } = this.view;
       const i = this.fitInsets;
-      const hidden = [event.location, ...event.regionalImpacts].some((p) => {
+      const pad = this.fitPadding(event);
+      const items = [{ p: event.location, q: pad.volcano }, ...event.regionalImpacts.map((h) => ({ p: h, q: pad.dot }))];
+      // Hidden = a point, or the room it needs (the volcano's name), is off-screen or under an overlay.
+      const hidden = items.some(({ p, q }) => {
         const s = this.view.toScreen(toViewPoint(p.longitude, p.latitude));
-        return !s || s.x < i.left + 12 || s.x > width - i.right - 12 || s.y < i.top + 12 || s.y > height - i.bottom - 12;
+        return !s || s.x - q.left < i.left || s.x + q.right > width - i.right || s.y - q.top < i.top || s.y + q.bottom > height - i.bottom;
       });
       if (hidden) void this.view.goTo(this.fitEventTarget(event), { animate: !prefersReducedMotion(), duration: 700, easing: "ease-in-out" }).catch(() => {});
     });
@@ -612,6 +723,8 @@ export class ExplorerMapController {
 
   destroy() {
     this.destroyed = true;
+    if (this.labelFrame) cancelAnimationFrame(this.labelFrame);
+    this.labelHost?.replaceChildren();
     for (const ctrl of this.inFlight.values()) ctrl.abort();
     this.inFlight.clear();
     for (const h of this.handles) h.remove();

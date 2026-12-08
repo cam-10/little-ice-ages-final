@@ -164,6 +164,37 @@ html.dark {
   font-size: 10px;
 }
 
+/* Volcano names over the map, in the site typeface. The map keeps its light land and
+   ocean in both themes, so the names keep dark ink with a white halo in both too. */
+.map-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2b2f36;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 2px #fff,
+    0 0 3px #fff,
+    0 0 4px #fff;
+  transition: opacity 140ms ease-out;
+}
+.map-label--selected {
+  font-size: 14px;
+}
+.map-label[data-shown="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-label {
+    transition: none;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

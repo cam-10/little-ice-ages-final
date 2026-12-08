@@ -69,6 +69,7 @@ export default function ArcGISMapCanvas({
   const { state, dispatch, events, selectedEvent } = useExplorer();
   const [theme] = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
+  const labelsRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<ExplorerMapController | null>(null);
   const firstShow = useRef(true);
   const latest = useRef({ state, selectedEvent, events });
@@ -96,6 +97,7 @@ export default function ArcGISMapCanvas({
       },
       { basemap: explorerSettings.basemap, categoryOrder: layerCategories.map((c) => ({ id: c.id, drawOrder: c.drawOrder })) },
     );
+    controller.setLabelHost(labelsRef.current);
     controllerRef.current = controller;
     firstShow.current = true;
     // Handy for debugging in the browser console during development.
@@ -191,6 +193,8 @@ export default function ArcGISMapCanvas({
             : "World map showing all volcanoes in the exhibit. Select one on the timeline below or click its marker."
         }
       />
+      {/* Volcano names, drawn as text in the site typeface by the map controller. The list beside the map names them for screen readers. */}
+      <div ref={labelsRef} aria-hidden className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" />
       <div
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 bottom-12 z-20 flex justify-center transition-opacity duration-300 ${wheelHint ? "opacity-100" : "opacity-0"}`}
