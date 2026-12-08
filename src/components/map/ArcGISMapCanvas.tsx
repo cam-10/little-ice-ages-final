@@ -6,6 +6,7 @@ import { ExplorerMapController, type LayerDisplayState } from "../../lib/arcgis/
 import { useExplorer } from "../../state/ExplorerContext";
 import { explorerSettings, globalLayers, layerCategories } from "../../content";
 import { useTheme } from "../../lib/theme";
+import { isStaleBuildError, reloadForNewVersion } from "../../lib/staleBuild";
 
 export interface MapApi {
   zoomBy: (delta: number) => void;
@@ -112,7 +113,11 @@ export default function ArcGISMapCanvas({
         onSelectEvent: (eventId) => dispatch({ type: "selectEvent", eventId }),
         onSelectRegion: (regionId) => dispatch({ type: "openRegion", regionId }),
         onLayerStatus: (layerId, status) => dispatch({ type: "setLayerStatus", layerId, status }),
-        onBasemapError,
+        // A missing code file means the site was updated after this page opened: reload instead.
+        onBasemapError: (message) => {
+          if (isStaleBuildError(message) && reloadForNewVersion()) return;
+          onBasemapError(message);
+        },
         onMapReady: onReady,
       },
       { basemap: explorerSettings.basemap, categoryOrder: layerCategories.map((c) => ({ id: c.id, drawOrder: c.drawOrder })) },
