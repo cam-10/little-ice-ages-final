@@ -57,7 +57,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
         <button
           type="button"
           onClick={() => dispatch({ type: "clearSelection" })}
-          className="inline-flex shrink-0 items-center gap-1 rounded px-1 text-text-muted hover:text-text"
+          className="touch-target inline-flex shrink-0 items-center gap-1 rounded px-1 text-text-muted hover:text-text"
         >
           <ArrowLeft size={12} aria-hidden /> All volcanoes
         </button>
@@ -76,7 +76,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       <button
         type="button"
         onClick={() => dispatch({ type: "clearSelection" })}
-        className="-ml-1 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
+        className="touch-target -ml-1 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
       >
         <ArrowLeft size={12} aria-hidden /> All volcanoes
       </button>
@@ -91,7 +91,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       ) : (
         <PlaceholderNote className="mt-2.5 text-[13px]">The volcano overview will be added by students.</PlaceholderNote>
       )}
-      <button type="button" onClick={onReadMore} className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-sky hover:underline">
+      <button type="button" onClick={onReadMore} className="touch-target mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-sky hover:underline">
         Read more <ArrowRight size={13} aria-hidden />
       </button>
     </article>

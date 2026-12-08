@@ -37,7 +37,7 @@ export function IconButton({ label, className = "", children, ...rest }: ButtonH
       type="button"
       aria-label={label}
       title={label}
-      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-paper-2 hover:text-text disabled:opacity-35 ${className}`}
+      className={`touch-target inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-paper-2 hover:text-text disabled:opacity-35 ${className}`}
       {...rest}
     >
       {children}

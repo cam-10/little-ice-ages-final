@@ -5,6 +5,7 @@ import { assetUrl } from "../../lib/assets";
 import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { sidePanelClass } from "../map/sidePanel";
+import { SheetGrip, useSheetSize } from "../map/SheetGrip";
 import { RichText } from "./RichText";
 
 function OverviewBlock({ title, body }: { title: string; body?: string }) {
@@ -28,6 +29,7 @@ function OverviewBlock({ title, body }: { title: string; body?: string }) {
 export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { selectedEvent: e, dispatch } = useExplorer();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const sheet = useSheetSize("full");
   const show = open && !!e;
 
   useEffect(() => {
@@ -47,7 +49,8 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
   const o = e.overview;
 
   return (
-    <aside aria-labelledby="overview-panel-title" className={sidePanelClass}>
+    <aside aria-labelledby="overview-panel-title" className={sidePanelClass} style={sheet.style} data-sheet>
+      <SheetGrip size={sheet.size} onChange={sheet.setSize} />
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
           <div className="eyebrow text-sage-ink">Volcano overview — the big picture</div>
@@ -65,7 +68,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
           type="button"
           onClick={onClose}
           aria-label="Close overview"
-          className="-mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
+          className="touch-target -mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
         >
           <X size={17} aria-hidden />
         </button>

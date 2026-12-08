@@ -42,7 +42,7 @@ export function ReferenceEntry({ reference: r }: { reference: Reference }) {
         {r.accessed && <> Accessed {r.accessed}.</>}
       </p>
       {link && (
-        <a href={link} target="_blank" rel="noreferrer" className="link mt-1 inline-flex items-center gap-1 text-[14px] break-all">
+        <a href={link} target="_blank" rel="noreferrer" className="link touch-target mt-1 inline-flex items-center gap-1 text-[14px] break-all">
           {r.doi ? `doi:${r.doi}` : link}
           <ExternalLink size={13} aria-hidden />
           <span className="sr-only">(opens in a new tab)</span>

@@ -76,8 +76,8 @@ export function MapStage() {
   return (
     <div>
       {/* On desktop the map leaves room below it for the timeline and the first graph on the first screen.
-          On phones the box is shorter, since the whole world is only about half as tall as it is wide. */}
-      <div className="relative h-[clamp(300px,82vw,520px)] w-full md:h-[clamp(400px,calc(100vh-480px),680px)] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
+          On phones the box is about the shape of the world map (half as tall as it is wide), so it has no empty bands. */}
+      <div className="relative h-[clamp(232px,62vw,520px)] w-full md:h-[clamp(400px,calc(100vh-480px),680px)] overflow-hidden rounded-2xl border border-paper-3 bg-paper-2">
         <Suspense fallback={<MapLoading cover />}>
           <ArcGISMapCanvas
             key={mapAttempt}

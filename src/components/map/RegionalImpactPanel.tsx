@@ -6,6 +6,7 @@ import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { RichText } from "../events/RichText";
 import { sidePanelClass } from "./sidePanel";
+import { SheetGrip, useSheetSize } from "./SheetGrip";
 
 /**
  * Written blurb for one regional-impact dot. Sits along the right edge of the
@@ -16,6 +17,7 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
   const { state, dispatch, selectedEvent } = useExplorer();
   const impact = selectedEvent?.regionalImpacts.find((r) => r.id === state.selectedRegionId) ?? null;
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const sheet = useSheetSize("half");
   const close = () => dispatch({ type: "closeRegion" });
 
   useEffect(() => {
@@ -37,14 +39,15 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
   const heading = impact.title || impact.locationName;
 
   return (
-    <aside aria-labelledby="impact-panel-title" className={sidePanelClass}>
+    <aside aria-labelledby="impact-panel-title" className={sidePanelClass} style={sheet.style} data-sheet>
+      <SheetGrip size={sheet.size} onChange={sheet.setSize} />
       <div className="flex items-start gap-2 px-5 pt-4 pb-2">
         <div className="min-w-0 flex-1">
           {/* "Close" leaves the blurb; this link goes back to the eruption's full overview. */}
           <button
             type="button"
             onClick={onBackToOverview}
-            className="-ml-1 mb-2 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
+            className="touch-target -ml-1 mb-2 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
           >
             <ArrowLeft size={12} aria-hidden /> Back to overview
           </button>
@@ -63,7 +66,7 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
           type="button"
           onClick={close}
           aria-label="Close regional impact"
-          className="-mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
+          className="touch-target -mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
         >
           <X size={17} aria-hidden />
         </button>

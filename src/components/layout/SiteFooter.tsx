@@ -13,7 +13,7 @@ export function SiteFooter() {
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1">
           {NAV_ITEMS.map((n) => (
-            <Link key={n.to} to={n.to} className="hover:text-text">
+            <Link key={n.to} to={n.to} className="touch-target hover:text-text">
               {n.label}
             </Link>
           ))}

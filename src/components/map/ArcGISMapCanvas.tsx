@@ -20,7 +20,7 @@ const sidePanelWidth = () => (window.matchMedia("(min-width: 1280px)").matches ?
  * How much of each edge of the map is hidden while a regional blurb is open
  * (sizes from MapStage and sidePanel.ts). Desktop: the side panel (380 or 440px) on the
  * right, the zoom buttons on the left and, when there is room, the 290px
- * overview card beside them. Small screens: the bottom sheet (up to 64% high).
+ * overview card beside them. Small screens: the bottom sheet.
  */
 function coveredEdges(el: HTMLElement | null) {
   const width = el?.clientWidth ?? 0;
@@ -31,12 +31,29 @@ function coveredEdges(el: HTMLElement | null) {
     const left = width - right - withCard >= 260 ? withCard : 56;
     return { top: 0, right, bottom: 24, left };
   }
-  // Phones: the blurb is a sheet fixed to the bottom of the screen, up to 72% of its height.
-  const rect = el?.getBoundingClientRect();
-  const sheetTop = window.innerHeight * 0.28;
+  // Phones: the blurb is a sheet fixed to the bottom of the screen (half or most of its height),
+  // and the page is scrolled so the map sits just under the site header (see scrollMapIntoView).
+  const sheetTop = document.querySelector("[data-sheet]")?.getBoundingClientRect().top ?? window.innerHeight * 0.28;
+  const mapBottom = headerBottom() + 8 + height;
   // Capped so a dot still lands in the strip of map left above the sheet.
-  const hidden = rect ? Math.min(height * 0.6, Math.max(0, rect.bottom - sheetTop)) : Math.round(height * 0.6);
+  const hidden = Math.min(height * 0.6, Math.max(0, mapBottom - sheetTop));
   return { top: 0, right: 0, bottom: hidden + 8, left: 52 };
+}
+
+/** Bottom edge of the sticky site header, in viewport pixels. */
+const headerBottom = () => document.querySelector("header.sticky")?.getBoundingClientRect().bottom ?? 0;
+
+/**
+ * Phones: when a regional blurb opens as a bottom sheet, scroll the page so the
+ * map sits just under the site header, above the sheet, with its dot in view.
+ */
+function scrollMapIntoView(el: HTMLElement | null) {
+  if (!el || window.matchMedia("(min-width: 768px)").matches) return;
+  const box = el.parentElement ?? el; // the map's rounded frame
+  const offset = box.getBoundingClientRect().top - headerBottom() - 8;
+  if (Math.abs(offset) < 4) return;
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollBy({ top: offset, behavior: smooth ? "smooth" : "auto" });
 }
 
 /**
@@ -170,7 +187,10 @@ export default function ArcGISMapCanvas({
   useEffect(() => {
     const controller = controllerRef.current;
     controller?.setSelectedImpact(state.selectedRegionId);
-    if (controller && state.selectedRegionId) controller.revealImpact(state.selectedRegionId, coveredEdges(containerRef.current));
+    if (controller && state.selectedRegionId) {
+      scrollMapIntoView(containerRef.current);
+      controller.revealImpact(state.selectedRegionId, coveredEdges(containerRef.current));
+    }
   }, [state.selectedRegionId, selectedEvent]);
 
   // Light/dark mode → colour around the globe follows the page background.

@@ -12,8 +12,10 @@ const LABEL_GAP = 10;
 const labelWidth = (e: VolcanicEvent, compact: boolean) => (compact ? 34 : 34 + (e.shortName ?? e.name).length * 6.6);
 /** Below this width (phones) the labels show the year only, so all six fit; the name stays in the button's label and tooltip. */
 const COMPACT_WIDTH = 560;
-/** Minimum distance between two markers, and the width of each marker's click target. */
+/** Minimum distance between two markers, and the narrowest click target a marker gets. */
 const DOT_GAP = 26;
+/** A marker with room on both sides gets a wider click target, up to this (a comfortable tap). */
+const MAX_HIT = 44;
 
 /**
  * Markers closer than `gap` (e.g. Komagatake 1640 and Parker 1641, about one
@@ -84,7 +86,10 @@ export function EventTimeline({
         center = rowEnd[row] + LABEL_GAP + w / 2;
       }
       rowEnd[row] = center + w / 2;
-      return { e, px, trueX: trueX[i], row, shift: center - px };
+      // As wide as the gap to the nearest neighbouring marker allows (never overlapping it), between DOT_GAP and MAX_HIT.
+      const room = Math.min(i > 0 ? px - dotX[i - 1] : Infinity, i < dotX.length - 1 ? dotX[i + 1] - px : Infinity);
+      const hit = Math.max(DOT_GAP, Math.min(MAX_HIT, room));
+      return { e, px, trueX: trueX[i], row, shift: center - px, hit };
     });
   }, [events, x, compact]);
 
@@ -111,91 +116,101 @@ export function EventTimeline({
     }
   };
 
-  const stepButton = "absolute top-[30px] inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text disabled:opacity-25";
+  const stepButton = "touch-target absolute top-[30px] inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text disabled:opacity-25";
+
+  const selectedEvent = selectedId ? events.find((ev) => ev.id === selectedId) : undefined;
 
   return (
-    <div ref={ref} className="relative h-[72px] select-none">
-      <button
-        type="button"
-        onClick={() => prev && select(prev.id)}
-        disabled={!prev}
-        aria-label={
-          prev ? `${selectedId ? "Previous" : "Latest eruption"}: ${prev.shortName ?? prev.name} ${prev.year}` : "Previous: none"
-        }
-        className={`${stepButton} left-2`}
-      >
-        <ChevronLeft size={16} aria-hidden />
-      </button>
-      <button
-        type="button"
-        onClick={() => next && select(next.id)}
-        disabled={!next}
-        aria-label={next ? `${selectedId ? "Next" : "Earliest eruption"}: ${next.shortName ?? next.name} ${next.year}` : "Next: none"}
-        className={`${stepButton} right-0`}
-      >
-        <ChevronRight size={16} aria-hidden />
-      </button>
+    <div>
+      <div ref={ref} className="relative h-[72px] select-none">
+        <button
+          type="button"
+          onClick={() => prev && select(prev.id)}
+          disabled={!prev}
+          aria-label={
+            prev ? `${selectedId ? "Previous" : "Latest eruption"}: ${prev.shortName ?? prev.name} ${prev.year}` : "Previous: none"
+          }
+          className={`${stepButton} left-2`}
+        >
+          <ChevronLeft size={16} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={() => next && select(next.id)}
+          disabled={!next}
+          aria-label={next ? `${selectedId ? "Next" : "Earliest eruption"}: ${next.shortName ?? next.name} ${next.year}` : "Next: none"}
+          className={`${stepButton} right-0`}
+        >
+          <ChevronRight size={16} aria-hidden />
+        </button>
 
-      <div role="radiogroup" aria-label="Volcanic eruptions" onKeyDown={onKey}>
-        <div className="absolute top-[43px] h-px bg-paper-3" style={{ left: CHART_MARGIN.left, right: CHART_MARGIN.right }} aria-hidden />
-        {zoomed && (
-          <div
-            className="absolute top-[38px] h-[11px] rounded-full bg-sky-tint"
-            style={{ left: x(chartDomain[0]), width: Math.max(4, x(chartDomain[1]) - x(chartDomain[0])) }}
-            title="Range shown in the charts"
-            aria-hidden
-          />
-        )}
-        {/* Where markers were fanned out, a small tick marks their true shared date on the line. */}
-        {placed
-          .filter((p) => Math.abs(p.px - p.trueX) > 1)
-          .map((p) => (
+        <div role="radiogroup" aria-label="Volcanic eruptions" onKeyDown={onKey}>
+          <div className="absolute top-[43px] h-px bg-paper-3" style={{ left: CHART_MARGIN.left, right: CHART_MARGIN.right }} aria-hidden />
+          {zoomed && (
             <div
-              key={`tick-${p.e.id}`}
-              className="absolute top-[38px] h-[11px] w-px -translate-x-1/2 bg-text-faint"
-              style={{ left: p.trueX }}
+              className="absolute top-[38px] h-[11px] rounded-full bg-sky-tint"
+              style={{ left: x(chartDomain[0]), width: Math.max(4, x(chartDomain[1]) - x(chartDomain[0])) }}
+              title="Range shown in the charts"
               aria-hidden
             />
-          ))}
-        {placed.map(({ e, px, row, shift }) => {
-          const selected = e.id === selectedId;
-          return (
-            <button
-              key={e.id}
-              ref={(el) => {
-                if (el) buttonRefs.current.set(e.id, el);
-                else buttonRefs.current.delete(e.id);
-              }}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              tabIndex={selected || (!selectedId && e.id === events[0]?.id) ? 0 : -1}
-              aria-label={`${e.name}, ${e.dateLabel ?? e.year}`}
-              title={`${e.name} — ${e.location.name}`}
-              onClick={() => select(e.id)}
-              className="group absolute top-0 h-full -translate-x-1/2"
-              // Narrow click target around the marker; the label (a child) stays clickable where it is drawn.
-              style={{ left: px, width: DOT_GAP }}
-            >
-              <span
-                className={`absolute left-1/2 -translate-x-1/2 text-center leading-tight whitespace-nowrap transition-colors ${
-                  row === 0 ? "top-[2px]" : "top-[52px]"
-                } ${selected ? "text-lava-ink" : "text-text-muted group-hover:text-text"}`}
-                style={shift ? { left: `calc(50% + ${shift}px)` } : undefined}
-              >
-                <span className="text-[13.5px] font-semibold tabular-nums">{e.year}</span>{" "}
-                {!compact && <span className={`text-[12.5px] ${selected ? "font-medium" : ""}`}>{e.shortName ?? e.name}</span>}
-              </span>
-              <span
-                className={`absolute top-[43.5px] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-all ${
-                  selected ? "h-4 w-4 border-white bg-lava shadow-[0_0_0_4px_rgba(196,103,62,0.18)]" : "h-2.5 w-2.5 border-white bg-[#b8b2a8] group-hover:bg-lava-soft"
-                }`}
+          )}
+          {/* Where markers were fanned out, a small tick marks their true shared date on the line. */}
+          {placed
+            .filter((p) => Math.abs(p.px - p.trueX) > 1)
+            .map((p) => (
+              <div
+                key={`tick-${p.e.id}`}
+                className="absolute top-[38px] h-[11px] w-px -translate-x-1/2 bg-text-faint"
+                style={{ left: p.trueX }}
                 aria-hidden
               />
-            </button>
-          );
-        })}
+            ))}
+          {placed.map(({ e, px, row, shift, hit }) => {
+            const selected = e.id === selectedId;
+            return (
+              <button
+                key={e.id}
+                ref={(el) => {
+                  if (el) buttonRefs.current.set(e.id, el);
+                  else buttonRefs.current.delete(e.id);
+                }}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                tabIndex={selected || (!selectedId && e.id === events[0]?.id) ? 0 : -1}
+                aria-label={`${e.name}, ${e.dateLabel ?? e.year}`}
+                title={`${e.name} — ${e.location.name}`}
+                onClick={() => select(e.id)}
+                className="group absolute top-0 h-full -translate-x-1/2"
+                // Narrow click target around the marker; the label (a child) stays clickable where it is drawn.
+                style={{ left: px, width: hit }}
+              >
+                <span
+                  className={`absolute left-1/2 -translate-x-1/2 text-center leading-tight whitespace-nowrap transition-colors ${
+                    row === 0 ? "top-[2px]" : "top-[52px]"
+                  } ${selected ? "text-lava-ink" : "text-text-muted group-hover:text-text"}`}
+                  style={shift ? { left: `calc(50% + ${shift}px)` } : undefined}
+                >
+                  <span className="text-[13.5px] font-semibold tabular-nums">{e.year}</span>{" "}
+                  {!compact && <span className={`text-[12.5px] ${selected ? "font-medium" : ""}`}>{e.shortName ?? e.name}</span>}
+                </span>
+                <span
+                  className={`absolute top-[43.5px] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-all ${
+                    selected ? "h-4 w-4 border-white bg-lava shadow-[0_0_0_4px_rgba(196,103,62,0.18)]" : "h-2.5 w-2.5 border-white bg-[#b8b2a8] group-hover:bg-lava-soft"
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            );
+          })}
+        </div>
       </div>
+      {/* Phones show years only on the line, so the selected eruption's name and year are repeated under it. */}
+      {compact && selectedEvent && (
+        <p className="-mt-0.5 pb-1 text-center text-[13px] text-lava-ink" aria-hidden>
+          <span className="font-semibold tabular-nums">{selectedEvent.year}</span> {selectedEvent.shortName ?? selectedEvent.name}
+        </p>
+      )}
     </div>
   );
 }

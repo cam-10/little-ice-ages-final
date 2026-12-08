@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { PageHeader } from "../components/layout/PageHeader";
 import { placeholderBox, placeholderText } from "../components/ui/Placeholder";
 
@@ -10,7 +11,7 @@ import { placeholderBox, placeholderText } from "../components/ui/Placeholder";
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <h2 id={`${id}-title`} className="mb-3 text-3xl">
+      <h2 id={`${id}-title`} className="mb-3 text-3xl text-balance">
         {title}
       </h2>
       <div className="prose-museum">{children}</div>
@@ -162,6 +163,23 @@ export default function MethodologyPage() {
             </ul>
           </div>
         </nav>
+
+        {/* Small screens: the same list of sections, folded under the page title. */}
+        <details className="group -mb-4 rounded-xl border border-paper-3 bg-surface lg:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <span className="eyebrow text-sage-ink">On this page</span>
+            <ChevronDown size={16} className="text-text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+          </summary>
+          <ul className="border-t border-paper-3 px-2 py-2 text-[15px]">
+            {SECTIONS.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="block rounded-md px-2 py-2.5 text-text-muted hover:bg-paper-2 hover:text-text">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
 
         <div className="max-w-3xl space-y-14">
           {SECTIONS.map((s) => (

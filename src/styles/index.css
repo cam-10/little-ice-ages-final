@@ -120,6 +120,21 @@ html.dark {
 }
 
 @layer components {
+  /* On touch screens, small controls get an invisible tap area of at least 44×44px around them; how they look is unchanged. */
+  .touch-target {
+    position: relative;
+  }
+  @media (pointer: coarse) {
+    .touch-target::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
   .container-wide {
     @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
   }
