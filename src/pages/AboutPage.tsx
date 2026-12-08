@@ -82,7 +82,7 @@ export default function AboutPage() {
                   </div>
                 )}
                 <div className="font-semibold">{c.name}</div>
-                <div className="text-[13.5px] text-text-muted">{c.role}</div>
+                {c.role && <div className="text-[13.5px] text-text-muted">{c.role}</div>}
                 {c.bio && <p className="mt-2 text-[13.5px]">{c.bio}</p>}
               </li>
             ))}

@@ -3,8 +3,8 @@ import type { LayerCategory } from "./mapLayer";
 export interface Contributor {
   id: string;
   name: string;
-  /** e.g. "Maps — ocean circulation" or "Video — New England". */
-  role: string;
+  /** Optional: what they worked on, e.g. "Maps — ocean circulation" or "Video — New England". */
+  role?: string;
   /** Optional short bio or note. */
   bio?: string;
   /** Optional photo path. */
