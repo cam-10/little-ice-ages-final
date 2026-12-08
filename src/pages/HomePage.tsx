@@ -40,12 +40,12 @@ export default function HomePage() {
       <section className="border-t border-paper-3">
         <div className="container-wide py-14">
           <h2 className="text-2xl">How it works</h2>
-          {/* A numbered sequence: on phones a list divided by hairlines; on wider screens the numbers sit on one shared line. */}
+          {/* A numbered sequence: on phones a list divided by hairlines; on wider screens each plain numeral sits on its hairline rule. */}
           <ol className="mt-4 grid divide-y divide-paper-3 sm:mt-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:divide-y-0 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.title} className="relative flex gap-4 py-4 sm:block sm:border-t sm:border-paper-3 sm:pt-7 sm:pb-0">
                 <span
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-paper-3 bg-paper font-serif text-[16px] font-semibold text-lava-ink tabular-nums sm:absolute sm:-top-4 sm:left-0"
+                  className="inline-flex h-8 w-6 shrink-0 items-center bg-paper font-serif text-[18px] font-semibold text-lava-ink tabular-nums sm:absolute sm:-top-4 sm:left-0 sm:w-auto sm:pr-2.5"
                   aria-hidden
                 >
                   {i + 1}
@@ -63,12 +63,13 @@ export default function HomePage() {
       <section className="border-t border-paper-3">
         <div className="container-wide py-14">
           <h2 className="text-2xl">Volcanoes covered in this project</h2>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {/* No boxes: each eruption sits under a hairline rule, like an entry in an atlas index. */}
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
             {events.map((e) => (
-              <li key={e.id}>
-                <Link to={`/explorer?event=${e.id}`} className="card group block h-full p-4 transition-colors hover:border-lava-soft">
+              <li key={e.id} className="border-t border-paper-3 pt-3">
+                <Link to={`/explorer?event=${e.id}`} className="group block h-full">
                   <div className="font-serif text-2xl font-semibold text-lava-ink tabular-nums">{e.year}</div>
-                  <div className="mt-1 text-[16px] font-semibold">{e.shortName ?? e.name}</div>
+                  <div className="mt-1 text-[16px] font-semibold decoration-1 underline-offset-2 group-hover:underline">{e.shortName ?? e.name}</div>
                   <div className="text-[13px] text-text-muted">{e.location.country ?? e.location.name}</div>
                   <div className="mt-3 inline-flex items-center gap-1 text-[13px] text-sky group-hover:gap-2">
                     Explore <ArrowRight size={13} aria-hidden />

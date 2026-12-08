@@ -19,7 +19,7 @@ export function ReferenceStatusTag({ status }: { status: Reference["status"] }) 
 export function ReferenceEntry({ reference: r }: { reference: Reference }) {
   const link = referenceLink(r);
   return (
-    <article id={`ref-${r.id}`} className="scroll-mt-28 rounded-lg border border-paper-3 bg-surface/60 p-4 target:ring-2 target:ring-amber">
+    <article id={`ref-${r.id}`} className="scroll-mt-28 border-t border-paper-3 py-4 target:bg-amber/10">
       <div className="mb-1 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold tracking-wide text-text-muted uppercase">
         <span>{SOURCE_TYPE_LABELS[r.type]}</span>
         {import.meta.env.DEV && <span aria-hidden>·</span>}

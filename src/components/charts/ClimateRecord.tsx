@@ -20,7 +20,7 @@ export function ClimateRecord() {
   const select = (id: string) => dispatch({ type: "selectEvent", eventId: id });
 
   return (
-    <section aria-label="Eruption timeline and climate records" className="card px-2 pt-3 pb-2 sm:px-4">
+    <section aria-label="Eruption timeline and climate records" className="border-y border-paper-3 pt-3 pb-2">
       {/* Timeline and charts fit the screen width at every size (no sideways scrolling), sharing one year scale. */}
       <div>
         <div>

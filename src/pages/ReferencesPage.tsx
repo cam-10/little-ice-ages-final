@@ -98,14 +98,14 @@ export default function ReferencesPage() {
           Showing {filtered.length} of {references.length} sources.
         </p>
 
-        {/* One reading column, only as wide as the citations need (about 62 characters a line), so the cards carry no empty right half. */}
+        {/* One reading column, only as wide as the citations need (about 62 characters a line), so the entries, divided by hairlines, carry no empty right half. */}
         <div className="mt-4 max-w-[38rem] space-y-10">
           {grouped.map((g) => (
             <section key={g.type} aria-labelledby={`type-${g.type}`}>
               <h2 id={`type-${g.type}`} className="mb-3 text-2xl">
                 {SOURCE_TYPE_LABELS[g.type]}
               </h2>
-              <div className="grid gap-3">
+              <div className="grid border-b border-paper-3">
                 {g.items.map((r) => (
                   <ReferenceEntry key={r.id} reference={r} />
                 ))}
