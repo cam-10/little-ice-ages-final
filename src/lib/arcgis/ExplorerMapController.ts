@@ -59,8 +59,13 @@ const COLORS = {
 const AT_VOLCANO_OFFSET_PX = -18;
 /** Dots closer than this (in degrees) to the selected volcano count as "at the volcano". */
 const AT_VOLCANO_DEGREES = 1.5;
+/** Fallback zoom-out limit, used until the map knows its size (then see updateZoomOutLimit). */
 const MIN_SCALE = scaleForZoom(0.6);
 const MAX_SCALE = scaleForZoom(12);
+/** Map scale per map unit (metre) per pixel, at the SDK's 96 dpi. */
+const SCALE_PER_RES = 96 / 0.0254;
+/** How much room is left around the globe at the furthest zoom-out (1 = edge to edge). */
+const WORLD_FIT_MARGIN = 1.08;
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -101,6 +106,8 @@ export class ExplorerMapController {
   private ready: Promise<void>;
   private projectionReady = false;
   private loadCountries: () => Promise<Layer>;
+  /** Furthest the map may zoom out: the whole globe just fits in the map box. */
+  private zoomOutLimit = MIN_SCALE;
 
   constructor(container: HTMLDivElement, private callbacks: MapCallbacks, settings: MapSettings) {
     configureArcGIS();
@@ -171,7 +178,23 @@ export class ExplorerMapController {
         () => [this.view.center?.x, this.view.center?.y, this.view.scale, this.view.width, this.view.height],
         () => this.scheduleLabels(),
       ),
+      // Keep the globe on screen: no zooming out past it, no dragging away from it.
+      reactiveUtils.watch(
+        () => [this.view.width, this.view.height],
+        () => this.updateZoomOutLimit(),
+      ),
+      // After a drag or zoom ends, slide back if the globe has been pulled away from the box.
+      reactiveUtils.when(
+        () => this.view.stationary,
+        () => this.keepWorldInView(),
+      ),
     );
+    void this.ready.then(() => {
+      if (this.destroyed) return;
+      // The map's centre must stay over the globe, so it can never be dragged off into empty space.
+      this.view.constraints.geometry = worldExtent();
+      this.updateZoomOutLimit();
+    });
   }
 
   /** Reports when the country shapes have drawn, or that they could not be loaded. */
@@ -261,6 +284,39 @@ export class ExplorerMapController {
         return;
       }
     }
+  }
+
+  /**
+   * Sets the zoom-out limit to the scale at which the whole globe fits the map box
+   * (plus a small margin), so zooming out stops once the world is in view.
+   */
+  private updateZoomOutLimit() {
+    if (this.destroyed || !this.projectionReady) return;
+    const { width, height } = this.view;
+    if (!width || !height) return;
+    const world = worldExtent();
+    const fit = Math.max(world.width / width, world.height / height) * SCALE_PER_RES * WORLD_FIT_MARGIN;
+    this.zoomOutLimit = Math.max(fit, MAX_SCALE * 4);
+    this.view.constraints.minScale = this.zoomOutLimit;
+  }
+
+  /**
+   * If the view has been dragged so the globe no longer fills it (or, when the whole
+   * globe fits, no longer sits in the middle), glide back to the nearest place where it does.
+   */
+  private keepWorldInView() {
+    if (this.destroyed || !this.projectionReady || !this.view.center) return;
+    const world = worldExtent();
+    const halfW = (this.view.width * this.view.resolution) / 2;
+    const halfH = (this.view.height * this.view.resolution) / 2;
+    const clamp = (v: number, min: number, max: number, mid: number) => (min > max ? mid : Math.min(max, Math.max(min, v)));
+    const { x, y } = this.view.center;
+    const nx = clamp(x, world.xmin + halfW, world.xmax - halfW, (world.xmin + world.xmax) / 2);
+    const ny = clamp(y, world.ymin + halfH, world.ymax - halfH, (world.ymin + world.ymax) / 2);
+    if (Math.abs(nx - x) < this.view.resolution && Math.abs(ny - y) < this.view.resolution) return;
+    void this.view
+      .goTo(new Point({ x: nx, y: ny, spatialReference: VIEW_SR }), { animate: !prefersReducedMotion(), duration: 300 })
+      .catch(() => {});
   }
 
   /** Scale after zooming in by `factor` (e.g. 4 = two zoom levels), within limits. */
@@ -513,7 +569,7 @@ export class ExplorerMapController {
       return { l, r, t, b };
     };
     // Start at the closest allowed zoom and step out until everything fits.
-    const maxRes = MIN_SCALE / scalePerRes;
+    const maxRes = this.zoomOutLimit / scalePerRes;
     let res = Math.min(maxRes, scaleForZoom(event.mapZoom ?? 4) / scalePerRes);
     for (let i = 0; i < 120 && res < maxRes; i++) {
       const bx = box(res);
@@ -703,7 +759,7 @@ export class ExplorerMapController {
   }
 
   zoomBy(delta: number) {
-    const scale = Math.min(MIN_SCALE, Math.max(MAX_SCALE, this.view.scale / 2 ** delta));
+    const scale = Math.min(this.zoomOutLimit, Math.max(MAX_SCALE, this.view.scale / 2 ** delta));
     void this.view.goTo({ scale }, { animate: !prefersReducedMotion(), duration: 300 }).catch(() => {});
   }
 
