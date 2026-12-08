@@ -27,7 +27,7 @@ export default function AboutPage() {
           </ul>
           <h2 className="mt-10 mb-3 text-3xl">A student collaboration</h2>
           <p>
-            Eleven students researched the eruptions, located and processed datasets, wrote the volcano overviews and
+            Eleven students researched the eruptions, wrote the volcano overviews and
             regional-impact descriptions, and produced one introduction video together. One or two maintainers integrate the finished materials
             into the site using structured content files, so contributors never need to change the website's code.
           </p>
