@@ -49,7 +49,7 @@ const headerBottom = () => document.querySelector("header.sticky")?.getBoundingC
  */
 function scrollMapIntoView(el: HTMLElement | null) {
   if (!el || window.matchMedia("(min-width: 768px)").matches) return;
-  const box = el.parentElement ?? el; // the map's rounded frame
+  const box = el.parentElement ?? el; // the map's rounded-sm frame
   const offset = box.getBoundingClientRect().top - headerBottom() - 8;
   if (Math.abs(offset) < 4) return;
   const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -222,7 +222,7 @@ export default function ArcGISMapCanvas({
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 bottom-12 z-20 flex justify-center transition-opacity duration-300 ${wheelHint ? "opacity-100" : "opacity-0"}`}
       >
-        <span className="rounded-full bg-ink-900/80 px-3.5 py-1.5 text-[13px] text-paper shadow-sm">Use {zoomKey} + scroll to zoom the map</span>
+        <span className="rounded-sm bg-ink-900/80 px-3.5 py-1.5 text-[13px] text-paper shadow-sm">Use {zoomKey} + scroll to zoom the map</span>
       </div>
     </>
   );

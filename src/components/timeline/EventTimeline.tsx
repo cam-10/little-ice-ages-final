@@ -116,7 +116,7 @@ export function EventTimeline({
     }
   };
 
-  const stepButton = "touch-target absolute top-[30px] inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text disabled:opacity-25";
+  const stepButton = "touch-target absolute top-[30px] inline-flex h-7 w-7 items-center justify-center rounded-sm text-text-muted hover:bg-paper-2 hover:text-text disabled:opacity-25";
 
   const selectedEvent = selectedId ? events.find((ev) => ev.id === selectedId) : undefined;
 
@@ -148,7 +148,7 @@ export function EventTimeline({
           <div className="absolute top-[43px] h-px bg-paper-3" style={{ left: CHART_MARGIN.left, right: CHART_MARGIN.right }} aria-hidden />
           {zoomed && (
             <div
-              className="absolute top-[38px] h-[11px] rounded-full bg-sky-tint"
+              className="absolute top-[38px] h-[11px] rounded-sm bg-sky-tint"
               style={{ left: x(chartDomain[0]), width: Math.max(4, x(chartDomain[1]) - x(chartDomain[0])) }}
               title="Range shown in the charts"
               aria-hidden

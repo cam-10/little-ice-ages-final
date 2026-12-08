@@ -174,7 +174,7 @@ export function SyncedCharts({
         ))}
         {selVisible && (
           <g transform={`translate(${x(selT)},4)`}>
-            <rect x={-20} y={6} width={40} height={16} rx={8} fill={CHART_COLORS.selected} />
+            <rect x={-20} y={6} width={40} height={16} rx={2} fill={CHART_COLORS.selected} />
             <text y={17.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#fff">
               {selected?.year}
             </text>
@@ -182,7 +182,7 @@ export function SyncedCharts({
         )}
         {hoverT !== null && (
           <g transform={`translate(${x(hoverT)},4)`}>
-            <rect x={-20} y={6} width={40} height={16} rx={4} fill={CHART_COLORS.surface} stroke={CHART_COLORS.axis} />
+            <rect x={-20} y={6} width={40} height={16} rx={2} fill={CHART_COLORS.surface} stroke={CHART_COLORS.axis} />
             <text y={17.5} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={CHART_COLORS.text}>
               {Math.floor(hoverT)}
             </text>

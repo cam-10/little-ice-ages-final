@@ -11,7 +11,7 @@ const classificationStyle: Record<DataClassification, { label: string; hint: str
 export function ClassificationBadge({ value }: { value: DataClassification }) {
   const s = classificationStyle[value];
   return (
-    <span title={s.hint} className="inline-flex items-center rounded border border-paper-3 px-1.5 py-px text-[11px] font-medium text-text-muted">
+    <span title={s.hint} className="inline-flex items-center rounded-sm border border-paper-3 px-1.5 py-px text-[11px] font-medium text-text-muted">
       {s.label}
     </span>
   );

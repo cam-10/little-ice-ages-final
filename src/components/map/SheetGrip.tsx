@@ -41,7 +41,7 @@ export function SheetGrip({ size, onChange }: { size: SheetSize; onChange: (s: S
         start.current = null;
       }}
     >
-      <span className="h-1.5 w-10 rounded-full bg-paper-3" />
+      <span className="h-1.5 w-10 rounded-sm bg-paper-3" />
     </div>
   );
 }

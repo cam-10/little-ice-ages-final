@@ -122,7 +122,7 @@ export default function ReferencesPage() {
                   setType("all");
                   setEventId("all");
                 }}
-                className="touch-target inline-flex h-9 items-center rounded-full border border-paper-3 bg-surface px-4 text-[14px] font-medium text-text hover:bg-paper-2"
+                className="touch-target inline-flex h-9 items-center rounded-sm border border-paper-3 bg-surface px-4 text-[14px] font-medium text-text hover:bg-paper-2"
               >
                 Clear filters
               </button>

@@ -34,8 +34,8 @@ export function InfoPopover({ label, children, align = "left", text }: { label: 
         onClick={() => setOpen((o) => !o)}
         className={
           text
-            ? "touch-target inline-flex h-6 items-center gap-1 rounded-full border border-paper-3 px-2 text-[12px] text-sky transition-colors hover:bg-paper-2 hover:text-text"
-            : "touch-target inline-flex h-5 w-5 items-center justify-center rounded-full text-text-faint transition-colors hover:bg-paper-2 hover:text-text"
+            ? "touch-target inline-flex h-6 items-center gap-1 rounded-sm border border-paper-3 px-2 text-[12px] text-sky transition-colors hover:bg-paper-2 hover:text-text"
+            : "touch-target inline-flex h-5 w-5 items-center justify-center rounded-sm text-text-faint transition-colors hover:bg-paper-2 hover:text-text"
         }
       >
         <Info size={13} aria-hidden />

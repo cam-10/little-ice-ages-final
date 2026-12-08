@@ -69,7 +69,7 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
           type="button"
           onClick={onClose}
           aria-label="Close overview"
-          className="touch-target -mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
+          className="touch-target -mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-text-muted hover:bg-paper-2 hover:text-text"
         >
           <X size={17} aria-hidden />
         </button>

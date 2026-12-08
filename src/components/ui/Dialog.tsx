@@ -84,7 +84,7 @@ export function Dialog({
             onClick={onClose}
             aria-label={closeLabel}
             data-autofocus
-            className="-mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
+            className="-mr-2 inline-flex h-9 w-9 items-center justify-center rounded-sm text-text-muted hover:bg-paper-2 hover:text-text"
           >
             <X size={18} aria-hidden />
           </button>

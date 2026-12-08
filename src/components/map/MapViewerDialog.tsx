@@ -22,7 +22,7 @@ export function MapViewerDialog() {
     <Dialog open onClose={close} size="xl" title={layer.title} subtitle={`${selectedEvent.name} · ${s.type === "webmap" ? "ArcGIS web map" : "Map image (not georeferenced)"}`}>
       {s.type === "static-image" && (
         <figure className="bg-paper-2 px-6 py-4">
-          <img src={assetUrl(s.url)} alt={s.alt} className="mx-auto max-h-[60vh] w-auto rounded" />
+          <img src={assetUrl(s.url)} alt={s.alt} className="mx-auto max-h-[60vh] w-auto rounded-sm" />
           {s.caption && <figcaption className="mt-2 text-center text-[13px] text-text-muted">{s.caption}</figcaption>}
         </figure>
       )}

@@ -33,7 +33,7 @@ export function ContentCheckPanel() {
             <ul className="space-y-2">
               {contentIssues.map((i, n) => (
                 <li key={n} className="leading-snug">
-                  <span className={`mr-1.5 rounded px-1 py-px text-[10px] font-bold uppercase ${i.level === "error" ? "bg-lava text-white" : "bg-amber/20 text-amber-ink"}`}>
+                  <span className={`mr-1.5 rounded-sm px-1 py-px text-[10px] font-bold uppercase ${i.level === "error" ? "bg-lava text-white" : "bg-amber/20 text-amber-ink"}`}>
                     {i.level}
                   </span>
                   <code className="text-text-muted">{i.where}</code>
@@ -53,7 +53,7 @@ export function ContentCheckPanel() {
           onClick={() => setOpen(true)}
           aria-label={summary}
           title={summary}
-          className={`inline-flex items-center gap-1 rounded-full border bg-surface px-2 py-1 text-[12px] font-semibold tabular-nums opacity-80 shadow-sm transition-opacity hover:opacity-100 focus-visible:opacity-100 ${
+          className={`inline-flex items-center gap-1 rounded-sm border bg-surface px-2 py-1 text-[12px] font-semibold tabular-nums opacity-80 shadow-sm transition-opacity hover:opacity-100 focus-visible:opacity-100 ${
             errors ? "border-lava text-lava-ink" : warnings ? "border-amber/50 text-amber-ink" : "border-sage/50 text-sage-ink"
           }`}
         >

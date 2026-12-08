@@ -92,7 +92,7 @@ export function VideoPlayer({
     return (
       <div className="flex aspect-video flex-col items-center justify-center gap-3 rounded-2xl border border-paper-3 bg-paper-2 p-4 text-center">
         <p className="text-[13px] text-text-muted">This video is hosted on another site and cannot be embedded.</p>
-        <a href={video.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-sky px-4 py-2 text-sm text-white">
+        <a href={video.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-sm bg-sky px-4 py-2 text-sm text-white">
           Watch on the original site <ExternalLink size={14} aria-hidden />
         </a>
       </div>

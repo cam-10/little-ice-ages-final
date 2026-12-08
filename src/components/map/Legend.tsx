@@ -5,7 +5,7 @@ export function Swatch({ symbol, color }: { symbol: LegendItem["symbol"]; color:
     case "fill":
       return <span className="h-2.5 w-3.5 rounded-[2px] border" style={{ backgroundColor: `${color}55`, borderColor: color }} aria-hidden />;
     case "line":
-      return <span className="h-0.5 w-3.5 rounded" style={{ backgroundColor: color }} aria-hidden />;
+      return <span className="h-0.5 w-3.5 rounded-sm" style={{ backgroundColor: color }} aria-hidden />;
     case "arrow":
       return (
         <svg width="16" height="8" viewBox="0 0 16 8" aria-hidden>
@@ -33,7 +33,7 @@ export function Legend({ legend }: { legend?: LegendSpec }) {
       {legend.gradient && (
         <div className="flex items-center gap-1.5 text-[11px] text-text-faint">
           <span>{legend.gradient.minLabel}</span>
-          <span className="h-1.5 w-16 rounded-full border border-paper-3" style={{ background: `linear-gradient(90deg, ${legend.gradient.colors.join(", ")})` }} aria-hidden />
+          <span className="h-1.5 w-16 rounded-none border border-paper-3" style={{ background: `linear-gradient(90deg, ${legend.gradient.colors.join(", ")})` }} aria-hidden />
           <span>{legend.gradient.maxLabel}</span>
         </div>
       )}

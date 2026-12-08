@@ -48,7 +48,7 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
           <button
             type="button"
             onClick={onBackToOverview}
-            className="touch-target -ml-1 mb-2 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
+            className="touch-target -ml-1 mb-2 inline-flex items-center gap-1 rounded-sm px-1 text-[12px] text-text-muted hover:text-text"
           >
             <ArrowLeft size={12} aria-hidden /> Back to overview
           </button>
@@ -67,7 +67,7 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
           type="button"
           onClick={close}
           aria-label="Close regional impact"
-          className="touch-target -mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-paper-2 hover:text-text"
+          className="touch-target -mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-text-muted hover:bg-paper-2 hover:text-text"
         >
           <X size={17} aria-hidden />
         </button>

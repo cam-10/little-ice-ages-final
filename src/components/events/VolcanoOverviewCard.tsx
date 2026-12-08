@@ -52,12 +52,12 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       <article
         key={e.id}
         aria-label={`Volcano overview: ${e.name}`}
-        className="animate-fade-in pointer-events-auto inline-flex max-w-[290px] items-center gap-2 rounded-full border border-paper-3 bg-surface py-1.5 pr-4 pl-2.5 text-[13px] shadow-sm"
+        className="animate-fade-in pointer-events-auto inline-flex max-w-[290px] items-center gap-2 rounded-sm border border-paper-3 bg-surface py-1.5 pr-4 pl-2.5 text-[13px] shadow-sm"
       >
         <button
           type="button"
           onClick={() => dispatch({ type: "clearSelection" })}
-          className="touch-target inline-flex shrink-0 items-center gap-1 rounded px-1 text-text-muted hover:text-text"
+          className="touch-target inline-flex shrink-0 items-center gap-1 rounded-sm px-1 text-text-muted hover:text-text"
         >
           <ArrowLeft size={12} aria-hidden /> All volcanoes
         </button>
@@ -76,7 +76,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
       <button
         type="button"
         onClick={() => dispatch({ type: "clearSelection" })}
-        className="touch-target -ml-1 inline-flex items-center gap-1 rounded px-1 text-[12px] text-text-muted hover:text-text"
+        className="touch-target -ml-1 inline-flex items-center gap-1 rounded-sm px-1 text-[12px] text-text-muted hover:text-text"
       >
         <ArrowLeft size={12} aria-hidden /> All volcanoes
       </button>

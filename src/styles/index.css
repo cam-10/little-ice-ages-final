@@ -7,6 +7,15 @@
   --font-sans: "Cambria Math", Cambria, Georgia, "Times New Roman", serif;
   --font-serif: "Cambria Math", Cambria, Georgia, "Times New Roman", serif;
 
+  /* Corners: square, like a printed atlas. Every radius step is 2px; only round data marks (dots, timeline points) use rounded-full. */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+
   /* Surfaces */
   --color-paper: #ffffff; /* page background */
   --color-surface: #ffffff; /* cards, panels, dialogs */
@@ -112,7 +121,7 @@ html.dark {
   :focus-visible {
     outline: 2px solid var(--color-sky);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
   ::selection {
     background: color-mix(in srgb, var(--color-sky) 22%, transparent);

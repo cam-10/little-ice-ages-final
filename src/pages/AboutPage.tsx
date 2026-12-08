@@ -76,9 +76,9 @@ export default function AboutPage() {
             {contributors.map((c) => (
               <li key={c.id} className={`p-5 ${c.placeholder ? placeholderBox : "rounded-xl border border-paper-3 bg-surface/70"}`}>
                 {c.photo ? (
-                  <img src={c.photo} alt="" className="mb-3 h-14 w-14 rounded-full object-cover" />
+                  <img src={c.photo} alt="" className="mb-3 h-14 w-14 rounded-sm object-cover" />
                 ) : (
-                  <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-paper-2 font-serif text-lg text-text-muted" aria-hidden>
+                  <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-sm bg-paper-2 font-serif text-lg text-text-muted" aria-hidden>
                     {initials(c.name)}
                   </div>
                 )}

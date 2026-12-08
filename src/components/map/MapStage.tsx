@@ -19,7 +19,7 @@ const SLOW_MAP_MS = 20_000;
 function MapLoading() {
   return (
     <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center" role="status">
-      <div className="flex items-center gap-2 rounded-full border border-paper-3 bg-surface px-3.5 py-1.5 text-[13px] text-text-muted shadow-sm">
+      <div className="flex items-center gap-2 rounded-sm border border-paper-3 bg-surface px-3.5 py-1.5 text-[13px] text-text-muted shadow-sm">
         <Globe2 size={16} className="animate-pulse" aria-hidden /> Loading map…
       </div>
     </div>
@@ -100,7 +100,7 @@ export function MapStage() {
             <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
             <div className="min-w-0 flex-1">
               <p>{basemapError}</p>
-              <button type="button" onClick={retryMap} className="mt-2 rounded-full border border-paper-3 px-3 py-1 text-[12.5px] font-medium text-text hover:bg-paper-2">
+              <button type="button" onClick={retryMap} className="mt-2 rounded-sm border border-paper-3 px-3 py-1 text-[12.5px] font-medium text-text hover:bg-paper-2">
                 Try again
               </button>
             </div>
