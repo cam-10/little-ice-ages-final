@@ -18,7 +18,7 @@ const introVideo: IntroVideoConfig = {
   poster: undefined,
   captions: [],
   transcriptUrl: undefined,
-  credit: "Produced by the students of [Course code].",
+  credit: "Produced by the students of HIST 0798.",
   status: "demo-placeholder",
 };
 

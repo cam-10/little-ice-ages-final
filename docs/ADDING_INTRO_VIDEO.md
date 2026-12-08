@@ -14,7 +14,7 @@ const introVideo: IntroVideoConfig = {
   poster: undefined,                                         // optional thumbnail
   captions: [],                                              // optional .vtt captions
   transcriptUrl: undefined,                                  // optional .txt transcript
-  credit: "Produced by the students of [Course code].",
+  credit: "Produced by the students of HIST 0798.",
   durationLabel: "6 min",                                    // optional
   status: "demo-placeholder",                                // set to "reviewed" when final
 };
