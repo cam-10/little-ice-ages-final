@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import { parseInlineCitations, parseTextBlocks } from "../../lib/citations";
 import { buildGlossaryMatcher, splitGlossaryTerms } from "../../lib/glossary";
-import { glossary } from "../../content";
+import { glossary, references, referencesById } from "../../content";
+import { parseTextCitations } from "../../lib/textCitations";
+import type { Reference } from "../../types/reference";
 import { CitationLink } from "../references/SourceList";
 import { GlossaryTermPopup } from "./GlossaryTermPopup";
 
@@ -28,28 +31,63 @@ function italics(text: string, used: Set<string>, key: string): ReactNode[] {
   return text.split(/\*([^*\n]+)\*/).flatMap<ReactNode>((p, i) => (i % 2 ? [<em key={`${key}-em${i}`}>{p}</em>] : withTerms(p, used, `${key}-${i}`)));
 }
 
-function inline(text: string, used: Set<string>, key: string): ReactNode[] {
+/**
+ * Plain text in which the students' typed APA citations, e.g. "(Raible et al., 2016)",
+ * link to their entry on the Sources page. The wording stays exactly as written.
+ */
+function withCitations(text: string, sources: Reference[], used: Set<string>, key: string): ReactNode[] {
+  return parseTextCitations(text, sources, references).map((seg, i) =>
+    seg.type === "text" ? (
+      <span key={`${key}-t${i}`}>{italics(seg.text, used, `${key}-t${i}`)}</span>
+    ) : (
+      <span key={`${key}-c${i}`}>
+        (
+        {seg.parts.map((p, j) => (
+          <span key={j}>
+            {j > 0 && seg.separators[j - 1]}
+            {p.id ? (
+              <Link to={`/references#ref-${p.id}`} className="link">
+                {p.text}
+              </Link>
+            ) : (
+              p.text
+            )}
+          </span>
+        ))}
+        )
+      </span>
+    ),
+  );
+}
+
+function inline(text: string, sources: Reference[], used: Set<string>, key: string): ReactNode[] {
   return parseInlineCitations(text).map((seg, i) =>
-    seg.type === "text" ? <span key={`${key}-${i}`}>{italics(seg.text, used, `${key}-${i}`)}</span> : <CitationLink key={`${key}-${i}`} ids={seg.ids} />,
+    seg.type === "text" ? (
+      <span key={`${key}-${i}`}>{withCitations(seg.text, sources, used, `${key}-${i}`)}</span>
+    ) : (
+      <CitationLink key={`${key}-${i}`} ids={seg.ids} />
+    ),
   );
 }
 
 /**
  * Renders student-written text: paragraphs, "- " bullet lists, *italics* and
- * [@id] citations. Words from the glossary (src/content/glossary.ts) get a
+ * [@id] citations. Typed APA citations link to the Sources page, matched first
+ * against the text's own `sourceIds`. Words from the glossary (src/content/glossary.ts) get a
  * hover definition the first time they appear in the text.
  */
-export function RichText({ body, glossaryTerms = true }: { body: string; glossaryTerms?: boolean }) {
+export function RichText({ body, sourceIds = [], glossaryTerms = true }: { body: string; sourceIds?: string[]; glossaryTerms?: boolean }) {
   const used = new Set<string>(glossaryTerms ? [] : glossary.map((g) => g.id));
+  const sources = sourceIds.map((id) => referencesById.get(id)).filter((r): r is Reference => !!r);
   return (
     <div className="prose-museum">
       {parseTextBlocks(body).map((block, i) =>
         block.type === "paragraph" ? (
-          <p key={i}>{inline(block.text, used, `p${i}`)}</p>
+          <p key={i}>{inline(block.text, sources, used, `p${i}`)}</p>
         ) : (
           <ul key={i}>
             {block.items.map((item, j) => (
-              <li key={j}>{inline(item, used, `l${i}-${j}`)}</li>
+              <li key={j}>{inline(item, sources, used, `l${i}-${j}`)}</li>
             ))}
           </ul>
         ),

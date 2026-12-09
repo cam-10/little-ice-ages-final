@@ -5,7 +5,6 @@ import { assetUrl } from "../../lib/assets";
 import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { RichText } from "../events/RichText";
-import { EventSourcesLink } from "../references/EventSourcesLink";
 import { sidePanelClass } from "./sidePanel";
 import { SheetGrip, useSheetSize } from "./SheetGrip";
 
@@ -91,15 +90,12 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
         ) : (
           <>
             <div className="[&_p]:text-[14.5px] [&_ul]:text-[14.5px]">
-              <RichText body={impact.summary!} />
+              <RichText body={impact.summary!} sourceIds={impact.sourceIds} />
             </div>
             <StatusBadge value={impact.status} />
             {impact.authors?.length ? <p className="mt-1 text-[12px] text-text-muted">Written by {impact.authors.join(", ")}</p> : null}
           </>
         )}
-        <div className="mt-5">
-          <EventSourcesLink event={selectedEvent} summary={impact.summary} kind="blurb" />
-        </div>
       </div>
     </aside>
   );

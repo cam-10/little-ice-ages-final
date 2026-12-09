@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { VolcanoOverviewPanel } from "../events/VolcanoOverviewPanel";
 import { AlertTriangle, Globe2, Minus, Plus, X } from "lucide-react";
@@ -32,6 +32,28 @@ function MapLoading() {
  *  right — the regional-impact panel while a dot is open, or the full volcano overview after "Read more"
  *  bottom-left — the map key
  */
+type OpenPanels = { eventId: string | null; regionId: string | null; overviewOpen: boolean };
+const PANELS_KEY = "explorer-open-panels";
+
+function saveOpenPanels(p: OpenPanels) {
+  try {
+    sessionStorage.setItem(PANELS_KEY, JSON.stringify(p));
+  } catch {
+    /* storage unavailable: nothing is restored */
+  }
+}
+
+/** Reads and forgets what was open when the visitor last left the explorer in this tab. */
+function takeOpenPanels(): OpenPanels | null {
+  try {
+    const raw = sessionStorage.getItem(PANELS_KEY);
+    sessionStorage.removeItem(PANELS_KEY);
+    return raw ? (JSON.parse(raw) as OpenPanels) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function MapStage() {
   const { state, selectedEvent, dispatch } = useExplorer();
   const [overviewOpen, setOverviewOpen] = useState(false);
@@ -46,6 +68,19 @@ export function MapStage() {
   useEffect(() => {
     if (!selectedEvent) setOverviewOpen(false);
   }, [selectedEvent]);
+  // Following a citation to the Sources page and coming back reopens the same overview or blurb.
+  const openPanels = useRef({ eventId: state.selectedEventId, regionId: state.selectedRegionId, overviewOpen });
+  openPanels.current = { eventId: state.selectedEventId, regionId: state.selectedRegionId, overviewOpen };
+  useEffect(() => {
+    const saved = takeOpenPanels();
+    if (saved && saved.eventId && saved.eventId === state.selectedEventId) {
+      if (saved.regionId) dispatch({ type: "openRegion", regionId: saved.regionId });
+      else if (saved.overviewOpen) setOverviewOpen(true);
+    }
+    return () => saveOpenPanels(openPanels.current);
+    // Runs once: restore on arrival, save on leaving.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [api, setApi] = useState<MapApi | null>(null);
   const [basemapError, setBasemapError] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);

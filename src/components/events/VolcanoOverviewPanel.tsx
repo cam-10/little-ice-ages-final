@@ -6,16 +6,15 @@ import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { sidePanelClass } from "../map/sidePanel";
 import { SheetGrip, useSheetSize } from "../map/SheetGrip";
-import { EventSourcesLink } from "../references/EventSourcesLink";
 import { RichText } from "./RichText";
 
-function OverviewBlock({ title, body }: { title: string; body?: string }) {
+function OverviewBlock({ title, body, sourceIds }: { title: string; body?: string; sourceIds: string[] }) {
   if (!body) return null;
   return (
     <section aria-label={title}>
       <h3 className="mb-1.5 text-[18px]">{title}</h3>
       <div className="[&_p]:text-[14.5px] [&_ul]:text-[14.5px]">
-        <RichText body={body} />
+        <RichText body={body} sourceIds={sourceIds} />
       </div>
     </section>
   );
@@ -90,9 +89,9 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
 
         {o && (o.description || o.climaticImpacts || o.socialSignificance) ? (
           <div className="space-y-5">
-            <OverviewBlock title="Overview" body={o.description} />
-            <OverviewBlock title="Atmosphere & climate" body={o.climaticImpacts} />
-            <OverviewBlock title="Social & historical significance" body={o.socialSignificance} />
+            <OverviewBlock title="Overview" body={o.description} sourceIds={o.sourceIds} />
+            <OverviewBlock title="Atmosphere & climate" body={o.climaticImpacts} sourceIds={o.sourceIds} />
+            <OverviewBlock title="Social & historical significance" body={o.socialSignificance} sourceIds={o.sourceIds} />
             {o.authors?.length ? <p className="text-[12px] text-text-muted">Written by {o.authors.join(", ")}</p> : null}
           </div>
         ) : (
@@ -121,8 +120,6 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
             </ul>
           </section>
         )}
-
-        <EventSourcesLink event={e} kind="overview" />
       </div>
     </aside>
   );

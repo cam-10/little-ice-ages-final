@@ -9,7 +9,7 @@ import { SOURCE_TYPE_LABELS } from "../components/references/referenceFormat";
 
 export default function ReferencesPage() {
   const [type, setType] = useState<SourceType | "all">("all");
-  // The event filter lives in the address (?event=…), so the "See the sources for …" links in the explorer open it pre-filtered.
+  // The event filter lives in the address (?event=…), so a link can open the page pre-filtered.
   const [params, setParams] = useSearchParams();
   const requested = params.get("event");
   const eventId = requested && (requested === "general" || events.some((e) => e.id === requested)) ? requested : "all";
