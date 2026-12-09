@@ -14,12 +14,13 @@ const introVideo: IntroVideoConfig = {
   intro:
     "Our class introduces the exhibit: how a large eruption can change the atmosphere, how scientists read climate records from centuries ago, and why linking an eruption to events on the ground needs careful evidence.",
   title: "Little Ice Ages — class introduction",
-  video: { type: "placeholder" },
+  // Shows its first frame until played (no separate poster image).
+  video: { type: "file", src: "content/intro-video/class-introduction.mp4" },
   poster: undefined,
   captions: [],
   transcriptUrl: undefined,
   credit: "Produced by the students of HIST 0798.",
-  status: "demo-placeholder",
+  status: "draft",
 };
 
 export default introVideo;

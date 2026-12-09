@@ -63,7 +63,8 @@ export function VideoPlayer({
         onError={() => setFailed(true)}
         aria-label={title}
       >
-        <source src={assetUrl(video.src)} type={video.mimeType ?? (video.src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4")} />
+        {/* Without a poster image, "#t=0.001" makes browsers (iOS Safari included) show the first frame before playing. */}
+        <source src={assetUrl(video.src) + (poster ? "" : "#t=0.001")} type={video.mimeType ?? (video.src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4")} />
         {captions?.map((c) => (
           <track key={c.src} kind="captions" src={assetUrl(c.src)} srcLang={c.srclang} label={c.label} default={c.default} />
         ))}

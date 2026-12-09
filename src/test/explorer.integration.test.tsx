@@ -387,15 +387,18 @@ describe("Volcano overview", () => {
 });
 
 describe("Homepage introduction video", () => {
-  it("shows the class video section with a clear placeholder", () => {
+  it("shows the class video, with its first frame as the cover", () => {
     render(
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>,
     );
     const section = screen.getByRole("region", { name: "Introduction to Little Ice Ages" });
-    expect(section).toHaveTextContent("Our class introduction video will appear here.");
-    expect(section.querySelector("video, iframe")).toBeNull();
+    expect(section).not.toHaveTextContent("Our class introduction video will appear here.");
+    const video = section.querySelector("video")!;
+    expect(video).toHaveAttribute("aria-label", "Little Ice Ages — class introduction");
+    expect(video).not.toHaveAttribute("poster");
+    expect(video.querySelector("source")!.getAttribute("src")).toMatch(/content\/intro-video\/class-introduction\.mp4#t=0\.001$/);
   });
 
   it("plays a real video once the placeholder is replaced with a file or YouTube ID", () => {
