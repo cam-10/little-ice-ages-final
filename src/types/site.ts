@@ -7,8 +7,6 @@ export interface Contributor {
   role?: string;
   /** Optional short bio or note. */
   bio?: string;
-  /** Optional photo path. */
-  photo?: string;
   /** Event IDs this person contributed to. */
   eventIds?: string[];
   /** TRUE while the entry is still a placeholder. */
