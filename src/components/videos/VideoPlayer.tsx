@@ -56,6 +56,8 @@ export function VideoPlayer({
         ref={videoRef}
         key={key}
         controls
+        // Hides "Download" from the player's ⋮ menu (Chrome, Edge). It does not stop a determined visitor saving the file.
+        controlsList="nodownload"
         preload="metadata"
         playsInline
         poster={poster ? assetUrl(poster) : undefined}
