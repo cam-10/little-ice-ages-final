@@ -45,3 +45,12 @@ describe("typed APA citations", () => {
     expect(unmatched).toEqual([]);
   });
 });
+
+describe("title used as the author", () => {
+  it("links an italic title citation that has its own brackets", () => {
+    const text = "famine (*The Eruption of Mount Tambora (1815-1818)*, 2023).";
+    const segs = parseTextCitations(text, [], references);
+    const cite = segs.find((s) => s.type === "cite");
+    expect(cite && cite.type === "cite" && cite.parts[0].id).toBe("smith-climatelit-tambora-2023");
+  });
+});

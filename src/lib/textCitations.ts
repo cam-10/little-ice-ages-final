@@ -12,8 +12,11 @@ export type TextCitationSegment =
   | { type: "text"; text: string }
   | { type: "cite"; parts: { text: string; id: string | null }[]; separators: string[] };
 
-/** A parenthesis holding at least one "…, 2016" / "…, n.d." (page or section numbers may follow); several joined by "; ". */
-const PAREN_RE = /\(([^()]*?,\s*(?:\d{4}[a-z]?|n\.d\.)[^()]*)\)/g;
+/**
+ * A parenthesis holding at least one "…, 2016" / "…, n.d." (page or section numbers may follow); several joined by "; ".
+ * One level of brackets inside is allowed, for a title used as the author: "(*The Eruption of Mount Tambora (1815-1818)*, 2023)".
+ */
+const PAREN_RE = /\(((?:[^()]|\([^()]*\))*?,\s*(?:\d{4}[a-z]?|n\.d\.)[^()]*)\)/g;
 /** "Author, Year" with an optional locator: ", p. 645", ", pp. 1–2", ", Section 6.2". */
 const ONE_CITE_RE = /^(.+?),\s*(\d{4}[a-z]?|n\.d\.)(?:,\s*(?:pp?\.|Sections?)\s.+)?$/;
 /** "Volney, 1788, as cited in Oman et al., 2006, p. 1": the source in the list is the one after "as cited in". */
@@ -24,6 +27,8 @@ const fold = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[’']/g, "'")
+    .replace(/[‐-―]/g, "-")
+    .replace(/\*/g, "")
     .toLowerCase()
     .trim();
 
@@ -42,7 +47,10 @@ function refYear(r: Reference): string {
 
 /** The author part of a citation, reduced to the first author's surname (or the group name). */
 function citedLead(author: string): string {
-  return fold(author.replace(/\s+et al\.?$/i, "").split(/\s*(?:&|\band\b|,)\s*/)[0]);
+  const a = author.trim();
+  // A title standing in for the author (APA, no named author) is matched whole.
+  if (/^\*.+\*$/.test(a)) return fold(a);
+  return fold(a.replace(/\s+et al\.?$/i, "").split(/\s*(?:&|\band\b|,)\s*/)[0]);
 }
 
 /** Matches one "Author, Year" to a reference, preferring the blurb's own source list. */

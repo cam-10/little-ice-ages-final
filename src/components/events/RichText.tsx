@@ -32,6 +32,9 @@ function italics(text: string, used: Set<string>, key: string): ReactNode[] {
   return text.split(/\*([^*\n]+)\*/).flatMap<ReactNode>((p, i) => (i % 2 ? [<em key={`${key}-em${i}`}>{p}</em>] : withTerms(p, used, `${key}-${i}`)));
 }
 
+/** *Asterisks* in a citation (a title used as the author) shown in italics. */
+const emphasis = (text: string): ReactNode[] => text.split(/\*([^*\n]+)\*/).map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p));
+
 /**
  * Plain text in which the students' typed APA citations, e.g. "(Raible et al., 2016)",
  * link to their entry on the Sources page. The wording stays exactly as written.
@@ -48,10 +51,10 @@ function withCitations(text: string, sources: Reference[], used: Set<string>, ke
             {j > 0 && seg.separators[j - 1]}
             {p.id ? (
               <Link to={`/references#ref-${p.id}`} className="link">
-                {p.text}
+                {emphasis(p.text)}
               </Link>
             ) : (
-              p.text
+              emphasis(p.text)
             )}
           </span>
         ))}
