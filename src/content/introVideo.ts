@@ -20,7 +20,7 @@ const introVideo: IntroVideoConfig = {
   captions: [{ src: "content/intro-video/class-introduction.en.vtt", srclang: "en", label: "English" }],
   transcriptUrl: undefined,
   credit: "Produced by the students of HIST 0798.",
-  status: "draft",
+  status: "reviewed",
 };
 
 export default introVideo;
