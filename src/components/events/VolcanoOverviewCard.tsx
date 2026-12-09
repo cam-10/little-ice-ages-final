@@ -1,5 +1,6 @@
 import { useExplorer } from "../../state/ExplorerContext";
 import { PlaceholderNote } from "../ui/Placeholder";
+import { withScripts } from "../../lib/scripts";
 
 /**
  * Card on the map.
@@ -84,7 +85,7 @@ export function VolcanoOverviewCard({ onReadMore, collapsed = false }: { onReadM
         <span className="text-text-muted"> · {e.location.name}</span>
       </p>
       {e.summary.trim() ? (
-        <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-text">{e.summary.replace(/\*/g, "")}</p>
+        <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-text">{withScripts(e.summary.replace(/\*/g, ""))}</p>
       ) : (
         <PlaceholderNote className="mt-2.5 text-[13px]">The volcano overview will be added by students.</PlaceholderNote>
       )}

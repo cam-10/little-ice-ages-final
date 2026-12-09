@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { GlossaryTerm } from "../../content/glossary";
+import { withScripts } from "../../lib/scripts";
 
 const WIDTH = 300;
 const GAP = 6;
@@ -89,7 +90,7 @@ export function GlossaryTermPopup({ term, children }: { term: GlossaryTerm; chil
             className="animate-fade-in z-[100] block rounded-lg border border-paper-3 bg-surface p-3 text-left text-[13px] leading-relaxed text-text shadow-lg"
           >
             <span className="mb-1 block font-serif text-[14.5px] font-semibold">{term.term}</span>
-            <span className="block">{term.definition}</span>
+            <span className="block">{withScripts(term.definition)}</span>
           </span>,
           document.body,
         )}

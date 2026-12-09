@@ -4,6 +4,7 @@ import { parseInlineCitations, parseTextBlocks } from "../../lib/citations";
 import { buildGlossaryMatcher, splitGlossaryTerms } from "../../lib/glossary";
 import { glossary, references, referencesById } from "../../content";
 import { parseTextCitations } from "../../lib/textCitations";
+import { withScripts } from "../../lib/scripts";
 import type { Reference } from "../../types/reference";
 import { CitationLink } from "../references/SourceList";
 import { GlossaryTermPopup } from "./GlossaryTermPopup";
@@ -17,7 +18,7 @@ const matcher = buildGlossaryMatcher(glossary);
 function withTerms(text: string, used: Set<string>, key: string): ReactNode[] {
   return splitGlossaryTerms(text, matcher, used).map((s, i) =>
     s.type === "text" ? (
-      s.text
+      <span key={`${key}-${i}`}>{withScripts(s.text, `${key}-${i}`)}</span>
     ) : (
       <GlossaryTermPopup key={`${key}-${i}`} term={s.term}>
         {s.text}
