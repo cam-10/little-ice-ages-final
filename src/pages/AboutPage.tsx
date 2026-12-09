@@ -32,13 +32,8 @@ export default function AboutPage() {
             into the site using structured content files, so contributors never need to change the website's code.
           </p>
           <p>All writing, the introduction video and research materials in this exhibit were prepared by students unless another source is credited.</p>
-          <h2 className="mt-10 mb-3 text-3xl">Combining data and narrative</h2>
-          <p>
-            Each eruption has a single entry that links an overall overview (the big picture), regional-impact descriptions tied to
-            places on the map, and sources. The climate charts show long records against which the eruptions are marked. Where a regional or social
-            consequence is described, the exhibit cites the evidence for the connection rather than assuming that every event of the period was
-            caused by the eruption.
-          </p>
+          <h2 className="mt-10 mb-3 text-3xl">How we know what we know</h2>
+          <p>{"Our class, Little Ice Ages: Climate Crises and Human History, explored climate history primarily by looking at volcanic forcing events through different sources. The sources spanned many disciplines from an autobiographical book by a pioneer of dendrochronology, to an analysis of a Ming century diary and grain prices, to even an article connecting the Little Ice Age to global revolutions. We discussed climate determinism, current methods of past-climate reconstruction, and how we might combat anthropogenic climate change.  In total, we have come out of the semester with more insight into our world and more appreciation for the interconnection between humanity and our planet."}</p>
         </div>
 
         <aside className="space-y-4">
