@@ -28,9 +28,8 @@ sections, regional-impact blurbs, map layers and datasets — points to a source
 on the Sources page. Only mark a source `verified` after someone has checked every field
 against the original. Do not invent or guess citation details.
 
-The entries currently tagged `needs-verification` are suggested starting points added by the
-site developer; each must be checked (or deleted) by the group. Entries tagged `example` are
-format examples and must be deleted before presenting.
+All current entries have been checked by the group and are marked `verified`. Entries tagged
+`example` are format examples and must be deleted before presenting.
 
 ## Connecting sources to content
 

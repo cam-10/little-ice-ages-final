@@ -100,7 +100,6 @@ const SECTIONS: { id: string; title: string; points: string[] }[] = [
     points: [
       "How citations appear in the text",
       "Where the full list of sources is (the Sources page)",
-      "What “Needs verification” means on a source",
     ],
   },
 ];

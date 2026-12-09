@@ -50,8 +50,7 @@ export default function ReferencesPage() {
   return (
     <div className="pb-24">
       <PageHeader title="Sources">
-        Every map, dataset, video and written section in the exhibit links to its sources here. Entries marked <em>Needs verification</em> are still
-        being checked by the group.
+        Every map, dataset, video and written section in the exhibit links to its sources here.
       </PageHeader>
 
       <div className="container-wide pt-10">
