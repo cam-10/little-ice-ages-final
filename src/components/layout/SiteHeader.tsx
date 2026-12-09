@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { site } from "../../content";
 import { useTheme } from "../../lib/theme";
+import { assetUrl } from "../../lib/assets";
 
 export const NAV_ITEMS = [
   { to: "/", label: "Home", end: true },
@@ -12,14 +13,9 @@ export const NAV_ITEMS = [
   { to: "/about", label: "About" },
 ];
 
+/** The class's hand-drawn volcano, on its own white tile. */
 export function Logo({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="2" fill="#f6e6e2" />
-      <path d="M5 25 L13 12 L16 15 L19 12 L27 25 Z" fill="#a63a28" />
-      <path d="M10.5 9 C12.5 6 14.5 8 16 5.8 C17.5 8 19.5 6 21.5 9" stroke="#6f8f78" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-    </svg>
-  );
+  return <img src={assetUrl("logo.png")} alt="" width={128} height={128} className={`rounded-sm bg-white ${className}`} />;
 }
 
 export function SiteHeader() {
