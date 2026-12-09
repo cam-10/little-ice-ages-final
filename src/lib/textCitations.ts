@@ -10,7 +10,12 @@ import type { Reference } from "../types/reference";
 /** A run of plain text, or one parenthetical holding one or more citations. */
 export type TextCitationSegment =
   | { type: "text"; text: string }
-  | { type: "cite"; parts: { text: string; id: string | null }[]; separators: string[] };
+  | { type: "cite"; parts: { text: string; id: string | null }[]; separators: string[] }
+  /** A citation in the sentence itself, e.g. "Brook (2023) calls…": the name and year link together. */
+  | { type: "narrative"; text: string; id: string };
+
+/** "Brook (2023)", "Gao et al. (2021)", "Thordarson and Self (1993)". */
+const NARRATIVE_RE = /([A-Z][\p{L}’'-]+(?: et al\.| (?:&|and) [A-Z][\p{L}’'-]+)?) \((\d{4}[a-z]?|n\.d\.)\)/gu;
 
 /**
  * A parenthesis holding at least one "…, 2016" / "…, n.d." (page or section numbers may follow); several joined by "; ".
@@ -72,18 +77,26 @@ export function matchCitation(cite: string, preferred: Reference[], all: Referen
 
 /** Splits text into plain runs and parenthetical citations (only those that match at least one source). */
 export function parseTextCitations(text: string, preferred: Reference[], all: Reference[]): TextCitationSegment[] {
-  const out: TextCitationSegment[] = [];
-  let last = 0;
+  const found: { index: number; length: number; seg: TextCitationSegment }[] = [];
   for (const m of text.matchAll(PAREN_RE)) {
-    const inner = m[1];
-    const pieces = inner.split(/(\s*;\s*)/);
+    const pieces = m[1].split(/(\s*;\s*)/);
     const parts: { text: string; id: string | null }[] = [];
     const separators: string[] = [];
     pieces.forEach((p, i) => (i % 2 ? separators.push(p) : parts.push({ text: p, id: matchCitation(p, preferred, all) })));
-    if (!parts.some((p) => p.id)) continue;
-    if (m.index! > last) out.push({ type: "text", text: text.slice(last, m.index) });
-    out.push({ type: "cite", parts, separators });
-    last = m.index! + m[0].length;
+    if (parts.some((p) => p.id)) found.push({ index: m.index!, length: m[0].length, seg: { type: "cite", parts, separators } });
+  }
+  for (const m of text.matchAll(NARRATIVE_RE)) {
+    const id = matchCitation(`${m[1]}, ${m[2]}`, preferred, all);
+    if (id) found.push({ index: m.index!, length: m[0].length, seg: { type: "narrative", text: m[0], id } });
+  }
+  found.sort((a, b) => a.index - b.index);
+  const out: TextCitationSegment[] = [];
+  let last = 0;
+  for (const f of found) {
+    if (f.index < last) continue;
+    if (f.index > last) out.push({ type: "text", text: text.slice(last, f.index) });
+    out.push(f.seg);
+    last = f.index + f.length;
   }
   if (last < text.length) out.push({ type: "text", text: text.slice(last) });
   return out;

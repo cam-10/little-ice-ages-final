@@ -43,6 +43,10 @@ function withCitations(text: string, sources: Reference[], used: Set<string>, ke
   return parseTextCitations(text, sources, references).map((seg, i) =>
     seg.type === "text" ? (
       <span key={`${key}-t${i}`}>{italics(seg.text, used, `${key}-t${i}`)}</span>
+    ) : seg.type === "narrative" ? (
+      <Link key={`${key}-n${i}`} to={`/references#ref-${seg.id}`} className="link">
+        {seg.text}
+      </Link>
     ) : (
       <span key={`${key}-c${i}`}>
         (

@@ -261,7 +261,7 @@ describe("Regional-impact dots", () => {
     fireEvent.click(await screen.findByRole("button", { name: "dot tambora-ireland" }));
     let panel = impactPanel()!;
     expect(within(panel).getByRole("heading", { level: 2 })).toHaveTextContent("Ireland");
-    expect(panel).toHaveTextContent(/The year of 1816 was devastating for Ireland\./);
+    expect(panel).toHaveTextContent(/The year 1816 was devastating for Ireland\./);
     expect(panel).toHaveTextContent("Mount Tambora");
     // Sources are cited in the text and listed on the Sources page, not under the blurb.
     expect(within(panel).queryByRole("heading", { name: "Sources" })).toBeNull();
@@ -274,7 +274,7 @@ describe("Regional-impact dots", () => {
     expect(within(panel).getByRole("heading", { level: 2 })).toHaveTextContent("Asia");
     expect(panel).toHaveTextContent(/Across Asia, Tambora’s effects set in/);
     // Web-page title in the citation is shown in italics.
-    expect(panel.querySelector("em")).toHaveTextContent("The Eruption of Mount Tambora (1815-1818)");
+    expect(panel.querySelector("em")).toHaveTextContent("The Eruption of Mount Tambora (1815–1818)");
     // Its sources are listed in APA in-text form.
     expect(panel).toHaveTextContent("Raible et al., 2016");
     expect(panel).not.toHaveTextContent("devastating for Ireland");
@@ -287,7 +287,7 @@ describe("Regional-impact dots", () => {
       ["laki-england", "England", 52.5, /^The volcanic fog reached England around the 21st of June 1783/, ["grattan-2005", "grattan-pyatt-1994", "wieners-halfdanarson-2024", "dawson-2021", "witham-oppenheimer-2004"]],
       ["laki-france", "France", 48.86, /^In France, the effects of the eruption began around the 14th of June 1783/, ["grattan-2005", "wieners-halfdanarson-2024", "kleemann-2023"]],
       ["laki-egypt", "Egypt", 30.04, /^In the broader Northern Hemisphere, climate models suggested/, ["oman-2006", "volney-1788"]],
-      ["laki-northwest-alaska", "Northwest Alaska", 67.5, /^Tree ring data in Alaska demonstrates a particularly cold summer anomaly in 1783/, ["jacoby-1999", "oman-2006", "kleemann-2023"]],
+      ["laki-northwest-alaska", "Northwest Alaska", 67.5, /^Tree-ring data from Alaska demonstrate a particularly cold summer anomaly in 1783/, ["jacoby-1999", "oman-2006", "kleemann-2023"]],
     ];
     expect(laki.regionalImpacts.map((r) => r.id)).toEqual(expected.map(([id]) => id));
     renderExplorer("/explorer?event=laki-1783");
@@ -336,7 +336,7 @@ describe("Regional-impact dots", () => {
     renderExplorer("/explorer?event=parker-1641");
     await screen.findByTestId("map-event");
     expect(k.overview!.description).toBe(p.overview!.description);
-    expect(k.overview!.description!.startsWith("On July 31, 1640, Komagatake in Hokkaido, Japan erupted for about 70 days (VEI 5)")).toBe(true);
+    expect(k.overview!.description!.startsWith("On July 31, 1640, Komagatake in Hokkaido, Japan, erupted for about 70 days (VEI 5)")).toBe(true);
     expect(k.overview!.sourceIds).toEqual(["gvp-volcanoes-of-the-world", "stoffel-2022", "parker-2008", "kaniewski-2025"]);
     expect(overviewCard()).toHaveTextContent("On July 31, 1640, Komagatake in Hokkaido");
     expect(overviewCard()).not.toHaveTextContent("The volcano overview will be added by students.");
@@ -372,7 +372,7 @@ describe("Volcano overview", () => {
     }
     expect(within(panel).queryByRole("heading", { name: "Sources" })).toBeNull();
     expect(panel).not.toHaveTextContent("A general pathway"); // lives on the How to Use page instead
-    expect(panel).toHaveTextContent(/stands out as one of the most violent in the past 2000 years/);
+    expect(panel).toHaveTextContent(/stands out as one of the most violent in the past 2,000 years/);
     expect(panel).toHaveTextContent("(White et al., 2022)"); // typo "et at." fixed
     // A regional blurb can be opened from the overview; it replaces the overview…
     fireEvent.click(within(panel).getByRole("button", { name: "Korea" }));

@@ -22,7 +22,7 @@ describe("typed APA citations", () => {
     const text = "Cold summers (1815-1818) followed (NASA, 2000; Robock, 2000).";
     const segs = parseTextCitations(text, [], references);
     const rebuilt = segs
-      .map((s) => (s.type === "text" ? s.text : `(${s.parts.map((p, i) => (i ? s.separators[i - 1] : "") + p.text).join("")})`))
+      .map((s) => (s.type === "text" || s.type === "narrative" ? s.text : `(${s.parts.map((p, i) => (i ? s.separators[i - 1] : "") + p.text).join("")})`))
       .join("");
     expect(rebuilt).toBe(text);
     expect(segs.filter((s) => s.type === "cite")).toHaveLength(1);
@@ -52,5 +52,16 @@ describe("title used as the author", () => {
     const segs = parseTextCitations(text, [], references);
     const cite = segs.find((s) => s.type === "cite");
     expect(cite && cite.type === "cite" && cite.parts[0].id).toBe("smith-climatelit-tambora-2023");
+  });
+});
+
+describe("citations in the sentence (narrative APA)", () => {
+  it("links the name and year together", () => {
+    const segs = parseTextCitations("During what Brook (2023) calls the Chongzhen Slough, Gao et al. (2021) argue", [], references);
+    const narr = segs.filter((s) => s.type === "narrative");
+    expect(narr.map((s) => s.type === "narrative" && [s.text, s.id])).toEqual([
+      ["Brook (2023)", "brook-2023"],
+      ["Gao et al. (2021)", "gao-2021"],
+    ]);
   });
 });
