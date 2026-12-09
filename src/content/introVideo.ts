@@ -17,7 +17,7 @@ const introVideo: IntroVideoConfig = {
   // Shows its first frame until played (no separate poster image).
   video: { type: "file", src: "content/intro-video/class-introduction.mp4" },
   poster: undefined,
-  captions: [],
+  captions: [{ src: "content/intro-video/class-introduction.en.vtt", srclang: "en", label: "English" }],
   transcriptUrl: undefined,
   credit: "Produced by the students of HIST 0798.",
   status: "draft",
