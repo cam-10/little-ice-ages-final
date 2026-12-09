@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ExternalLink, FileText, PlayCircle } from "lucide-react";
 import type { CaptionTrack, VideoSource } from "../../types/video";
 import { assetUrl } from "../../lib/assets";
 import { placeholderBox, placeholderText } from "../ui/Placeholder";
+import { FileVideoPlayer } from "./FileVideoPlayer";
 
 /** Calm stand-in shown until the real video is attached. */
 export function VideoPlaceholder({ heading, text }: { heading: string; text?: string }) {
@@ -32,15 +33,10 @@ export function VideoPlayer({
   captions?: CaptionTrack[];
   placeholder: { heading: string; text?: string };
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
   const key = video.type === "file" ? video.src : video.type === "youtube" ? video.videoId : video.type === "external" ? video.url : "placeholder";
 
-  useEffect(() => {
-    const el = videoRef.current;
-    setFailed(false);
-    return () => el?.pause();
-  }, [key]);
+  useEffect(() => setFailed(false), [key]);
 
   if (video.type === "placeholder") return <VideoPlaceholder {...placeholder} />;
 
@@ -52,27 +48,16 @@ export function VideoPlayer({
         </div>
       );
     return (
-      <video
-        ref={videoRef}
+      <FileVideoPlayer
         key={key}
-        controls
-        // Hides "Download" and "Playback speed" from the player's ⋮ menu (Chrome, Edge). Captions, when a
-        // track is given, stay available. This does not stop a determined visitor saving the file.
-        controlsList="nodownload noplaybackrate"
-        preload="metadata"
-        playsInline
+        // Without a poster image, "#t=0.001" makes browsers (iOS Safari included) show the first frame before playing.
+        src={assetUrl(video.src) + (poster ? "" : "#t=0.001")}
+        type={video.mimeType ?? (video.src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4")}
+        title={title}
         poster={poster ? assetUrl(poster) : undefined}
-        className="aspect-video w-full rounded-2xl bg-black"
+        captions={captions}
         onError={() => setFailed(true)}
-        aria-label={title}
-      >
-        {/* Without a poster image, "#t=0.001" makes browsers (iOS Safari included) show the first frame before playing. */}
-        <source src={assetUrl(video.src) + (poster ? "" : "#t=0.001")} type={video.mimeType ?? (video.src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4")} />
-        {captions?.map((c) => (
-          <track key={c.src} kind="captions" src={assetUrl(c.src)} srcLang={c.srclang} label={c.label} default={c.default} />
-        ))}
-        Your browser cannot play this video.
-      </video>
+      />
     );
   }
 

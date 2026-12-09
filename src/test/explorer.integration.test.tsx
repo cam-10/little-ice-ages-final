@@ -412,7 +412,15 @@ describe("Homepage introduction video", () => {
       />,
     );
     const video = container.querySelector("video")!;
-    expect(video).toHaveAttribute("controls");
+    // The site's own controls replace the browser's (no ⋮ menu: no Download, speed or picture-in-picture).
+    expect(video).not.toHaveAttribute("controls");
+    expect(video).toHaveAttribute("disablepictureinpicture");
+    for (const name of ["Play", "Mute", "Full screen"]) expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    // Captions are a single on/off button (this sample track is marked default, so it starts on).
+    const cc = screen.getByRole("button", { name: "Captions" });
+    expect(cc).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(cc);
+    expect(cc).toHaveAttribute("aria-pressed", "false");
     expect(video.getAttribute("poster")).toMatch(/content\/intro-video\/poster\.jpg$/);
     expect(video.querySelector("source")!.getAttribute("src")).toMatch(/content\/intro-video\/class-introduction\.mp4$/);
     expect(video.querySelector("track")!.getAttribute("srclang")).toBe("en");
