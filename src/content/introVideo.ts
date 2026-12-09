@@ -11,8 +11,8 @@ import type { IntroVideoConfig } from "../types/video";
  */
 const introVideo: IntroVideoConfig = {
   heading: "Introduction to Little Ice Ages",
-  intro:
-    "Our class introduces the exhibit: how a large eruption can change the atmosphere, how scientists read climate records from centuries ago, and why linking an eruption to events on the ground needs careful evidence.",
+  // Optional paragraph beside the video; left out until the group writes one.
+  intro: undefined,
   title: "Little Ice Ages — class introduction",
   // Shows its first frame until played (no separate poster image).
   video: { type: "file", src: "content/intro-video/class-introduction.mp4" },

@@ -24,7 +24,7 @@ export interface IntroVideoConfig {
   /** Section heading. */
   heading: string;
   /** Short introductory paragraph shown beside/under the video. */
-  intro: string;
+  intro?: string;
   /** Accessible title of the video itself. */
   title: string;
   video: VideoSource;

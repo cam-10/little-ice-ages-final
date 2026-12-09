@@ -20,7 +20,7 @@ export function IntroVideoSection() {
           <h2 id="intro-video-title" className="text-3xl leading-tight">
             {v.heading}
           </h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-text-muted">{v.intro}</p>
+          {v.intro && <p className="mt-3 text-[15.5px] leading-relaxed text-text-muted">{v.intro}</p>}
           <div className="mt-3 space-y-1.5 text-[13px] text-text-muted">
             {v.durationLabel && <p>Length: {v.durationLabel}</p>}
             {v.credit && (
