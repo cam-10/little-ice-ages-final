@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { MapPin, X } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { assetUrl } from "../../lib/assets";
-import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { sidePanelClass } from "../map/sidePanel";
 import { SheetGrip, useSheetSize } from "../map/SheetGrip";
@@ -74,8 +73,6 @@ export function VolcanoOverviewPanel({ open, onClose }: { open: boolean; onClose
       </div>
 
       <div className="scrollbar-thin flex-1 space-y-6 overflow-y-auto px-5 pt-1 pb-5">
-        {o && <StatusBadge value={o.status} />}
-
         {o?.image && (
           <figure>
             <img src={assetUrl(o.image.src)} alt={o.image.alt} className="w-full rounded-lg border border-paper-3" loading="lazy" />

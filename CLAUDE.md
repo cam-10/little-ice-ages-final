@@ -19,7 +19,7 @@ These rules apply to all design work on this site.
   - graph range 1200–1850;
   - no extra map layers;
   - overview opening as a side panel, not a pop-up.
-- Keep the "Draft — awaiting review" badges and the dev-only "Content check" badge.
+- The "Draft — awaiting review" labels were removed for the final site (the group's decision); don't add them back. Keep the dev-only "Content check" badge (shown only with npm run dev).
 - Keep all existing interactions working: map/timeline/graph selection sync, graph hover/drag-zoom/keyboard controls, glossary popups, the Komagatake/Parker timeline dot spacing, dark mode toggle, reduced-motion support, mobile bottom sheets and menu.
 - After any change, run the test suite and the production build and confirm both pass.
 

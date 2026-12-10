@@ -4,11 +4,11 @@ import { contentIssues } from "../../content";
 
 /**
  * Maintainer tool: lists content problems found by the validator.
- * Shown automatically during development (npm run dev). In a deployed site it
- * only appears when the URL contains ?contentcheck.
+ * Shown only during development (npm run dev); it is left out of the published site.
  */
 export function ContentCheckPanel() {
-  const enabled = import.meta.env.DEV || (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("contentcheck"));
+  // Only while developing (npm run dev); never part of the published site.
+  const enabled = import.meta.env.DEV;
   const [open, setOpen] = useState(false);
   if (!enabled) return null;
   const errors = contentIssues.filter((i) => i.level === "error").length;

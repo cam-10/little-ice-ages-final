@@ -1,5 +1,4 @@
 import { introVideo } from "../../content";
-import { StatusBadge } from "../ui/Badges";
 import { WithPlaceholders } from "../ui/Placeholder";
 import { TranscriptToggle, VideoPlayer } from "../videos/VideoPlayer";
 
@@ -28,7 +27,6 @@ export function IntroVideoSection() {
                 <WithPlaceholders text={v.credit} />
               </p>
             )}
-            {v.video.type !== "placeholder" && <StatusBadge value={v.status} />}
           </div>
           {v.transcriptUrl && (
             <div className="mt-3">

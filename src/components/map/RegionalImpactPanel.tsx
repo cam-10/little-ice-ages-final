@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { MapPin, X } from "lucide-react";
 import { useExplorer } from "../../state/ExplorerContext";
 import { assetUrl } from "../../lib/assets";
-import { StatusBadge } from "../ui/Badges";
 import { PlaceholderNote } from "../ui/Placeholder";
 import { RichText } from "../events/RichText";
 import { sidePanelClass } from "./sidePanel";
@@ -92,7 +91,6 @@ export function RegionalImpactPanel({ onBackToOverview }: { onBackToOverview: ()
             <div className="[&_p]:text-[14.5px] [&_ul]:text-[14.5px]">
               <RichText body={impact.summary!} sourceIds={impact.sourceIds} />
             </div>
-            <StatusBadge value={impact.status} />
             {impact.authors?.length ? <p className="mt-1 text-[12px] text-text-muted">Written by {impact.authors.join(", ")}</p> : null}
           </>
         )}
