@@ -46,7 +46,7 @@ function ExplorerLayout() {
     // Title, map, timeline and graphs share one wide column so their edges line up.
     <div className="mx-auto w-full max-w-[1760px] space-y-4 px-3 pt-8 pb-12 sm:px-5">
       <header>
-        <h1 className="text-3xl font-semibold sm:text-[34px]">Eruptions, Climate, and Human History</h1>
+        <h1 className="text-3xl font-semibold text-balance sm:text-[34px]">Eruptions, Climate, and Human History</h1>
         <p className="mt-1.5 text-[15.5px] text-text-muted">
           Select a volcano on the map or timeline to read about its overall story, click the blue dots to learn about regional impacts, and explore the sulfur and
           temperature graphs below.
