@@ -48,7 +48,7 @@ function ExplorerLayout() {
       <header>
         <h1 className="text-3xl font-semibold sm:text-[34px]">Volcanoes &amp; climate explorer</h1>
         <p className="mt-1.5 text-[15.5px] text-text-muted">
-          Select a volcano on the map or timeline to see its overall story and the blue dots marking regional impacts, then explore the sulfur and
+          Select a volcano on the map or timeline to read about its overall story, click the blue dots to learn about regional impacts, and explore the sulfur and
           temperature graphs below.
         </p>
       </header>
