@@ -19,8 +19,8 @@ export default function HomePage() {
           <div className="eyebrow text-sage-ink">Little Ice Ages: Climate Crises and Human History – Final Project</div>
           <h1 className="mt-3 text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl">{site.title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">
-            Large volcanic eruptions can change the atmosphere far from where they happen. Explore historical eruptions alongside climate records,
-            maps and the stories of people who lived through them.
+            Large volcanic eruptions can influence climate around the world. Explore past eruptions alongside climate records, maps,
+            and the stories of people who lived through them.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/explorer" className={buttonClass("deep", "lg")}>
