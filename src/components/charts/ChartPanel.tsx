@@ -7,8 +7,9 @@ import type { VolcanicEvent } from "../../types/event";
 import { continuousRuns, sampleAt, valueExtent, visibleSlice } from "../../lib/data/timeSeries";
 import { eventTime } from "../../lib/events";
 import { InfoPopover } from "../ui/InfoPopover";
-import { ClassificationBadge } from "../ui/Badges";
-import { SourceList } from "../references/SourceList";
+import { Link } from "react-router";
+import { referencesById } from "../../content";
+import { shortCitation } from "../references/referenceFormat";
 import { CHART_COLORS, CHART_MARGIN, formatTime, formatValue, panelGeometry, plotWidth, tickFormatter, type PanelGeometry } from "./chartLayout";
 
 /** For "events" datasets: the rows within a few pixels of the cursor, largest first. */
@@ -166,6 +167,32 @@ function Readout({ dataset, x, hoverT }: { dataset: LoadedDataset; x: ScaleLinea
   );
 }
 
+/** "Sigl & Toohey, 2024; Toohey & Sigl, 2017", each linking to its entry on the Sources page (repeats of the same citation shown once). */
+function ChartSources({ ids }: { ids: string[] }) {
+  const seen = new Set<string>();
+  const items = ids.flatMap((id) => {
+    const r = referencesById.get(id);
+    if (!r) return [];
+    const text = shortCitation(r);
+    if (seen.has(text)) return [];
+    seen.add(text);
+    return [{ id, text }];
+  });
+  if (!items.length) return <span className="italic">not yet added</span>;
+  return (
+    <>
+      {items.map((it, i) => (
+        <span key={it.id}>
+          {i > 0 && "; "}
+          <Link to={`/references#ref-${it.id}`} className="link">
+            {it.text}
+          </Link>
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function ChartPanel({
   figure,
   dataset,
@@ -208,20 +235,15 @@ export function ChartPanel({
         <span className="font-medium text-text">{c.title}</span>
         <span className="text-text-faint">{c.units}</span>
         <InfoPopover label={`What does this show? About the ${c.title} graph`}>
-          <span className="block font-semibold">{c.variable}</span>
-          <span className="mt-1 block text-text-muted">{c.description}</span>
-          <span className="mt-2 block text-[11.5px] text-text-muted">
-            Units: {c.units} · Resolution: {c.temporalResolution} · Scope: {c.geographicScope}
-            {dataset.coverage && ` · Coverage: ${Math.floor(dataset.coverage[0])}–${Math.floor(dataset.coverage[1])}`}
+          {/* Kept short on purpose: what the data is, and where it comes from. */}
+          <span className="block">{c.description}</span>
+          <span className="mt-2 block text-[12px] text-text-muted">
+            Source: <ChartSources ids={c.sourceIds} />
           </span>
-          <span className="mt-1.5 block">
-            <ClassificationBadge value={c.classification} />
-          </span>
-          {c.notes && <span className="mt-1 block text-[11.5px] text-text-muted">{c.notes}</span>}
-          {dataset.issues.length > 0 && <span className="mt-1 block text-[11.5px] text-warn">Data notes: {dataset.issues.join(" ")}</span>}
-          <span className="mt-2 block">
-            <SourceList ids={c.sourceIds} emptyText="No source yet — demo data." />
-          </span>
+          {/* Problems found while loading the file are shown only while developing, like the Content check badge. */}
+          {import.meta.env.DEV && dataset.issues.length > 0 && (
+            <span className="mt-1 block text-[11.5px] text-warn">Data notes: {dataset.issues.join(" ")}</span>
+          )}
         </InfoPopover>
         {zoomed && !c.yDomain && dataset.status === "ready" && <span className="ml-auto text-[11.5px] text-text-faint">Scale fitted to the zoomed view</span>}
       </div>

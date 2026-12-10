@@ -29,7 +29,7 @@ export default defineDatasets([
     isDemo: false,
     sourceIds: ["sigl-toohey-2024-evolv2k-v4", "toohey-sigl-2017"],
     description:
-      "Each bar is one volcanic eruption. Its height is the estimated mass of sulfur the eruption put into the stratosphere, worked out from sulfate deposited in ice cores from Greenland and Antarctica. Taller bars mean more sulfur, which forms aerosols that can cool the climate.",
+      "Each bar is one eruption: the estimated mass of sulfur it put into the stratosphere, worked out from sulfate in Greenland and Antarctic ice cores.",
     notes:
       "Sigl & Toohey (2024). 256 eruptions from 500 BCE to 1900 CE. Values in teragrams of sulfur (Tg S) with a 1-sigma uncertainty, shown in the readout. Eruptions not linked to a known volcano are listed as unidentified.",
     color: "#b0703f",
@@ -48,7 +48,7 @@ export default defineDatasets([
     isDemo: false,
     sourceIds: ["mann-jones-2003", "mann-jones-2003-noaa-data"],
     description:
-      "A reconstruction of Northern Hemisphere average surface temperature built from many 'proxy' records (such as tree rings and ice cores), shown as the difference from the 1961–1990 average. Values below zero were cooler than that average.",
+      "Northern Hemisphere average surface temperature, reconstructed from proxy records such as tree rings and ice cores and shown as the difference from the 1961–1990 average.",
     notes:
       "Mann & Jones (2003). Decadally-resolved series given at annual steps (T-anom). The authors give a constant one-standard-error uncertainty of ±0.16 °C. A 40-year smoothed version is also in the CSV ('smooth' column).",
     color: "#4f7fae",
@@ -71,7 +71,7 @@ export default defineDatasets([
     isDemo: false,
     sourceIds: ["mann-jones-2003", "mann-jones-2003-noaa-data"],
     description:
-      "A reconstruction of Southern Hemisphere average surface temperature from proxy records, shown as the difference from the 1961–1990 average. The authors note that fewer proxy records exist for the Southern Hemisphere, so this series is less certain.",
+      "Southern Hemisphere average surface temperature, reconstructed from proxy records and shown as the difference from the 1961–1990 average. Fewer records exist for the south, so it is less certain.",
     notes:
       "Mann & Jones (2003). Decadally-resolved series given at annual steps (T-anom). The authors give a constant one-standard-error uncertainty of ±0.19 °C. A 40-year smoothed version is also in the CSV ('smooth' column).",
     color: "#6f8f78",
