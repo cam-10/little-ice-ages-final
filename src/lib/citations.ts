@@ -20,9 +20,9 @@ export function citedIds(text: string): string[] {
   return parseInlineCitations(text).flatMap((s) => (s.type === "cite" ? s.ids : []));
 }
 
-export type TextBlock = { type: "paragraph"; text: string } | { type: "list"; items: string[] };
+export type TextBlock = { type: "paragraph"; text: string } | { type: "list"; items: string[]; ordered?: boolean };
 
-/** Splits section text into paragraphs (blank-line separated) and "- " bullet lists. */
+/** Splits section text into paragraphs (blank-line separated), "- " bullet lists and "1. " numbered lists. */
 export function parseTextBlocks(body: string): TextBlock[] {
   return body
     .replace(/\r\n/g, "\n")
@@ -32,6 +32,7 @@ export function parseTextBlocks(body: string): TextBlock[] {
     .map((chunk): TextBlock => {
       const lines = chunk.split("\n").map((l) => l.trim());
       if (lines.every((l) => l.startsWith("- "))) return { type: "list", items: lines.map((l) => l.slice(2)) };
+      if (lines.every((l) => /^\d+\.\s/.test(l))) return { type: "list", ordered: true, items: lines.map((l) => l.replace(/^\d+\.\s+/, "")) };
       return { type: "paragraph", text: lines.join(" ") };
     });
 }

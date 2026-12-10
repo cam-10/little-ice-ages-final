@@ -27,9 +27,15 @@ function withTerms(text: string, used: Set<string>, key: string): ReactNode[] {
   );
 }
 
-/** Plain text with *asterisks* shown in italics (e.g. a web-page title in an APA citation). */
+/** Plain text with *asterisks* shown in italics (e.g. a web-page title in an APA citation) and **double asterisks** in bold. */
 function italics(text: string, used: Set<string>, key: string): ReactNode[] {
-  return text.split(/\*([^*\n]+)\*/).flatMap<ReactNode>((p, i) => (i % 2 ? [<em key={`${key}-em${i}`}>{p}</em>] : withTerms(p, used, `${key}-${i}`)));
+  return text.split(/\*\*([^*\n]+)\*\*/).flatMap<ReactNode>((b, j) =>
+    j % 2
+      ? [<strong key={`${key}-b${j}`}>{b}</strong>]
+      : b
+          .split(/\*([^*\n]+)\*/)
+          .flatMap<ReactNode>((p, i) => (i % 2 ? [<em key={`${key}-${j}em${i}`}>{p}</em>] : withTerms(p, used, `${key}-${j}-${i}`))),
+  );
 }
 
 /** *Asterisks* in a citation (a title used as the author) shown in italics. */
@@ -92,6 +98,12 @@ export function RichText({ body, sourceIds = [], glossaryTerms = true }: { body:
       {parseTextBlocks(body).map((block, i) =>
         block.type === "paragraph" ? (
           <p key={i}>{inline(block.text, sources, used, `p${i}`)}</p>
+        ) : block.ordered ? (
+          <ol key={i}>
+            {block.items.map((item, j) => (
+              <li key={j}>{inline(item, sources, used, `l${i}-${j}`)}</li>
+            ))}
+          </ol>
         ) : (
           <ul key={i}>
             {block.items.map((item, j) => (

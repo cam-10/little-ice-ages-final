@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { PageHeader } from "../components/layout/PageHeader";
-import { placeholderBox, placeholderText } from "../components/ui/Placeholder";
+import { RichText } from "../components/events/RichText";
 
 /**
- * HOW TO USE page.
- * Each section currently holds a bullet outline of what to cover.
- * Replace the bullets with the group's own text (plain <p> paragraphs work).
+ * HOW TO USE page: the group's guide to the explorer.
+ * Text is rendered with RichText, so APA citations link to the Sources page and glossary terms get a definition;
+ * "1. " lines make a numbered list and **double asterisks** make bold.
  */
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -14,93 +14,44 @@ function Section({ id, title, children }: { id: string; title: string; children:
       <h2 id={`${id}-title`} className="mb-3 text-3xl text-balance">
         {title}
       </h2>
-      <div className="prose-museum">{children}</div>
+      {children}
     </section>
   );
 }
 
-/** Outline of what a section should say, until the group writes it. */
-function Outline({ points }: { points: string[] }) {
-  return (
-    <div className={`${placeholderBox} p-5`}>
-      <div className={`mb-2 text-[13px] ${placeholderText}`}>Outline — to be written by the group</div>
-      <ul className="!mb-0">
-        {points.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+/** Sources cited on this page, so its citations link to the right entries. */
+const PAGE_SOURCES = ["sigl-toohey-2024-evolv2k-v4", "mann-jones-2003", "robock-2000", "stoffel-2022"];
 
-const SECTIONS: { id: string; title: string; points: string[] }[] = [
+const SECTIONS: { id: string; title: string; body: string }[] = [
   {
     id: "timeline",
     title: "Using the timeline",
-    points: [
-      "Where the timeline is (below the map) and which six eruptions it shows",
-      "Eruptions are placed at their true positions in time",
-      "How to select an eruption: click it, use Previous / Next, or the arrow keys",
-      "What changes when one is selected (map, graphs, overview card)",
-      "How to return to the view of all volcanoes",
-    ],
+    body: "The timeline sits below the map and places the six eruptions in this exhibit (Samalas, Huaynaputina, Komagatake, Parker, Laki, and Tambora) at their true positions in time, from 1257 to 1815. Komagatake (1640) and Parker (1641) erupted only months apart, so their dots sit close together. To select an eruption, click its dot or year. You can also use the Previous and Next arrows at either end of the timeline, or the arrow keys once the timeline is selected. When an eruption is selected, the map moves to the volcano and its regional-impact dots, an overview card for the eruption appears on the map, and the graphs mark the eruption’s year. To return to the view of all volcanoes, click “All volcanoes” at the top of the overview card.",
   },
   {
     id: "map",
     title: "Reading the map",
-    points: [
-      "The map uses the Equal Earth projection (areas shown at true relative size)",
-      "With nothing selected: every volcano is shown",
-      "With a volcano selected: only that volcano and its regional-impact dots",
-      "How to zoom and pan, and what the Map key shows",
-    ],
+    body: "The map uses the Equal Earth projection, which shows every area at its true relative size. With no eruption selected, it shows all six volcanoes; click one to select it. When a volcano is selected, the map shows only that volcano and its regional-impact dots, and moves to fit them in view. To zoom, scroll, pinch, or use the + and − buttons in the top-left corner; drag the map to move around. The globe button below them returns the map to the whole-world view. The Map key, in the bottom-left corner, explains the symbols: red triangles are volcanoes, and blue dots are places with a regional-impact description.",
   },
   {
     id: "charts",
     title: "Reading the charts",
-    points: [
-      "Top graph: volcanic sulfur injection per eruption, one bar per eruption (Sigl & Toohey 2024, eVolv2k v4), in Tg of sulfur",
-      "Lower graphs: Northern and Southern Hemisphere temperature (Mann & Jones 2003)",
-      "Units: temperature anomaly relative to 1961–1990",
-      "All graphs share one time axis",
-      "Hover to read values; drag to zoom; reset to zoom out",
-      "The vertical line marks the selected eruption",
-      "Compare the timing of changes rather than the heights of the lines",
-    ],
+    body: "The three graphs below the map share one time axis, which lines up with the timeline above them. The top graph displays how much sulfur each eruption put into the stratosphere, as one bar per eruption, in teragrams of sulfur (Tg S; Sigl & Toohey, 2024). The lower two graphs show reconstructed average temperatures for the Northern and Southern Hemispheres (Mann & Jones, 2003). Each is shown as an anomaly: the difference from the 1961–1990 average. Values below zero were cooler than that average.\n\nHover over the graphs to read the values for any year, and click to select the eruption nearest that year. To zoom in, drag across the years you want or use the zoom buttons above the graphs on the right; the reset button returns to the full range. Vertical lines mark the eruptions, with the selected one highlighted. Because each graph measures something different, compare when the changes happen rather than how high the lines are.",
   },
   {
     id: "overview",
     title: "Volcano overviews and regional impacts",
-    points: [
-      "The overview card gives the big picture of the selected eruption; “Read more” opens the full overview beside the map",
-      "Blue dots mark specific places affected by the eruption",
-      "Clicking a dot (or a place listed in the overview) opens a short description beside the map",
-      "Underlined words can be hovered or tapped for a definition",
-      "Sources are cited in the text; the full list is on the Sources page",
-    ],
+    body: "When you select an eruption, an overview card on the map gives the big picture. “Read more” opens the full overview beside the map, with a list of the places the eruption affected. Choosing a place from that list, or clicking its blue dot on the map, opens a short description of the eruption’s impact there. Words with a dotted underline are terms from the glossary: hover over or tap them to see a definition.",
   },
   {
     id: "pathway",
     title: "From eruption to climate: a general pathway",
-    points: [
-      "Why this pathway is here: a general way to think about how an eruption can affect climate and people",
-      "1. Eruption — what makes an eruption large and explosive, and why it matters how high the plume reaches (the stratosphere)",
-      "2. Sulfur emissions — sulfur dioxide (SO₂) gas released with the eruption column; why sulfur matters more for climate than ash",
-      "3. Sulfate aerosols — SO₂ turning into tiny sulfate particles over weeks; why particles in the stratosphere last longer than those lower down",
-      "4. Radiative forcing — the particles reflecting some incoming sunlight back to space, changing Earth's energy balance",
-      "5. Temperature response — surface cooling for a few years, uneven between regions and hemispheres; how to look for it in the graphs",
-      "6. Regional consequences — effects on weather, harvests and communities, which differ by place and need historical evidence (the blue-dot descriptions)",
-      "A caution: this is a general framework, not proof; each eruption needs its own evidence for each step",
-      "Which of our six eruptions show this pathway clearly, and where the evidence is weaker",
-    ],
+    body: "How can an eruption in the Philippines change the weather in western Europe? Scientists describe a general chain of events linking large eruptions to climate (Robock, 2000). Not every eruption follows it in the same way, but it is a useful guide to the rest of this exhibit.\n\n1. **Eruption.** Only large, explosive eruptions affect climate across the globe, and what matters most is how high the plume reaches. A plume that rises into the stratosphere, the layer of the atmosphere that begins about 8 to 18 km up depending on latitude, can spread its gases around the world.\n2. **Sulfur emissions.** Along with ash, the eruption column carries sulfur dioxide (SO2) gas. Ash is heavy and falls out within days to weeks, mostly near the volcano. Sulfur has a much greater impact on climate.\n3. **Sulfate aerosols.** Over several weeks, SO2 in the stratosphere combines with water vapor to form tiny droplets of sulfuric acid, called sulfate aerosols. No rain falls in the stratosphere to wash them out, so they can remain there for a year or more. After a tropical eruption, aerosols can spread over both hemispheres.\n4. **Radiative forcing.** The aerosols reflect part of the incoming sunlight back to space, so less reaches the surface. This change in Earth’s energy balance is called radiative forcing.\n5. **Temperature response.** The surface cools, usually for one to three years, but unevenly: land cools more than ocean, and one hemisphere can cool more than the other.\n6. **Regional consequences.** Cooling, and shifts in winds and monsoons, can bring cold summers, frosts, heavy rain, or drought that damage harvests. How drastically communities suffered depended on local conditions such as food supplies, government, and war. So each regional effect needs its own historical evidence, as in the blue-dot descriptions.\n\nThis pathway is a general framework, not proof. A cold year or a famine after an eruption was not necessarily caused by it. Each eruption needs evidence for each step, and in many places the eruption worsened a crisis that had already begun.",
   },
   {
     id: "sources",
     title: "Interpreting citations and sources",
-    points: [
-      "How citations appear in the text",
-      "Where the full list of sources is (the Sources page)",
-    ],
+    body: "Sources are cited in the text in APA style, which includes the author’s surname and the publication year, for example (Stoffel et al., 2022). Every citation is a link: select it to go directly to the full reference on the Sources page, then use your browser’s Back button to return to where you were. The Sources page lists every source used in the exhibit by type, and you can search it or filter it by eruption.",
   },
 ];
 
@@ -193,7 +144,7 @@ export default function MethodologyPage() {
         <div className="max-w-3xl space-y-14">
           {SECTIONS.map((s) => (
             <Section key={s.id} id={s.id} title={s.title}>
-              <Outline points={s.points} />
+              <RichText body={s.body} sourceIds={PAGE_SOURCES} />
             </Section>
           ))}
         </div>
